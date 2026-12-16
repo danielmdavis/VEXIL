@@ -582,6 +582,7 @@
     {
       "name": "Aerican Empire",
       "image": "images/micronations/Flag_of_Aerica.svg",
+      "continent": "North America",
       "status": "current"
     },
     {
@@ -607,6 +608,7 @@
     {
       "name": "Elgaland-Vargaland",
       "image": "images/micronations/Elgaland-Vargaland_flag.png",
+      "continent": "Europe",
       "status": "current"
     },
     {
@@ -619,6 +621,7 @@
     {
       "name": "Empire of Austenasia",
       "image": "images/micronations/Flag_of_Austenasia.svg",
+      "continent": "Europe",
       "status": "current"
     },
     {
@@ -637,6 +640,7 @@
     {
       "name": "Free Republic of Liberland",
       "image": "images/micronations/Flag_of_Liberland.png",
+      "continent": "Europe",
       "status": "current"
     },
     {
@@ -739,6 +743,7 @@
     {
       "name": "Kingdom of Talossa",
       "image": "images/micronations/Flag_of_the_Kingdom_of_Talossa.svg",
+      "continent": "North America",
       "status": "current"
     },
     {
@@ -765,6 +770,7 @@
     {
       "name": "Nation of Celestial Space",
       "image": "images/micronations/Flag_of_Celestia.svg",
+      "continent": "North America",
       "status": "former"
     },
     {
@@ -783,6 +789,7 @@
     {
       "name": "Nutopia",
       "image": "images/micronations/White_flag_of_surrender.svg",
+      "continent": "North America",
       "status": "current"
     },
     {
@@ -909,6 +916,7 @@
     {
       "name": "Republic of Morac-Songhrati-Meads",
       "image": "images/micronations/Flag_of_Morac-Songhrati-Meads.svg",
+      "continent": "Asia",
       "status": "former"
     },
     {

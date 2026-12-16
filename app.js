@@ -298,7 +298,7 @@
         const parts = [["current", "Current"], ["former", "Former"]]
           .map(([s, label]) => [label, fs.filter((f) => (f.status || "current") === s)])
           .filter(([, sub]) => sub.length)
-          .map(([label, sub]) => node(`${key}/${label}`, label, null, sub));
+          .map(([label, sub]) => node(`${key}/${label}`, label, byContinent(`${key}/${label}`, sub)));
         return node(key, fs[0].categoryName, parts);
       }
       return node(key, fs[0].categoryName, byContinent(key, fs));
