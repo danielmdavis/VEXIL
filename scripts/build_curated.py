@@ -149,6 +149,7 @@ MICRO_DROP = {
     "Principality of Freedonia", "Aerican Empire", "Sunda Democratic Empire",
     "Kingdom of Talossa", "Elgaland-Vargaland", "Ambulatory Free States of Obsidia",
     "Nutopia", "Space Kingdom of Asgardia", "Principality of Trinidad", "Glacier Republic",
+    "Sovereign Humanitarian Mission State of Aeterna Lucia",  # real land, never marked as its own
 }
 HOST_FIX = {"Tanganyika": "Tanzania", "Other": None, "Antarctica": None}
 # The list says "Other" for these; place them where they're based or claim.

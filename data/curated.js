@@ -857,13 +857,6 @@
       "status": "former"
     },
     {
-      "name": "Sovereign Humanitarian Mission State of Aeterna Lucia",
-      "image": "images/micronations/Flag_of_Aeterna_Lucina.svg",
-      "country": "Australia",
-      "continent": "Oceania",
-      "status": "former"
-    },
-    {
       "name": "Sovereign State of Forvik",
       "image": "images/micronations/Flag_of_Forvik.gif",
       "country": "United Kingdom",
