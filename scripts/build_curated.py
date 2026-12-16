@@ -144,6 +144,13 @@ MICRO_DROP = {
     "Principality of Marlborough",  # just flew Australia's flag
 }
 HOST_FIX = {"Tanganyika": "Tanzania", "Other": None, "Antarctica": None}
+# The list says "Other" for these; place them where they're based or claim.
+MICRO_CONTINENT = {
+    "Aerican Empire": "North America", "Empire of Austenasia": "Europe",
+    "Elgaland-Vargaland": "Europe", "Free Republic of Liberland": "Europe",
+    "Kingdom of Talossa": "North America", "Nutopia": "North America",
+    "Nation of Celestial Space": "North America", "Republic of Morac-Songhrati-Meads": "Asia",
+}
 
 
 def sovereign_continents():
@@ -165,7 +172,8 @@ def micronations():
         if image.endswith("Flag_of_Liberland.svg"):  # rasterized: the SVG embedded 178 PNGs (1 MB)
             image = image[:-4] + ".png"
         out.append(flag(e["name"], [(image, "")], country=host,
-                        continent=cont.get(host) or ("Antarctica" if loc == "Antarctica" else None),
+                        continent=MICRO_CONTINENT.get(e["name"]) or cont.get(host)
+                        or ("Antarctica" if loc == "Antarctica" else None),
                         status=e.get("status")))
     return sorted(out, key=lambda f: f["name"])
 
