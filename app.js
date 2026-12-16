@@ -286,7 +286,7 @@
     return theme === "acid" || theme === "midnight";
   };
 
-  const FLAT_HISTORICAL = new Set(["pre20-proto-american-variants", "boer-republics"]);
+  const FLAT_HISTORICAL = new Set(["pre20-proto-american-variants", "boer-republics", "pre20-sister-republics"]);
 
   // Non-Territorial Miscellanea: micronations (current / former) and stateless peoples
   // (by continent). Never mixed into other groups.

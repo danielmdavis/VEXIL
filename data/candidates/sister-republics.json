@@ -1,0 +1,370 @@
+[
+  {
+    "name": "Subalpine Republic",
+    "title": "Subalpine Republic",
+    "date": "1800–1802",
+    "region": "Piedmont",
+    "fate": "Annexed by the French Republic.",
+    "file": "Piedmont-Subalpine Flag.png",
+    "duplicate": false,
+    "image": "images/historical/Piedmont-Subalpine_Flag.png",
+    "bytes": 605,
+    "concerns": [
+      "same file as Piedmontese Republic",
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Piedmontese Republic",
+    "title": "Piedmontese Republic",
+    "date": "1798–1799",
+    "region": "Piedmont",
+    "fate": "Predecessor to the Subalpine Republic. Conquered by Austro-Russian troops, later reconquered by Napoleon.",
+    "file": "Piedmont-Subalpine Flag.png",
+    "duplicate": false,
+    "image": "images/historical/Piedmont-Subalpine_Flag.png",
+    "bytes": 605,
+    "concerns": [
+      "same file as Subalpine Republic",
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Republic of Alba",
+    "title": "Republic of Alba",
+    "date": "1796 (26 April-28 April)",
+    "region": "Alba",
+    "fate": "Predecessor to the Piedmontese Republic; reconquered by the Kingdom of Sardinia .",
+    "file": "Flag of the Republic of Alba.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_Alba.svg",
+    "bytes": 293,
+    "concerns": []
+  },
+  {
+    "name": "Parthenopean Republic",
+    "title": "Parthenopean Republic",
+    "date": "1799 (21 January-13 June)",
+    "region": "Naples",
+    "fate": "Reconquered by the Sanfedisti for the King of Naples and Sicily.",
+    "file": "Flag of the Parthenopaean Republic.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Parthenopaean_Republic.svg",
+    "bytes": 510,
+    "concerns": [
+      "same file as Republic of Pescara"
+    ]
+  },
+  {
+    "name": "Republic of Pescara",
+    "title": "Republic of Pescara",
+    "date": "1799 (? January-30 June) [a part of Parthenopean Republic]",
+    "region": "Pescara",
+    "fate": "Reunited with the Kingdom of Naples .",
+    "file": "Flag of the Parthenopaean Republic.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Parthenopaean_Republic.svg",
+    "bytes": 510,
+    "concerns": [
+      "same file as Parthenopean Republic"
+    ]
+  },
+  {
+    "name": "Roman Republic",
+    "title": "Roman Republic (1798–1799)",
+    "date": "1798–1799",
+    "region": "Papal States",
+    "fate": "Ended with the restoration of the Papal States .",
+    "file": "Flag of the Repubblica Romana (1798).svg",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Anconine Republic",
+    "title": "Anconine Republic",
+    "date": "1797–1798",
+    "region": "Ancona",
+    "fate": "Joined the Roman Republic.",
+    "file": "Flag of the Repubblica Anconitana.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Repubblica_Anconitana.svg",
+    "bytes": 51620,
+    "concerns": []
+  },
+  {
+    "name": "Tiberina Republic",
+    "title": "Tiberina Republic",
+    "date": "1798 (4 February-7 March)",
+    "region": "Perugia",
+    "fate": "Joined the Roman Republic.",
+    "file": "Flag of France.svg",
+    "duplicate": true,
+    "concerns": [
+      "file is a present-day country's flag"
+    ]
+  },
+  {
+    "name": "Ligurian Republic",
+    "title": "Ligurian Republic",
+    "date": "1797–1805",
+    "region": "Genoa",
+    "fate": "Annexed by the French Empire.",
+    "file": "Flag of Genoa.svg",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Lucca",
+    "title": "Republic of Lucca",
+    "date": "1799 (22 January-17 July); 1800–1805",
+    "region": "Lucca",
+    "fate": "Replaced by the Principality of Lucca and Piombino .",
+    "file": "Flag of Lucca.svg",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Italian Republic (Napoleonic)",
+    "title": "Italian Republic (Napoleonic)",
+    "date": "1802–1805",
+    "region": "Northern Italy",
+    "fate": "Transformed into the Kingdom of Italy (Napoleonic) .",
+    "file": "Flag of the Italian Republic (1802).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Italian_Republic_(1802).svg",
+    "bytes": 323,
+    "concerns": []
+  },
+  {
+    "name": "Cisalpine Republic",
+    "title": "Cisalpine Republic",
+    "date": "1797–1802",
+    "region": "Northern Italy",
+    "fate": "Transformed into the Italian Republic.",
+    "file": "Flag of the Repubblica Cisalpina.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Repubblica_Cisalpina.svg",
+    "bytes": 277,
+    "concerns": []
+  },
+  {
+    "name": "Cispadane Republic",
+    "title": "Cispadane Republic",
+    "date": "1796–1797",
+    "region": "Emilia-Romagna",
+    "fate": "Merged with the Transpadane Republic to form the Cisalpine Republic.",
+    "file": "Flag of the Cispadane Republic.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Cispadane_Republic.svg",
+    "bytes": 220390,
+    "concerns": []
+  },
+  {
+    "name": "Bolognese Republic",
+    "title": "Bolognese Republic",
+    "date": "1796 (23 June-16 October)",
+    "region": "Bologna",
+    "fate": "Annexed by the Cispadane Republic.",
+    "file": "Repubblica Bolognese 1796.svg",
+    "duplicate": false,
+    "image": "images/historical/Repubblica_Bolognese_1796.svg",
+    "bytes": 223982,
+    "concerns": []
+  },
+  {
+    "name": "Transpadane Republic",
+    "title": "Transpadane Republic",
+    "date": "1796–1797",
+    "region": "Lombardy",
+    "fate": "Merged with the Cispadane Republic to form the Cisalpine Republic.",
+    "file": "Flag of the Repubblica Transpadana.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Repubblica_Transpadana.svg",
+    "bytes": 2368,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Crema",
+    "title": "Republic of Crema",
+    "date": "1797 (28 March-10 July)",
+    "region": "Crema",
+    "fate": "Annexed by the Cisalpine Republic.",
+    "file": "Flag of the Repubblica Cremasca.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Repubblica_Cremasca.svg",
+    "bytes": 97824,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Bergamo",
+    "title": "Republic of Bergamo",
+    "date": "1797 (13 March -29 June)",
+    "region": "Bergamo",
+    "fate": "Annexed by the Cisalpine Republic.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Brescia",
+    "title": "Republic of Brescia",
+    "date": "1797 (18 March-20 November)",
+    "region": "Brescia",
+    "fate": "Annexed by the Cisalpine Republic.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Provisional Municipality of Venice",
+    "title": "Provisional Municipality of Venice",
+    "date": "1797–1798",
+    "region": "Venice",
+    "fate": "Ceded to the Austrian Empire by the Treaty of Campo Formio .",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Bouillon",
+    "title": "Republic of Bouillon",
+    "date": "1794–1795",
+    "region": "Bouillon (modern-day Belgium )",
+    "fate": "Annexed by the French Republic.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Liège",
+    "title": "Republic of Liège",
+    "date": "1789–1791",
+    "region": "Prince-Bishopric of Liège (modern-day Belgium )",
+    "fate": "Dissolved after restoration of the Prince-Bishopric; later annexed by France.",
+    "file": "LuikVlag.svg",
+    "duplicate": false,
+    "image": "images/historical/LuikVlag.svg",
+    "bytes": 2886,
+    "concerns": []
+  },
+  {
+    "name": "Rauracian Republic",
+    "title": "Rauracian Republic",
+    "date": "1792–1793",
+    "region": "Basel (modern-day Switzerland )",
+    "fate": "Annexed by the French Republic.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Lémanique Republic",
+    "title": "Canton of Léman",
+    "date": "1798 (24 January -12 February)",
+    "region": "Vaud (modern-day Switzerland )",
+    "fate": "Joined the Helvetic Republic as the Canton of Léman.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Mainz",
+    "title": "Republic of Mainz",
+    "date": "1793 (18 March-22 June)",
+    "region": "Rhenish Hesse and Palatinate (modern-day Germany )",
+    "fate": "Collapsed upon the Prussian reconquest of Mainz.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Batavian Republic",
+    "title": "Batavian Republic",
+    "date": "1795–1806 (1795-1801 Batavian Republic; 1801-1806 Batavian Commonwealth)",
+    "region": "Netherlands",
+    "fate": "Replaced by the Kingdom of Holland .",
+    "file": "Bataafse Republiek nationale vlag.svg",
+    "duplicate": false,
+    "image": "images/historical/Bataafse_Republiek_nationale_vlag.svg",
+    "bytes": 260,
+    "concerns": []
+  },
+  {
+    "name": "Cisrhenian Republic",
+    "title": "Cisrhenian Republic",
+    "date": "1797-1801",
+    "region": "West bank of the Rhine (modern-day Germany )",
+    "fate": "Proclaimed but not fully established; area annexed by France.",
+    "file": "Flag of the Cisrhenian Republic.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Cisrhenian_Republic.svg",
+    "bytes": 446,
+    "concerns": []
+  },
+  {
+    "name": "Irish Republic (1798)",
+    "title": "Irish Republic (1798)",
+    "date": "1798 (22 August-23 September)",
+    "region": "Connacht ( Ireland )",
+    "fate": "Proclaimed during the Irish Rebellion of 1798 ; collapsed with the defeat of the Franco-Irish force.",
+    "file": "Green harp flag of Ireland.svg",
+    "duplicate": false,
+    "image": "images/historical/Green_harp_flag_of_Ireland.svg",
+    "bytes": 71839,
+    "concerns": []
+  },
+  {
+    "name": "Helvetic Republic",
+    "title": "Helvetic Republic",
+    "date": "1798–1803",
+    "region": "Switzerland",
+    "fate": "Dissolved by Napoleon's Act of Mediation .",
+    "file": "Flag of the Helvetic Republic (German).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Helvetic_Republic_(German).svg",
+    "bytes": 26700,
+    "concerns": []
+  },
+  {
+    "name": "Altamura",
+    "title": "Altamuran Revolution",
+    "date": "1799 (8 February-31 May)",
+    "region": "Altamura (Kingdom of Naples)",
+    "fate": "Crushed by Neapolitan royalist forces (the Sanfedisti).",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Astese Republic",
+    "title": "Asti#French and Savoyard domination",
+    "date": "1797 (28 July-30 July)",
+    "region": "Asti",
+    "fate": "Short-lived, suppressed and absorbed by the Cisalpine Republic.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Reggiana Republic",
+    "title": null,
+    "date": "1796 (26 August -22 October)",
+    "region": "Reggio Emilia",
+    "fate": "Annexed by the Cispadane Republic.",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Rhodanic Republic",
+    "title": "Rhodanic Republic",
+    "date": "1798 (16 March-1 May); 1802–1810",
+    "region": "Valais (modern-day Switzerland )",
+    "fate": "Transformed into the Republic of Valais under French influence, later annexed.",
+    "file": "CHE Valais 1802 Flag.svg",
+    "duplicate": false,
+    "image": "images/historical/CHE_Valais_1802_Flag.svg",
+    "bytes": 4674,
+    "concerns": []
+  }
+]

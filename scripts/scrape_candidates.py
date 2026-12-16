@@ -19,6 +19,7 @@ Usage:
   python3 scripts/scrape_candidates.py download   # also download images (slow: rate-limited)
 """
 import json
+from urllib.parse import unquote
 import re
 import sys
 from pathlib import Path
@@ -27,7 +28,15 @@ from flaglib import (DATA_DIR, ROOT, download_images, file_name_from_href, parse
 
 OUT_DIR = DATA_DIR / "candidates"
 FOLDERS = {"micronations": "micronations", "pre20-unrecognized": "historical",
-           "stateless-peoples": "stateless-peoples"}
+           "stateless-peoples": "stateless-peoples", "sister-republics": "historical"}
+
+# Infobox flags the generic picker misses (file names without "flag").
+SISTER_FILES = {
+    "Batavian Republic": "Bataafse Republiek nationale vlag.svg",
+    "Republic of Liège": "LuikVlag.svg",
+    "Roman Republic (1798–1799)": "Flag of the Repubblica Romana (1798).svg",
+    "Bolognese Republic": "Repubblica Bolognese 1796.svg",
+}
 
 # Entries the source lists miss.
 PRE20_MANUAL = [
@@ -154,6 +163,27 @@ def stateless():
     return out
 
 
+def sister_republics():
+    soup = parse_page("Sister republic")
+    out = []
+    for table in soup.select("table.wikitable"):
+        for tr in table.select("tr")[1:]:
+            tds = tr.select("td,th")
+            if len(tds) < 5:
+                continue
+            a = tds[1].select_one("a[href^='/wiki/']")
+            title = unquote(a["href"][6:]).replace("_", " ") if a else None
+            e = {"name": re.sub(r"\s*\[.*?\]", "", text(tds[1])), "title": title,
+                 "date": text(tds[2]), "region": text(tds[3]), "fate": text(tds[4])}
+            try:
+                e["file"] = SISTER_FILES.get(title) or (infobox_only_flag(title) if title else None)
+            except LookupError:
+                e["file"] = None
+            print(f"  {'✓' if e['file'] else '·'} {e['name']}", file=sys.stderr)
+            out.append(e)
+    return out
+
+
 def existing_images():
     used = set()
     for js in DATA_DIR.glob("*.js"):
@@ -191,6 +221,8 @@ def concerns(e, set_id, file_users, modern_country_files, modern_country_names=f
     fy, ey = years(f), years(e.get("date"))
     if fy and ey and (max(fy) < min(ey) - 1 or min(fy) > max(ey) + 1):
         out.append(f"file dates {min(fy)}–{max(fy)} don't overlap entry dates {e.get('date')}")
+    if not re.search(r"flag|vlag|flagge|bandera|bandiera|drapeau|ensign|banner|standard", low):
+        out.append("file name doesn't say flag (could be a map, seal or arms): look at it")
     if not low.endswith(".svg"):
         out.append("not an SVG")
     if (e.get("bytes") or 0) > 1_000_000:
@@ -214,8 +246,12 @@ def main():
     modern = modern_country_images()
     names = modern_country_names()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for set_id, fn in (("micronations", micronations), ("pre20-unrecognized", pre20_unrecognized),
-                       ("stateless-peoples", stateless)):
+    sets = (("micronations", micronations), ("pre20-unrecognized", pre20_unrecognized),
+            ("stateless-peoples", stateless), ("sister-republics", sister_republics))
+    only = sys.argv[2:]  # e.g. `download sister-republics` re-scrapes just that set
+    for set_id, fn in sets:
+        if only and set_id not in only:
+            continue
         print(f"{set_id}…", file=sys.stderr)
         entries = fn()
         for e in entries:
