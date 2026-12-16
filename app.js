@@ -244,6 +244,8 @@
       const cats = uniqueInOrder(eraFlags.map((f) => f.categoryId)).map((id) => {
         const fs = eraFlags.filter((f) => f.categoryId === id);
         const key = `historical/${eraId}/${id}`;
+        // Proto-American Variants are all North American: list the flags directly.
+        if (id === "pre20-proto-american-variants") return node(key, fs[0].categoryName, null, fs);
         return node(key, fs[0].categoryName, byContinent(key, fs));
       });
       return node(`historical/${eraId}`, eraName, cats);
@@ -263,7 +265,8 @@
       f.group === g && (!isSecret(f) || secrets));
     // Operations: unlocked after OV blackout, visible only in Acid / Midnight.
     const historical = inGroup("historical").filter((f) => !isOpsFlag(f) || operationsVisible());
-    const mixableHistorical = historical.filter((f) => !isOpsFlag(f));
+    // Flags with no `home` (Proto-American Variants) have nowhere to mix into.
+    const mixableHistorical = historical.filter((f) => !isOpsFlag(f) && f.home);
     const homed = mixHistorical ? mixableHistorical.map(asHome) : [];
     const countries = [...inGroup("countries"), ...homed.filter((f) => f.group === "countries")];
     const errata = [...inGroup("errata"), ...homed.filter((f) => f.group === "errata")];
@@ -885,6 +888,9 @@
     return !!(host && !isContinentName(host) && sameName(flag.name, host));
   }
 
+  // Revolutionary-era US flag variants: the answer is the flag, its parent the United States.
+  const isProtoAmerican = (flag) => flag.categoryId === "pre20-proto-american-variants";
+
   function selfKind(flag) {
     if (flag.group === "countries") return "country";
     if (flag.group === "subnational") {
@@ -908,6 +914,7 @@
       return "polity";
     }
     if (flag.group === "historical") {
+      if (isProtoAmerican(flag)) return "flag";
       if (flag.sovereign) return "dependency";
       if (flag.continent) return "country";
       return "polity";
@@ -943,6 +950,15 @@
       grandparent: null,
       parentOfParent: null,
     });
+
+    if (isProtoAmerican(flag)) {
+      return {
+        self,
+        parent: { name: "United States", kind: "country" },
+        grandparent: continentParent(flag.continent),
+        parentOfParent: null,
+      };
+    }
 
     if (flag.group === "countries" || (flag.group === "historical" && flag.continent && !flag.sovereign && !flag.state && !flag.country)) {
       return asCountry();
