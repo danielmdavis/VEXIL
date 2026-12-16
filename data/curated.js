@@ -162,21 +162,6 @@
       "home": "unrecognized-states"
     },
     {
-      "name": "Klein Vrystaat",
-      "aliases": [
-        "Little Free State"
-      ],
-      "image": "images/historical/Flag_of_Klein_Vrystaat_-_2.svg",
-      "continent": "Africa",
-      "existed": [
-        [
-          1886,
-          1886
-        ]
-      ],
-      "home": "unrecognized-states"
-    },
-    {
       "name": "Mahdist State",
       "image": "images/historical/Flag_of_the_Mahdi_movement_in_Sudan.svg",
       "continent": "Africa",
@@ -565,9 +550,6 @@
     },
     {
       "ref": "pre20-former-unrecognized/nieuwe-republiek"
-    },
-    {
-      "ref": "pre20-former-unrecognized/klein-vrystaat"
     },
     {
       "ref": "pre20-former-unrecognized/griqualand-east"
