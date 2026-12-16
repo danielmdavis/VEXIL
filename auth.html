@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · VEXIL</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <script>
+    (function () {
+      var t = "";
+      try { t = sessionStorage.getItem("vexil-theme") || ""; } catch (e) {}
+      if (t === "brutal" || t === "glitch") t = "bolshevik";
+      if (t === "chrome") t = "dream";
+      if (t && /^[a-z-]+$/.test(t)) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <header>
+    <div class="brand">
+      <h1><button type="button" id="logo-btn" class="logo-btn" aria-haspopup="true"
+              aria-expanded="false" aria-controls="theme-menu" title="Style">VEXIL</button></h1>
+      <span id="theme-label" class="theme-label" hidden></span>
+      <div id="theme-menu" class="theme-menu" role="menu" aria-label="Style">
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="" aria-label="Default style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="acid" aria-label="Acid style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="dream" aria-label="Dream style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="bolshevik" aria-label="Bolshevik style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="midnight" aria-label="Midnight style"><span>VEXIL</span></button>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html" class="tab">Quiz</a>
+      <a href="index.html#gallery" class="tab">Gallery</a>
+      <a href="auth.html" class="tab active" id="auth-nav">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title">Sign in</h1>
+      <p id="auth-lead" class="auth-lead">Welcome back. Your flag stats travel with you.</p>
+      <form id="auth-form" autocomplete="on">
+        <label class="auth-field">
+          <span>Username</span>
+          <input id="auth-username" name="username" type="text" maxlength="32" required autocomplete="username" />
+        </label>
+        <label class="auth-field">
+          <span>Password</span>
+          <input id="auth-password" name="password" type="password" required autocomplete="current-password" />
+        </label>
+        <p id="auth-error" class="auth-error" hidden role="alert"></p>
+        <button type="submit" id="auth-submit" class="auth-submit">Sign in</button>
+      </form>
+      <p class="auth-switch">
+        <span id="auth-switch-label">Need an account?</span>
+        <button type="button" id="auth-switch-btn" class="auth-switch-btn">Sign up</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer auth-footer">
+    <p>
+      © 2026 Daniel Davis. All rights reserved.
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="about.html" class="footer-about">About</a>
+    </p>
+  </footer>
+
+  <script src="auth-client.js"></script>
+  <script>
+    (function () {
+      VexilAuth.applyThemeFromSession();
+      VexilAuth.bindThemeMenu();
+      var mode = "signin"; // or "signup"
+      var title = document.getElementById("auth-title");
+      var lead = document.getElementById("auth-lead");
+      var form = document.getElementById("auth-form");
+      var password = document.getElementById("auth-password");
+      var submit = document.getElementById("auth-submit");
+      var err = document.getElementById("auth-error");
+      var switchLabel = document.getElementById("auth-switch-label");
+      var switchBtn = document.getElementById("auth-switch-btn");
+      var nav = document.getElementById("auth-nav");
+
+      function setError(msg) {
+        if (!msg) {
+          err.hidden = true;
+          err.textContent = "";
+          return;
+        }
+        err.hidden = false;
+        err.textContent = msg;
+      }
+
+      function setMode(next) {
+        mode = next;
+        setError("");
+        if (mode === "signup") {
+          title.textContent = "Sign up";
+          lead.textContent = "Create an account to save flag stats, projects, and secret progress.";
+          password.autocomplete = "new-password";
+          submit.textContent = "Create account";
+          switchLabel.textContent = "Already have an account?";
+          switchBtn.textContent = "Sign in";
+          document.title = "Sign up · VEXIL";
+        } else {
+          title.textContent = "Sign in";
+          lead.textContent = "Welcome back. Your flag stats travel with you.";
+          password.autocomplete = "current-password";
+          submit.textContent = "Sign in";
+          switchLabel.textContent = "Need an account?";
+          switchBtn.textContent = "Sign up";
+          document.title = "Sign in · VEXIL";
+        }
+      }
+
+      switchBtn.addEventListener("click", function () {
+        setMode(mode === "signin" ? "signup" : "signin");
+      });
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        setError("");
+        submit.disabled = true;
+        var username = document.getElementById("auth-username").value.trim();
+        var pass = password.value;
+        try {
+          if (mode === "signup") {
+            await VexilAuth.signup(username, pass);
+          } else {
+            await VexilAuth.login(username, pass);
+          }
+          location.href = "index.html";
+        } catch (ex) {
+          setError(ex.message || "Something went wrong");
+          submit.disabled = false;
+        }
+      });
+
+      VexilAuth.fetchMe().then(function (me) {
+        if (me) {
+          if (nav) {
+            nav.textContent = "Account";
+            nav.href = "account.html";
+          }
+          location.replace("index.html");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

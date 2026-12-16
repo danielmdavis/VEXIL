@@ -1,0 +1,534 @@
+[
+  {
+    "name": "Kabul",
+    "country": "Afghanistan",
+    "continent": "Asia",
+    "basename": "kabul.svg",
+    "commons": "Flag of Kabul.svg"
+  },
+  {
+    "name": "Algiers",
+    "country": "Algeria",
+    "continent": "Africa",
+    "basename": "algiers.svg",
+    "commons": "Flag of Algiers.svg"
+  },
+  {
+    "name": "Buenos Aires",
+    "country": "Argentina",
+    "continent": "South America",
+    "basename": "buenos_aires.svg",
+    "commons": "Flag of Buenos Aires.svg"
+  },
+  {
+    "name": "Yerevan",
+    "country": "Armenia",
+    "continent": "Asia",
+    "basename": "yerevan.svg",
+    "commons": "Flag of Yerevan.svg"
+  },
+  {
+    "name": "Baku",
+    "country": "Azerbaijan",
+    "continent": "Asia",
+    "basename": "baku.svg",
+    "commons": "Flag of Baku, Azerbaijan.svg"
+  },
+  {
+    "name": "Belmopan",
+    "country": "Belize",
+    "continent": "North America",
+    "basename": "belmopan.svg",
+    "commons": "Flag of Belmopan, Belize.svg"
+  },
+  {
+    "name": "Cotonou",
+    "country": "Benin",
+    "continent": "Africa",
+    "basename": "cotonou.svg",
+    "commons": "Flag of Cotonou.svg"
+  },
+  {
+    "name": "Sucre",
+    "country": "Bolivia",
+    "continent": "South America",
+    "basename": "sucre.svg",
+    "commons": "Flag of Sucre.svg"
+  },
+  {
+    "name": "Gaborone",
+    "country": "Botswana",
+    "continent": "Africa",
+    "basename": "gaborone.svg",
+    "commons": "Flag of Gaborone.svg"
+  },
+  {
+    "name": "Praia",
+    "country": "Cape Verde",
+    "continent": "Africa",
+    "basename": "praia.svg",
+    "commons": "Flag of Praia.svg"
+  },
+  {
+    "name": "Bangui",
+    "country": "Central African Republic",
+    "continent": "Africa",
+    "basename": "bangui.svg",
+    "commons": "Flag of Bangui, Central African Republic.svg"
+  },
+  {
+    "name": "Santiago",
+    "country": "Chile",
+    "continent": "South America",
+    "basename": "santiago.svg",
+    "commons": "Flag of Santiago, Chile.svg"
+  },
+  {
+    "name": "Bogotá",
+    "country": "Colombia",
+    "continent": "South America",
+    "basename": "bogota.svg",
+    "commons": "Flag of Bogotá.svg"
+  },
+  {
+    "name": "Djibouti",
+    "country": "Djibouti",
+    "continent": "Africa",
+    "basename": "djibouti.svg",
+    "commons": "Flag of Djibouti.svg"
+  },
+  {
+    "name": "Quito",
+    "country": "Ecuador",
+    "continent": "South America",
+    "basename": "quito.svg",
+    "commons": "Flag of Quito.svg"
+  },
+  {
+    "name": "Cairo",
+    "country": "Egypt",
+    "continent": "Africa",
+    "basename": "cairo.svg",
+    "commons": "Flag of Cairo.svg"
+  },
+  {
+    "name": "Addis Ababa",
+    "country": "Ethiopia",
+    "continent": "Africa",
+    "basename": "addis_ababa.svg",
+    "commons": "Flag of Addis Ababa.svg"
+  },
+  {
+    "name": "Libreville",
+    "country": "Gabon",
+    "continent": "Africa",
+    "basename": "libreville.svg",
+    "commons": "Flag of Libreville, Gabon.svg"
+  },
+  {
+    "name": "Banjul",
+    "country": "The Gambia",
+    "continent": "Africa",
+    "basename": "banjul.svg",
+    "commons": "Flag of Banjul, The Gambia.svg"
+  },
+  {
+    "name": "Tbilisi",
+    "country": "Georgia",
+    "continent": "Asia",
+    "basename": "tbilisi.svg",
+    "commons": "Flag of Tbilisi.svg"
+  },
+  {
+    "name": "Accra",
+    "country": "Ghana",
+    "continent": "Africa",
+    "basename": "accra.svg",
+    "commons": "Flag of Accra.svg"
+  },
+  {
+    "name": "Georgetown",
+    "country": "Guyana",
+    "continent": "South America",
+    "basename": "georgetown.svg",
+    "commons": "Flag of Georgetown.svg"
+  },
+  {
+    "name": "Tegucigalpa",
+    "country": "Honduras",
+    "continent": "North America",
+    "basename": "tegucigalpa.svg",
+    "commons": "Flag of Tegucigalpa.svg"
+  },
+  {
+    "name": "New Delhi",
+    "country": "India",
+    "continent": "Asia",
+    "basename": "new_delhi.svg",
+    "commons": "Flag of New Delhi.svg"
+  },
+  {
+    "name": "Tehran",
+    "country": "Iran",
+    "continent": "Asia",
+    "basename": "tehran.svg",
+    "commons": "Flag of Tehran.svg"
+  },
+  {
+    "name": "Baghdad",
+    "country": "Iraq",
+    "continent": "Asia",
+    "basename": "baghdad.svg",
+    "commons": "Flag of Baghdad.svg"
+  },
+  {
+    "name": "Jerusalem",
+    "country": "Israel",
+    "continent": "Asia",
+    "basename": "jerusalem.svg",
+    "commons": "Flag of Jerusalem.svg"
+  },
+  {
+    "name": "Kingston",
+    "country": "Jamaica",
+    "continent": "North America",
+    "basename": "kingston.svg",
+    "commons": "Flag of Kingston.svg"
+  },
+  {
+    "name": "Tokyo",
+    "country": "Japan",
+    "continent": "Asia",
+    "basename": "tokyo.svg",
+    "commons": "Flag of Tokyo.svg"
+  },
+  {
+    "name": "Amman",
+    "country": "Jordan",
+    "continent": "Asia",
+    "basename": "amman.svg",
+    "commons": "Flag of Amman.svg"
+  },
+  {
+    "name": "Astana",
+    "country": "Kazakhstan",
+    "continent": "Asia",
+    "basename": "astana.svg",
+    "commons": "Flag of Astana.svg"
+  },
+  {
+    "name": "Nairobi",
+    "country": "Kenya",
+    "continent": "Africa",
+    "basename": "nairobi.svg",
+    "commons": "Flag of Nairobi.svg"
+  },
+  {
+    "name": "Kuwait City",
+    "country": "Kuwait",
+    "continent": "Asia",
+    "basename": "kuwait_city.svg",
+    "commons": "Flag of Kuwait City.svg"
+  },
+  {
+    "name": "Bishkek",
+    "country": "Kyrgyzstan",
+    "continent": "Asia",
+    "basename": "bishkek.svg",
+    "commons": "Flag of Bishkek.svg"
+  },
+  {
+    "name": "Vientiane",
+    "country": "Laos",
+    "continent": "Asia",
+    "basename": "vientiane.svg",
+    "commons": "Flag of Vientiane, Laos.svg"
+  },
+  {
+    "name": "Beirut",
+    "country": "Lebanon",
+    "continent": "Asia",
+    "basename": "beirut.svg",
+    "commons": "Flag of Beirut.svg"
+  },
+  {
+    "name": "Monrovia",
+    "country": "Liberia",
+    "continent": "Africa",
+    "basename": "monrovia.svg",
+    "commons": "Flag of Monrovia, Liberia.svg"
+  },
+  {
+    "name": "Tripoli",
+    "country": "Libya",
+    "continent": "Africa",
+    "basename": "tripoli.svg",
+    "commons": "Flag of Tripoli, Libya.svg"
+  },
+  {
+    "name": "Antananarivo",
+    "country": "Madagascar",
+    "continent": "Africa",
+    "basename": "antananarivo.svg",
+    "commons": "Flag of Antananarivo, Madagascar.svg"
+  },
+  {
+    "name": "Kuala Lumpur",
+    "country": "Malaysia",
+    "continent": "Asia",
+    "basename": "kuala_lumpur.svg",
+    "commons": "Flag of Kuala Lumpur.svg"
+  },
+  {
+    "name": "Majuro",
+    "country": "Marshall Islands",
+    "continent": "Oceania",
+    "basename": "majuro.svg",
+    "commons": "Flag of Majuro, Marshall Islands.svg"
+  },
+  {
+    "name": "Port Louis",
+    "country": "Mauritius",
+    "continent": "Africa",
+    "basename": "port_louis.svg",
+    "commons": "Flag of Port Louis, Mauritius.svg"
+  },
+  {
+    "name": "Mexico City",
+    "country": "Mexico",
+    "continent": "North America",
+    "basename": "mexico_city.svg",
+    "commons": "Flag of Mexico City.svg"
+  },
+  {
+    "name": "Ulaanbaatar",
+    "country": "Mongolia",
+    "continent": "Asia",
+    "basename": "ulaanbaatar.svg",
+    "commons": "Flag of Ulaanbaatar, Mongolia.svg"
+  },
+  {
+    "name": "Rabat",
+    "country": "Morocco",
+    "continent": "Africa",
+    "basename": "rabat.svg",
+    "commons": "Flag of Rabat.svg"
+  },
+  {
+    "name": "Naypyidaw",
+    "country": "Myanmar",
+    "continent": "Asia",
+    "basename": "naypyidaw.svg",
+    "commons": "Flag of Naypyidaw.svg"
+  },
+  {
+    "name": "Kathmandu",
+    "country": "Nepal",
+    "continent": "Asia",
+    "basename": "kathmandu.svg",
+    "commons": "Flag of Kathmandu.svg"
+  },
+  {
+    "name": "Wellington",
+    "country": "New Zealand",
+    "continent": "Oceania",
+    "basename": "wellington.svg",
+    "commons": "Flag of Wellington.svg"
+  },
+  {
+    "name": "Managua",
+    "country": "Nicaragua",
+    "continent": "North America",
+    "basename": "managua.svg",
+    "commons": "Flag of Managua.svg"
+  },
+  {
+    "name": "Abuja",
+    "country": "Nigeria",
+    "continent": "Africa",
+    "basename": "abuja.svg",
+    "commons": "Flag of Abuja.svg"
+  },
+  {
+    "name": "Muscat",
+    "country": "Oman",
+    "continent": "Asia",
+    "basename": "muscat.svg",
+    "commons": "Flag of Muscat.svg"
+  },
+  {
+    "name": "Ramallah",
+    "country": "Palestine",
+    "continent": "Asia",
+    "basename": "ramallah.svg",
+    "commons": "Flag of Ramallah.svg"
+  },
+  {
+    "name": "Asunción",
+    "country": "Paraguay",
+    "continent": "South America",
+    "basename": "asuncion.svg",
+    "commons": "Flag of Asunción.svg"
+  },
+  {
+    "name": "Lima",
+    "country": "Peru",
+    "continent": "South America",
+    "basename": "lima.svg",
+    "commons": "Flag of Lima.svg"
+  },
+  {
+    "name": "Manila",
+    "country": "Philippines",
+    "continent": "Asia",
+    "basename": "manila.svg",
+    "commons": "Flag of Manila.svg"
+  },
+  {
+    "name": "Castries",
+    "country": "Saint Lucia",
+    "continent": "North America",
+    "basename": "castries.svg",
+    "commons": "Flag of Castries.svg"
+  },
+  {
+    "name": "São Tomé",
+    "country": "São Tomé and Príncipe",
+    "continent": "Africa",
+    "basename": "sao_tome.svg",
+    "commons": "Flag of Sao Tome.svg"
+  },
+  {
+    "name": "Dakar",
+    "country": "Senegal",
+    "continent": "Africa",
+    "basename": "dakar.svg",
+    "commons": "Flag of Dakar, Senegal.svg"
+  },
+  {
+    "name": "Freetown",
+    "country": "Sierra Leone",
+    "continent": "Africa",
+    "basename": "freetown.svg",
+    "commons": "Flag of Freetown, Sierra Leone.svg"
+  },
+  {
+    "name": "Singapore",
+    "country": "Singapore",
+    "continent": "Asia",
+    "basename": "singapore.svg",
+    "commons": "Flag of Singapore.svg"
+  },
+  {
+    "name": "Honiara",
+    "country": "Solomon Islands",
+    "continent": "Oceania",
+    "basename": "honiara.svg",
+    "commons": "Flag of Honiara.svg"
+  },
+  {
+    "name": "Mogadishu",
+    "country": "Somalia",
+    "continent": "Africa",
+    "basename": "mogadishu.svg",
+    "commons": "Flag of Mogadishu, Somalia.svg"
+  },
+  {
+    "name": "Pretoria",
+    "country": "South Africa",
+    "continent": "Africa",
+    "basename": "pretoria.svg",
+    "commons": "Flag of Pretoria.svg"
+  },
+  {
+    "name": "Seoul",
+    "country": "South Korea",
+    "continent": "Asia",
+    "basename": "seoul.svg",
+    "commons": "Flag of Seoul.svg"
+  },
+  {
+    "name": "Khartoum",
+    "country": "Sudan",
+    "continent": "Africa",
+    "basename": "khartoum.svg",
+    "commons": "Flag of Khartoum, Sudan.svg"
+  },
+  {
+    "name": "Damascus",
+    "country": "Syria",
+    "continent": "Asia",
+    "basename": "damascus.svg",
+    "commons": "Flag of Damascus.svg"
+  },
+  {
+    "name": "Bangkok",
+    "country": "Thailand",
+    "continent": "Asia",
+    "basename": "bangkok.svg",
+    "commons": "Flag of Bangkok.svg"
+  },
+  {
+    "name": "Dili",
+    "country": "Timor-Leste",
+    "continent": "Asia",
+    "basename": "dili.svg",
+    "commons": "Flag of Dili.svg"
+  },
+  {
+    "name": "Funafuti",
+    "country": "Tuvalu",
+    "continent": "Oceania",
+    "basename": "funafuti.svg",
+    "commons": "Flag of Funafuti.svg"
+  },
+  {
+    "name": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "continent": "Asia",
+    "basename": "abu_dhabi.svg",
+    "commons": "Flag of Abu Dhabi.svg"
+  },
+  {
+    "name": "Washington, D.C.",
+    "country": "United States",
+    "continent": "North America",
+    "basename": "washington_dc.svg",
+    "commons": null
+  },
+  {
+    "name": "Tashkent",
+    "country": "Uzbekistan",
+    "continent": "Asia",
+    "basename": "tashkent.svg",
+    "commons": "Flag of Tashkent.svg"
+  },
+  {
+    "name": "Port Vila",
+    "country": "Vanuatu",
+    "continent": "Oceania",
+    "basename": "port_vila.svg",
+    "commons": "Flag of Port Vila.svg"
+  },
+  {
+    "name": "Caracas",
+    "country": "Venezuela",
+    "continent": "South America",
+    "basename": "caracas.svg",
+    "commons": "Flag of Caracas.svg"
+  },
+  {
+    "name": "Harare",
+    "country": "Zimbabwe",
+    "continent": "Africa",
+    "basename": "harare.svg",
+    "commons": "Flag of Harare.svg"
+  },
+  {
+    "name": "Ottawa",
+    "country": "Canada",
+    "continent": "North America",
+    "basename": "ottawa.svg",
+    "commons": null
+  }
+]
