@@ -33,6 +33,7 @@
     {
       "name": "Great Republic of Rough and Ready",
       "image": "images/historical/Flag_of_The_Great_Republic_of_Rough_and_Ready.svg",
+      "quizImage": "images/historical-censored/Flag_of_The_Great_Republic_of_Rough_and_Ready.svg",
       "continent": "North America",
       "existed": [
         [
@@ -598,6 +599,7 @@
     {
       "name": "Conch Republic",
       "image": "images/micronations/Flag_of_Key_West,_Florida.svg",
+      "quizImage": "images/micronations-censored/Flag_of_Key_West,_Florida.svg",
       "country": "United States",
       "continent": "North America",
       "status": "current"
@@ -627,6 +629,7 @@
     {
       "name": "Free Borough of Llanrwst",
       "image": "images/micronations/Flag_of_the_Free_Borough_of_Llanrwst.svg",
+      "quizImage": "images/micronations-censored/Flag_of_the_Free_Borough_of_Llanrwst.svg",
       "country": "United Kingdom",
       "continent": "Europe",
       "status": "current"
@@ -639,6 +642,7 @@
     {
       "name": "Free Republic of Wendland",
       "image": "images/micronations/Rfw_neu.png",
+      "quizImage": "images/micronations-censored/Rfw_neu.png",
       "country": "Germany",
       "continent": "Europe",
       "status": "former"
@@ -773,6 +777,7 @@
     {
       "name": "Nova Roma",
       "image": "images/micronations/Nova_Roma_Flag.svg",
+      "quizImage": "images/micronations-censored/Nova_Roma_Flag.svg",
       "status": "current"
     },
     {
@@ -790,6 +795,7 @@
     {
       "name": "Principality of Filettino",
       "image": "images/micronations/Flag_of_the_Principality_of_Filettino.png",
+      "quizImage": "images/micronations-censored/Flag_of_the_Principality_of_Filettino.png",
       "country": "Italy",
       "continent": "Europe",
       "status": "current"
@@ -797,6 +803,7 @@
     {
       "name": "Principality of Freedonia",
       "image": "images/micronations/Flag_of_Freedonia.svg",
+      "quizImage": "images/micronations-censored/Flag_of_Freedonia.svg",
       "country": "United States",
       "continent": "North America",
       "status": "former"
@@ -821,13 +828,6 @@
       "country": "France",
       "continent": "Europe",
       "status": "current"
-    },
-    {
-      "name": "Principality of Marlborough",
-      "image": "images/micronations/Flag_of_Australia.svg",
-      "country": "Australia",
-      "continent": "Oceania",
-      "status": "former"
     },
     {
       "name": "Principality of Outer Baldonia",
@@ -914,6 +914,7 @@
     {
       "name": "Republic of Parva Domus Magna Quies",
       "image": "images/micronations/Bandera_Parva_Domus.svg",
+      "quizImage": "images/micronations-censored/Bandera_Parva_Domus.svg",
       "country": "Uruguay",
       "continent": "South America",
       "status": "current"
@@ -921,6 +922,7 @@
     {
       "name": "Republic of Rose Island",
       "image": "images/micronations/Rose_Island_Micronation_flag.svg",
+      "quizImage": "images/micronations-censored/Rose_Island_Micronation_flag.svg",
       "country": "Italy",
       "continent": "Europe",
       "status": "former"
@@ -1008,6 +1010,7 @@
     {
       "name": "Andalusians",
       "image": "images/stateless-peoples/Flag_of_Andalucía.svg",
+      "quizImage": "images/stateless-peoples-censored/Flag_of_Andalucía.svg",
       "continent": "Europe"
     },
     {

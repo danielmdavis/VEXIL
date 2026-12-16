@@ -702,7 +702,9 @@
     "duplicate": false,
     "image": "images/micronations/Flag_of_Australia.svg",
     "bytes": 1586,
-    "concerns": []
+    "concerns": [
+      "file is a present-day country's flag"
+    ]
   },
   {
     "name": "Republic of Minerva",

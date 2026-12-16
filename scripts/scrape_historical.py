@@ -88,6 +88,11 @@ FORMER_STATES = [
       ["Fiume"]),
     p("Second Spanish Republic", "Europe", [[1931, 1939]], COUNTRY, "Flag of Spain (1931–1939).svg",
       ["Spanish Republic"]),
+    # The union had no single flag: each kingdom flew its own with the union mark.
+    p("Sweden-Norway", "Europe", [[1814, 1905]], COUNTRY,
+      aliases=["United Kingdoms of Sweden and Norway"],
+      files=[("Swedish civil ensign (1844–1905).svg", "Sweden, 1844–1905"),
+             ("Norge-Unionsflagg-1844.svg", "Norway, 1844–1899")]),
     p("Soviet Union", "Europe", [[1922, 1991]], COUNTRY, "Flag of the Soviet Union.svg",
       ["USSR", "U.S.S.R.", "Union of Soviet Socialist Republics"]),
     p("Kingdom of Yugoslavia", "Europe", [[1918, 1941]], COUNTRY,

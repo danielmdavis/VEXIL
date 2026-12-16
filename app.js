@@ -354,9 +354,9 @@
       node("municipal", "Municipalities", byCountry("municipal", inGroup("municipal"))),
     ];
     if (!mixMiscellanea) tree.push(node("miscellanea", "Territorial Miscellanea", miscTree(miscellanea)));
-    if (!mixHistorical && historical.length) tree.push(historicalTree(historical));
     const nonTerritorial = inGroup("non-territorial");
     if (nonTerritorial.length) tree.push(nonTerritorialTree(nonTerritorial));
+    if (!mixHistorical && historical.length) tree.push(historicalTree(historical));
     return tree;
   }
 
