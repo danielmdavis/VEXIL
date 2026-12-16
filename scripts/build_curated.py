@@ -70,6 +70,7 @@ PRE20_DROP = {
     "Republic of Pirates",         # no state flag; Jolly Roger never adopted as one
     "Eastern Hungarian Kingdom",   # John I's personal banner
     "Peruvian Republic",           # just Peru's national flag of the time
+    "Klein Vrystaat",              # same flag as the South African Republic (Vierkleur)
     # merged into other entries below
     "South Carolina", "Free State of Mariquita", "Second Republic of Venezuela",
     "Third Republic of Venezuela",
@@ -84,7 +85,6 @@ PRE20_RENAME = {
 PRE20_ALIASES = {
     "Republic of Baja California": ["Republic of Sonora"],
     "Nieuwe Republiek": ["New Republic"],
-    "Klein Vrystaat": ["Little Free State"],
 }
 # Extra flag versions for merged entities: name -> [(folder file, label), ...] (main first).
 PRE20_VARIANTS = {
@@ -133,7 +133,6 @@ BOER = [
     "former-states/orange-free-state", "former-states/south-african-republic",
     "pre20-former-unrecognized/natalia-republic", "pre20-former-unrecognized/stellaland",
     "pre20-former-unrecognized/republic-of-goshen", "pre20-former-unrecognized/nieuwe-republiek",
-    "pre20-former-unrecognized/klein-vrystaat",
     "pre20-former-unrecognized/griqualand-east",  # Griqua, honorary Boer republic
 ]
 
