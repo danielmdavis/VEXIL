@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account · VEXIL</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <script>
+    (function () {
+      var t = "";
+      try { t = sessionStorage.getItem("vexil-theme") || ""; } catch (e) {}
+      if (t === "brutal" || t === "glitch") t = "bolshevik";
+      if (t === "chrome") t = "dream";
+      if (t && /^[a-z-]+$/.test(t)) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <header>
+    <div class="brand">
+      <h1><button type="button" id="logo-btn" class="logo-btn" aria-haspopup="true"
+              aria-expanded="false" aria-controls="theme-menu" title="Style">VEXIL</button></h1>
+      <span id="theme-label" class="theme-label" hidden></span>
+      <div id="theme-menu" class="theme-menu" role="menu" aria-label="Style">
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="" aria-label="Default style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="acid" aria-label="Acid style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="dream" aria-label="Dream style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="bolshevik" aria-label="Bolshevik style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="midnight" aria-label="Midnight style"><span>VEXIL</span></button>
+      </div>
+    </div>
+    <nav>
+      <div class="dev-tools-wrap" id="account-dev-tools" hidden>
+        <div id="dev-tools-extras" class="dev-tools-extras" aria-hidden="true">
+          <button type="button" id="dev-reset-secrets" class="dev-tool-action">reset all secrets</button>
+          <button type="button" id="dev-skip-countdowns" class="dev-tool-action">skip countdowns</button>
+          <button type="button" id="dev-show-operations" class="dev-tool-action">show operations</button>
+          <span id="dev-ov-status" class="dev-ov-status" hidden></span>
+          <span id="dev-ops-status" class="dev-ov-status" hidden></span>
+        </div>
+        <button type="button" id="dev-tools-btn" class="dev-tools-btn" aria-expanded="false"
+                aria-controls="dev-tools-extras">Dev Tools</button>
+      </div>
+      <a href="index.html" class="tab">Quiz</a>
+      <a href="index.html#gallery" class="tab">Gallery</a>
+      <a href="account.html" class="tab active" id="auth-nav">Account</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card account-card" aria-labelledby="account-title">
+      <h1 id="account-title">Account</h1>
+      <div class="account-stack">
+        <div class="account-row">
+          <span class="account-label">Username</span>
+          <span id="account-username" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Date joined</span>
+          <span id="account-joined" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Correct flags (unique)</span>
+          <span id="account-correct-unique" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Correct flags (total)</span>
+          <span id="account-correct-total" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Favorite category</span>
+          <span id="account-favorite" class="account-value">…</span>
+        </div>
+        <div class="account-actions">
+          <button type="button" id="account-reset" class="account-reset">Reset my stats</button>
+          <button type="button" id="account-logout" class="account-logout">Log out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer auth-footer">
+    <p>
+      © 2026 Daniel Davis. All rights reserved.
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="about.html" class="footer-about">About</a>
+    </p>
+  </footer>
+
+  <div id="account-confirm" class="account-confirm hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="account-confirm-card">
+      <h2 id="confirm-title">Reset my stats?</h2>
+      <p>This erases all learning progress and flag statistics without altering any aliases. This cannot be undone.</p>
+      <div class="account-confirm-actions">
+        <button type="button" id="confirm-cancel">Cancel</button>
+        <button type="button" id="confirm-ok" class="account-confirm-danger">Reset my stats</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth-client.js"></script>
+  <script>
+    (function () {
+      VexilAuth.applyThemeFromSession();
+      VexilAuth.bindThemeMenu();
+      var STORE_KEY = "flag-practice-v1";
+      var OMNIA_KEY = "vexil-arg-omnia-v1";
+      var OMNIA_MS = 5 * 60 * 1000;
+      var usernameEl = document.getElementById("account-username");
+      var joinedEl = document.getElementById("account-joined");
+      var uniqueEl = document.getElementById("account-correct-unique");
+      var totalEl = document.getElementById("account-correct-total");
+      var favoriteEl = document.getElementById("account-favorite");
+      var resetBtn = document.getElementById("account-reset");
+      var logoutBtn = document.getElementById("account-logout");
+      var confirmEl = document.getElementById("account-confirm");
+      var confirmCancel = document.getElementById("confirm-cancel");
+      var confirmOk = document.getElementById("confirm-ok");
+      var wrap = document.getElementById("account-dev-tools");
+      var extras = document.getElementById("dev-tools-extras");
+      var toolsBtn = document.getElementById("dev-tools-btn");
+      var ovStatus = document.getElementById("dev-ov-status");
+      var opsStatus = document.getElementById("dev-ops-status");
+
+      function showConfirm(open) {
+        confirmEl.classList.toggle("hidden", !open);
+        confirmEl.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+
+      function emptyStore() {
+        return {
+          aliases: {}, history: {}, removedAliases: {},
+          status: {}, categoryStatus: {}, statusAt: {}, categoryStatusAt: {},
+          categoryRuns: {},
+        };
+      }
+
+      function clearLocalStats() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+          var next = emptyStore();
+          next.aliases = raw.aliases || {};
+          next.removedAliases = raw.removedAliases || raw.removedAlts || {};
+          localStorage.setItem(STORE_KEY, JSON.stringify(next));
+        } catch {}
+      }
+
+      function renderFavorite(me) {
+        var fav = me && me.favoriteCategory;
+        if (!fav && me && Array.isArray(me.favoriteCategories) && me.favoriteCategories[0]) {
+          fav = me.favoriteCategories[0];
+        }
+        favoriteEl.textContent = fav && fav.name ? fav.name : "—";
+      }
+
+      function loadOmnia() {
+        try {
+          return Object.assign({
+            themeChanged: false,
+            quizzesToSkip: null,
+            seenAt: null,
+            galleryDismissed: false,
+            galleryHostKey: null,
+            diac: false,
+            ops: null,
+          }, JSON.parse(localStorage.getItem(OMNIA_KEY) || "{}"));
+        } catch {
+          return {
+            themeChanged: false, quizzesToSkip: null, seenAt: null,
+            galleryDismissed: false, galleryHostKey: null, diac: false, ops: null,
+          };
+        }
+      }
+
+      function saveOmnia(omnia) {
+        localStorage.setItem(OMNIA_KEY, JSON.stringify(omnia));
+        refreshDevStatus();
+      }
+
+      function refreshDevStatus() {
+        var omnia = loadOmnia();
+        var ov = "";
+        if (omnia.galleryDismissed) ov = "OV dismissed";
+        else if (omnia.seenAt) {
+          var left = OMNIA_MS - (Date.now() - omnia.seenAt);
+          ov = left > 0 ? ("OV " + Math.ceil(left / 1000) + "s") : "OV ready";
+        } else if (omnia.themeChanged) {
+          ov = omnia.quizzesToSkip === 0 ? "OV next quiz" : "OV armed";
+        }
+        ovStatus.hidden = !ov;
+        ovStatus.textContent = ov;
+        if (!omnia.diac || omnia.ops == null) {
+          opsStatus.hidden = true;
+          opsStatus.textContent = "";
+        } else {
+          opsStatus.hidden = false;
+          opsStatus.textContent = "ops " + omnia.ops;
+        }
+      }
+
+      function setDevOpen(open) {
+        extras.classList.toggle("open", open);
+        extras.setAttribute("aria-hidden", open ? "false" : "true");
+        toolsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) refreshDevStatus();
+      }
+
+      function fill(me) {
+        usernameEl.textContent = me.username;
+        joinedEl.textContent = VexilAuth.formatJoined(me.createdAt);
+        var unique = me.flagsCorrectUnique != null ? me.flagsCorrectUnique : me.flagsCorrect;
+        uniqueEl.textContent = String(unique != null ? unique : 0);
+        totalEl.textContent = String(me.flagsCorrectTotal != null ? me.flagsCorrectTotal : 0);
+        renderFavorite(me);
+      }
+
+      function isDevUser(me) {
+        return !!(me && (me.admin || String(me.username || "").toLowerCase() === "ddavis"));
+      }
+
+      VexilAuth.fetchMe().then(function (me) {
+        if (!me) {
+          location.replace("auth.html");
+          return;
+        }
+        fill(me);
+        if (wrap) wrap.hidden = !isDevUser(me);
+      });
+
+      toolsBtn.addEventListener("click", function () {
+        setDevOpen(!extras.classList.contains("open"));
+      });
+      document.addEventListener("click", function (e) {
+        if (!wrap || wrap.hidden) return;
+        if (!wrap.contains(e.target)) setDevOpen(false);
+      });
+
+      document.getElementById("dev-reset-secrets").addEventListener("click", function () {
+        saveOmnia({
+          themeChanged: false, quizzesToSkip: null, seenAt: null,
+          galleryDismissed: false, galleryHostKey: null, diac: false, ops: null,
+        });
+      });
+      document.getElementById("dev-skip-countdowns").addEventListener("click", function () {
+        var omnia = loadOmnia();
+        if (omnia.themeChanged && !omnia.seenAt && !omnia.galleryDismissed) {
+          omnia.quizzesToSkip = 0;
+        }
+        if (omnia.seenAt && !omnia.galleryDismissed) {
+          var left = OMNIA_MS - (Date.now() - omnia.seenAt);
+          if (left > 0) omnia.seenAt = Date.now() - OMNIA_MS;
+          omnia.galleryHostKey = null;
+        }
+        saveOmnia(omnia);
+      });
+      document.getElementById("dev-show-operations").addEventListener("click", function () {
+        var omnia = loadOmnia();
+        omnia.diac = true;
+        if (omnia.ops == null) omnia.ops = 0;
+        saveOmnia(omnia);
+        try { sessionStorage.setItem("vexil-theme", "acid"); } catch (e) {}
+        document.documentElement.dataset.theme = "acid";
+        VexilAuth.applyThemeFromSession();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        showConfirm(true);
+      });
+      confirmCancel.addEventListener("click", function () {
+        showConfirm(false);
+      });
+      confirmEl.addEventListener("click", function (e) {
+        if (e.target === confirmEl) showConfirm(false);
+      });
+      confirmOk.addEventListener("click", async function () {
+        confirmOk.disabled = true;
+        try {
+          var reset = await VexilAuth.resetStats();
+          clearLocalStats();
+          uniqueEl.textContent = "0";
+          totalEl.textContent = "0";
+          renderFavorite(reset || {});
+          showConfirm(false);
+        } catch (ex) {
+          alert(ex.message || "Reset failed");
+        } finally {
+          confirmOk.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener("click", async function () {
+        logoutBtn.disabled = true;
+        await VexilAuth.logout();
+        // Drop account-scoped aliases from this browser so they don't leak to guests.
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+          raw.aliases = {};
+          raw.removedAliases = {};
+          localStorage.setItem(STORE_KEY, JSON.stringify(raw));
+        } catch (e) {}
+        location.href = "auth.html";
+      });
+    })();
+  </script>
+</body>
+</html>

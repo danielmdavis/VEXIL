@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+data/progress.json
+data/users.json
+data/user-progress/
+.env
+.vercel
+.env*
+.DS_Store

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEXIL</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <script>
+    (function () {
+      // Drop legacy ?theme= from the address bar — theme lives in sessionStorage, not the URL.
+      if (location.search) {
+        var url = new URL(location.href);
+        if (url.searchParams.has("theme")) {
+          url.searchParams.delete("theme");
+          var q = url.searchParams.toString();
+          history.replaceState(null, "", url.pathname + (q ? "?" + q : "") + url.hash);
+        }
+      }
+      try {
+        var t = sessionStorage.getItem("vexil-theme") || "";
+        if (t === "brutal" || t === "glitch") t = "bolshevik";
+        if (t === "chrome") t = "dream";
+        if (t && /^[a-z-]+$/.test(t)) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      var SEEN_KEY = "vexil-seen";
+      function hasVisited() {
+        try {
+          if (localStorage.getItem(SEEN_KEY) === "1") return true;
+          if (localStorage.getItem("flag-practice-v1")
+              || localStorage.getItem("flag-practice-prefs-v1")
+              || localStorage.getItem("flag-practice-setup-v4")) return true;
+        } catch (e) {}
+        return /(?:^|; )vexil_seen=1(?:;|$)/.test(document.cookie);
+      }
+      function markVisited() {
+        try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
+        document.cookie = "vexil_seen=1; Path=/; Max-Age=34560000; SameSite=Lax";
+      }
+      var firstVisit = !hasVisited();
+      window.vexilFirstVisit = firstVisit;
+      window.vexilMarkVisited = markVisited;
+      var ua = navigator.userAgent || "";
+      window.vexilMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || "") || /Macintosh|Mac OS X/.test(ua);
+      if (firstVisit) document.documentElement.dataset.firstVisit = "1";
+      var phone = /Android|webOS|iPhone|iPad|iPod|Mobile/i.test(ua);
+      var narrow = window.matchMedia && window.matchMedia("(max-width: 820px)").matches;
+      var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      var mobile = phone || (narrow && coarse);
+      if (firstVisit && mobile) document.documentElement.classList.add("visit-gate", "mobile-gate");
+      else if (firstVisit) document.documentElement.classList.add("visit-gate", "desktop-gate");
+      else markVisited();
+    })();
+  </script>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="mobile-gate" class="visit-gate mobile-gate">
+    <div class="visit-gate-inner">
+      <p>VEXIL is as much a typing game as it is a flag memorization game. For the intended experience, play with a keyboard. Not all functionality is available on mobile.</p>
+      <button type="button" id="mobile-gate-ok" class="primary">I understand</button>
+    </div>
+  </div>
+  <div id="desktop-gate" class="visit-gate desktop-gate">
+    <div class="visit-gate-inner">
+      <div class="welcome-copy">
+        <p>VEXIL is a self-directed flag memorization app. All learning goals are set by the user, and metrics exist solely to support learning. Consider exploring challenging flag categories in the gallery before committing them to a project. Simply type your answers; they submit automatically.</p>
+        <div class="keys welcome-keys">
+          <span class="key-combo"><kbd>Enter</kbd></span>
+          <span class="key-label">show answer / next</span>
+          <span class="key-combo"><kbd>Tab</kbd></span>
+          <span class="key-label">or click: cycle through alternate flags</span>
+          <span class="key-combo"><kbd class="key-mod">⌘</kbd><kbd>Enter</kbd></span>
+          <span class="key-label">count as correct once</span>
+          <span class="key-combo"><kbd class="key-mod">⌘</kbd><kbd class="key-shift">⇧</kbd><kbd>Enter</kbd></span>
+          <span class="key-label">add as alternative correct answer alias</span>
+        </div>
+      </div>
+      <button type="button" id="desktop-gate-ok" class="primary">Go to VEXIL</button>
+    </div>
+  </div>
+  <header>
+    <div class="brand">
+      <h1><button type="button" id="logo-btn" class="logo-btn" aria-haspopup="true"
+              aria-expanded="false" aria-controls="theme-menu" title="Style">VEXIL</button></h1>
+      <span id="theme-label" class="theme-label" hidden></span>
+      <div id="theme-menu" class="theme-menu" role="menu" aria-label="Style">
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="" aria-label="Default style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="acid" aria-label="Acid style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="dream" aria-label="Dream style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="bolshevik" aria-label="Bolshevik style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="midnight" aria-label="Midnight style"><span>VEXIL</span></button>
+      </div>
+    </div>
+    <nav>
+      <div class="dev-tools-wrap" hidden>
+        <div id="dev-tools-extras" class="dev-tools-extras" aria-hidden="true">
+          <button type="button" id="dev-reset-secrets" class="dev-tool-action">reset all secrets</button>
+          <button type="button" id="dev-skip-countdowns" class="dev-tool-action">skip countdowns</button>
+          <button type="button" id="dev-show-operations" class="dev-tool-action">show operations</button>
+          <span id="dev-ov-status" class="dev-ov-status" hidden></span>
+          <span id="dev-ops-status" class="dev-ov-status" hidden></span>
+        </div>
+        <button type="button" id="dev-tools-btn" class="dev-tools-btn" aria-expanded="false"
+                aria-controls="dev-tools-extras">Dev Tools</button>
+      </div>
+      <button class="tab active" data-view="quiz">Quiz</button>
+      <button class="tab" data-view="gallery">Gallery</button>
+      <a href="auth.html" id="auth-nav" class="tab auth-nav">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-quiz" class="view">
+      <div class="quiz-controls">
+        <div id="quiz-nav" class="btn-row">
+          <button id="new-btn">New quiz</button>
+          <button id="restart-btn">Restart quiz</button>
+        </div>
+        <span id="progress"></span>
+      </div>
+
+      <div id="quiz-setup" class="hidden">
+        <fieldset>
+          <legend>Competency</legend>
+          <div id="competency-options"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Categories</legend>
+          <label class="option all-option">
+            <input type="checkbox" id="cat-all" /> All
+            <span class="count" id="cat-all-count"></span>
+          </label>
+          <div id="category-options"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Options</legend>
+          <label class="option">
+            <input type="checkbox" id="opt-answer-parent" data-pref="answerParent" /> Answer for Parent
+          </label>
+          <label class="option">
+            <input type="checkbox" id="opt-answer-grandparent" data-pref="answerGrandparent" /> Answer for Grandparent
+          </label>
+          <label class="option mix-option">
+            <input type="checkbox" class="mix-toggle" data-pref="mixErrata" /> Mix in Territorial Errata
+          </label>
+          <label class="option mix-option">
+            <input type="checkbox" class="mix-toggle" data-pref="mixHistorical" /> Mix in Historical
+          </label>
+        </fieldset>
+        <button id="take-btn" class="primary">Take quiz</button>
+      </div>
+
+      <div id="quiz-card" class="hidden">
+        <div class="flag-frame">
+          <div class="flag-slot">
+            <img id="quiz-flag" alt="Flag to identify" />
+          </div>
+          <div id="quiz-flag-variant" class="variant"></div>
+        </div>
+        <input id="guess" type="text" autocomplete="off" autocorrect="off"
+               autocapitalize="off" spellcheck="false" placeholder="Name this polity…" />
+        <div id="feedback"></div>
+        <div id="reveal" class="hidden">
+          <div class="reveal-row"><span class="label">Answer</span> <span id="reveal-answer"></span></div>
+          <div class="reveal-row"><span class="label">Your answer</span> <span id="reveal-guess"></span></div>
+          <div id="reveal-note" class="hidden"></div>
+          <div id="reveal-aliases"></div>
+        </div>
+        <div class="keys">
+          <span><kbd>Enter</kbd> show answer / next</span>
+          <span><kbd>Tab</kbd> or click: cycle through alternate flags</span>
+          <span><kbd class="key-mod">⌘</kbd><kbd>Enter</kbd> count as correct once</span>
+          <span><kbd class="key-mod">⌘</kbd><kbd class="key-shift">⇧</kbd><kbd>Enter</kbd> add as alternative correct answer alias</span>
+        </div>
+      </div>
+
+      <div id="quiz-empty" class="hidden"></div>
+
+      <div id="quiz-done" class="hidden">
+        <h2 id="done-score"></h2>
+        <div id="done-misses"></div>
+        <div class="done-actions">
+          <div id="done-commit-row" class="btn-row">
+            <button id="promote-btn" class="hidden">Mark Pending as Project</button>
+            <button id="discard-btn" class="hidden">Don't Commit Results</button>
+          </div>
+          <div id="done-nav-slot" class="btn-row">
+            <button id="misses-btn">Retry misses</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-gallery" class="view hidden">
+      <div class="gallery-controls">
+        <input id="gallery-search" type="search" placeholder="Filter by name or alias…" />
+        <label class="option">
+          <input type="checkbox" class="mix-toggle" data-pref="mixErrata" /> Mix in Territorial Errata
+        </label>
+        <label class="option">
+          <input type="checkbox" class="mix-toggle" data-pref="mixHistorical" /> Mix in Historical
+        </label>
+        <select id="gallery-status" aria-label="Filter by status">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="project">Project</option>
+          <option value="learned">Learned</option>
+          <option value="learned-due">Due for Review</option>
+        </select>
+        <button type="button" id="gallery-fold-btn">Collapse all</button>
+        <button id="export-btn" class="hidden">Export progress</button>
+        <label class="file-btn hidden">
+          Import progress
+          <input id="import-input" type="file" accept="application/json" />
+        </label>
+      </div>
+      <div id="gallery"></div>
+      <footer class="site-footer">
+        <p>
+          © 2026 Daniel Davis. All rights reserved.
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="about.html" class="footer-about">About</a>
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+  <div id="zoom"><img alt="" /></div>
+  <div id="arg-win" class="hidden" role="dialog" aria-modal="true" aria-label="Secret">
+    <div class="arg-win-card">
+      <img class="found-prize" src="images/arg/scientists-reveal-the-secret.png" alt="" width="506" height="395" />
+      <p class="found-win">YOU'RE WINNER !</p>
+      <p class="found-note">Click anywhere to continue</p>
+    </div>
+  </div>
+  <div id="arg-blackout" class="hidden" aria-hidden="true"></div>
+  <div id="ops-terminal" class="hidden" aria-hidden="true">
+    <div class="ops-terminal-screen">
+      <div id="ops-terminal-log" class="ops-terminal-log"></div>
+      <div class="ops-terminal-input-row">
+        <span class="ops-terminal-prompt" aria-hidden="true">&gt;&nbsp;</span>
+        <span class="ops-terminal-field">
+          <span id="ops-terminal-mirror" class="ops-terminal-mirror" aria-hidden="true"></span>
+          <input id="ops-terminal-input" type="text" autocomplete="off" autocorrect="off"
+                 autocapitalize="off" spellcheck="false" maxlength="64" />
+          <span class="ops-terminal-cursor" aria-hidden="true"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div id="ops-vision" class="hidden" aria-hidden="true">
+    <div class="ops-vision-flash" aria-hidden="true"></div>
+    <div class="ops-vision-stage">
+      <img class="ops-vision-eyes" src="images/arg/diac/eyes.jpg" alt="" />
+      <img class="ops-vision-third ops-vision-closed" src="images/arg/diac/eye-closed.jpg" alt="" />
+      <img class="ops-vision-third ops-vision-open" src="images/arg/diac/eye-open.jpg" alt="" />
+    </div>
+  </div>
+  <div id="leave-quiz" class="hidden" role="dialog" aria-modal="true"
+       aria-labelledby="leave-quiz-title">
+    <div class="leave-quiz-card">
+      <h2 id="leave-quiz-title">Commit or abandon results?</h2>
+      <p>This quiz isn’t finished. Attempts so far are already saved unless you abandon them.</p>
+      <div class="btn-row">
+        <button type="button" id="leave-commit-btn" class="primary">Commit</button>
+        <button type="button" id="leave-abandon-btn">Abandon</button>
+        <button type="button" id="leave-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/sovereign-states.js"></script>
+  <script src="data/errata.js"></script>
+  <script src="data/historical.js"></script>
+  <script src="data/operations.js"></script>
+  <script src="data/canada.js"></script>
+  <script src="data/canada-francophone.js"></script>
+  <script src="data/us-states.js"></script>
+  <script src="data/cities.js"></script>
+  <script src="data/secrets.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var brand = document.querySelector(".brand");
+      var btn = document.getElementById("logo-btn");
+      var menu = document.getElementById("theme-menu");
+      var opts = Array.prototype.slice.call(menu.querySelectorAll(".logo-opt"));
+
+      var label = document.getElementById("theme-label");
+      var names = { acid: "Acid", dream: "Dream", bolshevik: "Bolshevik", midnight: "Midnight" };
+      if (root.dataset.theme === "brutal" || root.dataset.theme === "glitch") root.dataset.theme = "bolshevik";
+      if (root.dataset.theme === "chrome") root.dataset.theme = "dream";
+      function mark() {
+        var cur = root.dataset.theme || "";
+        opts.forEach(function (o) {
+          o.setAttribute("aria-checked", String(o.dataset.themeOption === cur));
+        });
+        if (cur && names[cur]) {
+          label.textContent = names[cur];
+          label.hidden = false;
+        } else {
+          label.textContent = "";
+          label.hidden = true;
+        }
+      }
+      function isOpen() { return menu.classList.contains("open"); }
+      function open(focusOption) {
+        mark();
+        menu.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        if (focusOption) {
+          var active = opts.filter(function (o) { return o.getAttribute("aria-checked") === "true"; })[0];
+          (active || opts[0]).focus();
+        }
+      }
+      function close(focusBtn) {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        if (focusBtn) btn.focus();
+      }
+
+      btn.addEventListener("click", function (e) {
+        if (isOpen()) close(false);
+        else open(e.detail === 0);
+      });
+      function persistTheme() {
+        try {
+          var t = root.dataset.theme || "";
+          if (t) sessionStorage.setItem("vexil-theme", t);
+          else sessionStorage.removeItem("vexil-theme");
+        } catch (e) {}
+      }
+      opts.forEach(function (o) {
+        o.addEventListener("click", function () {
+          var t = o.dataset.themeOption;
+          if (t) root.dataset.theme = t;
+          else delete root.dataset.theme;
+          persistTheme();
+          mark();
+          close(true);
+          window.dispatchEvent(new CustomEvent("themechange"));
+        });
+      });
+      document.addEventListener("pointerdown", function (e) {
+        if (isOpen() && !brand.contains(e.target)) close(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!isOpen()) return;
+        if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+        var i = opts.indexOf(document.activeElement);
+        if (i < 0) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          opts[(i + (e.key === "ArrowRight" ? 1 : opts.length - 1)) % opts.length].focus();
+        }
+      }, true);
+      menu.addEventListener("focusout", function (e) {
+        if (isOpen() && !brand.contains(e.relatedTarget)) close(false);
+      });
+      mark();
+    })();
+    (function () {
+      var gate = document.getElementById("mobile-gate");
+      var ok = document.getElementById("mobile-gate-ok");
+      function dismiss(gateEl) {
+        if (window.vexilMarkVisited) window.vexilMarkVisited();
+        delete document.documentElement.dataset.firstVisit;
+        document.documentElement.classList.remove("visit-gate", "mobile-gate", "desktop-gate");
+      }
+      ok.addEventListener("click", function () { dismiss(gate); });
+      var desktopOk = document.getElementById("desktop-gate-ok");
+      var desktopGate = document.getElementById("desktop-gate");
+      if (desktopOk) desktopOk.addEventListener("click", function () { dismiss(desktopGate); });
+      var mac = window.vexilMac !== false;
+      document.querySelectorAll(".key-mod").forEach(function (el) {
+        el.textContent = mac ? "⌘" : "Ctrl";
+      });
+      document.querySelectorAll(".key-shift").forEach(function (el) {
+        el.textContent = mac ? "⇧" : "Shift";
+      });
+    })();
+  </script>
+</body>
+</html>

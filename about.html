@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About · VEXIL</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <script>
+    (function () {
+      var t = "";
+      try { t = sessionStorage.getItem("vexil-theme") || ""; } catch (e) {}
+      if (t === "brutal" || t === "glitch") t = "bolshevik";
+      if (t === "chrome") t = "dream";
+      if (t && /^[a-z-]+$/.test(t)) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="about-page">
+  <main class="about">
+    <p class="about-back"><a id="about-back" href="index.html"><span class="about-back-arrow" aria-hidden="true">←</span><span class="about-wordmark">VEXIL</span></a></p>
+    <h1>About</h1>
+    <p>
+      VEXIL is the ultimate learning resource for those who dare to commit to
+      memory every flag ever flown. Here you will find sovereign states, administrative
+      divisions, municipalities and miscellanea both present and past. Learn
+      them through a browsable gallery view and a customizable quiz app.
+    </p>
+    <p>
+      All flags displayed are lossless vector images drawn from public
+      vexillological sources and used here for private study. Concept, logic
+      and UI/UX are the original work of Daniel Davis, 2026.
+    </p>
+  </main>
+</body>
+</html>
