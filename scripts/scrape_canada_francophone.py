@@ -48,8 +48,8 @@ def main():
     cat_id = "canadian-francophone-communities"
     images = download_images([f["file"] for f in flags], cat_id)
     write_data_file("canada-francophone.js", "scripts/scrape_canada_francophone.py", [{
-        "id": cat_id, "name": "Francophone communities of Canada", "group": "errata",
-        "country": "Canada", "errataGroup": "Francophone Communities of Canada",
+        "id": cat_id, "name": "Francophone communities of Canada", "group": "miscellanea",
+        "country": "Canada", "miscGroup": "Francophone Communities of Canada",
         "source": f"https://en.wikipedia.org/wiki/{PAGE}",
         "flags": [{"name": f["name"], **({"aliases": f["aliases"]} if f["aliases"] else {}),
                    "image": images[f["file"]]} for f in flags],

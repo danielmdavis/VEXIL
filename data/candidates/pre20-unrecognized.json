@@ -1,0 +1,1240 @@
+[
+  {
+    "name": "Republic of Swellendam",
+    "title": "Swellendam",
+    "date": "1795",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Islands of Refreshment (Tristan da Cunha)",
+    "title": "Islands of Refreshment",
+    "date": "1811–1816",
+    "region": "Africa",
+    "now": "United Kingdom",
+    "file": "Flag of the Islands of Refreshment.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Islands_of_Refreshment.svg",
+    "bytes": 972,
+    "concerns": []
+  },
+  {
+    "name": "Griqualand West",
+    "title": "Griqualand West",
+    "date": "1813",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": "FlagGriekwalandEast.svg",
+    "duplicate": false,
+    "image": "images/historical/FlagGriekwalandEast.svg",
+    "bytes": 318,
+    "concerns": [
+      "same file as Griqualand East"
+    ]
+  },
+  {
+    "name": "Mississippi-in-Africa",
+    "title": "Mississippi-in-Africa",
+    "date": "1837–1842",
+    "region": "Africa",
+    "now": "Liberia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Winburg-Potchefstroom",
+    "title": "Potchefstroom",
+    "date": "1838",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Liberia",
+    "title": "Liberia",
+    "date": "1847–1862",
+    "region": "Africa",
+    "now": "Liberia",
+    "file": "Flag of Liberia.svg",
+    "duplicate": true,
+    "concerns": [
+      "file is a present-day country's flag"
+    ]
+  },
+  {
+    "name": "Utrecht Republic",
+    "title": "Utrecht Republic",
+    "date": "1854",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Maryland",
+    "title": "Republic of Maryland",
+    "date": "1854–1857",
+    "region": "Africa",
+    "now": "Liberia",
+    "file": "Flag of the Republic of Maryland.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_Maryland.svg",
+    "bytes": 729,
+    "concerns": []
+  },
+  {
+    "name": "Lydenburg Republic",
+    "title": "Lydenburg Republic",
+    "date": "1856",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Sultanate of Utetera",
+    "title": "Tippu Tip%27s state",
+    "date": "1860–1887",
+    "region": "Africa",
+    "now": "Democratic Republic of Congo",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Klipdrift Republic",
+    "title": "Stafford Parker",
+    "date": "1870",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Griqualand East",
+    "title": "Griqualand East",
+    "date": "1862-1879",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": "FlagGriekwalandEast.svg",
+    "duplicate": false,
+    "image": "images/historical/FlagGriekwalandEast.svg",
+    "bytes": 318,
+    "concerns": [
+      "same file as Griqualand West"
+    ]
+  },
+  {
+    "name": "Republic of Stellaland",
+    "title": "Stellaland",
+    "date": "1882",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": "First flag of Stellaland.svg",
+    "duplicate": false,
+    "image": "images/historical/First_flag_of_Stellaland.svg",
+    "bytes": 63637,
+    "concerns": []
+  },
+  {
+    "name": "Colinsland",
+    "title": "Kapita%C3%AF and Koba",
+    "date": "1884–1885",
+    "region": "Africa",
+    "now": "Guinea",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Lijdensrust",
+    "title": "Upingtonia",
+    "date": "1884–1887",
+    "region": "Africa",
+    "now": "Namibia",
+    "file": "Flag of Germany (1867–1918).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Germany_(1867–1918).svg",
+    "bytes": 180,
+    "concerns": []
+  },
+  {
+    "name": "Nieuwe Republiek",
+    "title": "Nieuwe Republiek",
+    "date": "1884–1888",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": "Flag of Nieuwe Republiek.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Nieuwe_Republiek.svg",
+    "bytes": 304,
+    "concerns": []
+  },
+  {
+    "name": "Mahdist State",
+    "title": "Mahdist Sudan",
+    "date": "1885–1899",
+    "region": "Africa",
+    "now": "Sudan",
+    "file": "Flag of the Mahdi movement in Sudan.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Mahdi_movement_in_Sudan.svg",
+    "bytes": 20428,
+    "concerns": [
+      "looks like an organisation's flag ('movement')"
+    ]
+  },
+  {
+    "name": "Klein Vrystaat",
+    "title": "Klein Vrystaat",
+    "date": "1886",
+    "region": "Africa",
+    "now": "South Africa",
+    "file": "Flag of Klein Vrystaat - 2.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Klein_Vrystaat_-_2.svg",
+    "bytes": 276,
+    "concerns": []
+  },
+  {
+    "name": "Powhatan Confederacy",
+    "title": "Powhatan Confederacy",
+    "date": "c.1600–1686",
+    "region": "Americas",
+    "now": "United States",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Pirates",
+    "title": "Republic of Pirates",
+    "date": "1706–1718",
+    "region": "Americas",
+    "now": "Bahamas and United Kingdom",
+    "file": "Flag of the Flying Gang.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Flying_Gang.svg",
+    "bytes": 14377,
+    "concerns": []
+  },
+  {
+    "name": "Watauga Association",
+    "title": "Watauga Association",
+    "date": "1772–1778",
+    "region": "Americas",
+    "now": "United States",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Quito Republic",
+    "title": "Quito Revolution (1809%E2%80%931812)",
+    "date": "1809–1812",
+    "region": "Americas",
+    "now": "Ecuador",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of South Haiti",
+    "title": "Republic of Haiti (1806%E2%80%931820)",
+    "date": "1810",
+    "region": "Americas",
+    "now": "Haiti",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Government Junta of Chile",
+    "title": "Government Junta of Chile (1810)",
+    "date": "1811–1812",
+    "region": "Americas",
+    "now": "Chile",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "United Provinces of New Granada",
+    "title": "United Provinces of New Granada",
+    "date": "1811–1816",
+    "region": "Americas",
+    "now": "Colombia",
+    "file": "Flag of New Granada (1811-1814).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_New_Granada_(1811-1814).svg",
+    "bytes": 919,
+    "concerns": []
+  },
+  {
+    "name": "American Confederation of Venezuela",
+    "title": "American Confederation of Venezuela",
+    "date": "1811–1819",
+    "region": "Americas",
+    "now": "Venezuela",
+    "file": "Flag of Venezuela (1811).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Venezuela_(1811).svg",
+    "bytes": 53937,
+    "concerns": []
+  },
+  {
+    "name": "Republic of East Florida",
+    "title": "Republic of East Florida",
+    "date": "1812",
+    "region": "Americas",
+    "now": "United States",
+    "file": "East Florida Patriot Flag.svg",
+    "duplicate": false,
+    "image": "images/historical/East_Florida_Patriot_Flag.svg",
+    "bytes": 18245,
+    "concerns": []
+  },
+  {
+    "name": "Second Republic of Venezuela",
+    "title": "Second Republic of Venezuela",
+    "date": "1813–1814",
+    "region": "Americas",
+    "now": "Venezuela and Guyana",
+    "file": "Flag of Venezuela (1811–1836, no coat of arms).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Venezuela_(1811–1836,_no_coat_of_arms).svg",
+    "bytes": 245,
+    "concerns": []
+  },
+  {
+    "name": "Free State of Mariquita",
+    "title": "Free State of Mariquita",
+    "date": "1814–1816",
+    "region": "Americas",
+    "now": "Colombia",
+    "file": "Flag of New Granada (1814-1816).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_New_Granada_(1814-1816).svg",
+    "bytes": 220,
+    "concerns": []
+  },
+  {
+    "name": "League of Free Peoples",
+    "title": "Federal League (1815%E2%80%931820)",
+    "date": "1815–1820",
+    "region": "Americas",
+    "now": "Uruguay , Argentina , Brazil and Paraguay",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of the Floridas",
+    "title": "Republic of the Floridas",
+    "date": "1817",
+    "region": "Americas",
+    "now": "United States",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Third Republic of Venezuela",
+    "title": "Third Republic of Venezuela",
+    "date": "1817–1819",
+    "region": "Americas",
+    "now": "Venezuela and Guyana",
+    "file": "Bandera de la Tercera República de Venezuela, 1817-1819.svg",
+    "duplicate": false,
+    "image": "images/historical/Bandera_de_la_Tercera_República_de_Venezuela,_1817-1819.svg",
+    "bytes": 8618,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Texas",
+    "title": "Long Expedition",
+    "date": "1819",
+    "region": "Americas",
+    "now": "Mexico",
+    "file": "Flag of Spain (1785–1873, 1875–1931).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Spain_(1785–1873,_1875–1931).svg",
+    "bytes": 212066,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Tucumán",
+    "title": "Republic of Tucum%C3%A1n",
+    "date": "1820",
+    "region": "Americas",
+    "now": "Argentina",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Free Province of Guayaquil",
+    "title": "Free Province of Guayaquil",
+    "date": "1820–1822",
+    "region": "Americas",
+    "now": "Ecuador",
+    "file": "Bandera de la Provincia Libre de Guayaquil.svg",
+    "duplicate": false,
+    "image": "images/historical/Bandera_de_la_Provincia_Libre_de_Guayaquil.svg",
+    "bytes": 571,
+    "concerns": []
+  },
+  {
+    "name": "Isthmus of Panama",
+    "title": "Independence Act of Panama",
+    "date": "1821",
+    "region": "Americas",
+    "now": "Panama",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Protectorate of Peru",
+    "title": "Protectorate of Peru",
+    "date": "1821–1822",
+    "region": "Americas",
+    "now": "Chile and Peru",
+    "file": "Flag of Peru (1821–1822).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Peru_(1821–1822).svg",
+    "bytes": 72770,
+    "concerns": []
+  },
+  {
+    "name": "Confederation of the Equator",
+    "title": "Confederation of the Equator",
+    "date": "1824",
+    "region": "Americas",
+    "now": "Brazil",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Madawaska",
+    "title": "Republic of Madawaska",
+    "date": "1827–1842",
+    "region": "Americas",
+    "now": "Canada and United States",
+    "file": "Flag of Madawaska.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Madawaska.svg",
+    "bytes": 92260,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Indian Stream",
+    "title": "Republic of Indian Stream",
+    "date": "1832–1835",
+    "region": "Americas",
+    "now": "United States",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Cabano Government",
+    "title": "Cabanagem",
+    "date": "1835–1840",
+    "region": "Americas",
+    "now": "Brazil",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Texas",
+    "title": "Republic of Texas",
+    "date": "1836–1846",
+    "region": "Americas",
+    "now": "United States",
+    "file": "Flag of the Republic of Texas (1836–1839).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_Texas_(1836–1839).svg",
+    "bytes": 273,
+    "concerns": []
+  },
+  {
+    "name": "Peruvian Republic",
+    "title": "Peruvian Republic (1837)",
+    "date": "1837",
+    "region": "Americas",
+    "now": "Peru and Chile",
+    "file": "Flag of Peru (1825–1884).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Peru_(1825–1884).svg",
+    "bytes": 212977,
+    "concerns": []
+  },
+  {
+    "name": "Bahia Republic",
+    "title": "Sabinada",
+    "date": "1837–1838",
+    "region": "Americas",
+    "now": "Brazil",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "State of Los Altos",
+    "title": "State of Los Altos",
+    "date": "1837–1840",
+    "region": "Americas",
+    "now": "Guatemala",
+    "file": "Flag of the State of Los Altos.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_State_of_Los_Altos.svg",
+    "bytes": 46117,
+    "concerns": []
+  },
+  {
+    "name": "Juliana Republic",
+    "title": "Juliana Republic",
+    "date": "1839",
+    "region": "Americas",
+    "now": "Brazil",
+    "file": "Flag of República Juliana (1839).svg",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Republic of the Río Grande",
+    "title": "Republic of the Rio Grande",
+    "date": "1840",
+    "region": "Americas",
+    "now": "United States and Mexico",
+    "file": "Flag of the Republic of the Rio Grande (historical).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_the_Rio_Grande_(historical).svg",
+    "bytes": 548,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Yucatán",
+    "title": "Republic of Yucat%C3%A1n",
+    "date": "1841–1843, 1846–1848",
+    "region": "Americas",
+    "now": "Mexico",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Adelsverein",
+    "title": "Adelsverein",
+    "date": "1842–1853",
+    "region": "Americas",
+    "now": "United States",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Great Republic of Rough and Ready",
+    "title": "Great Republic of Rough and Ready",
+    "date": "1850",
+    "region": "Americas",
+    "now": "United States",
+    "file": "Flag of The Great Republic of Rough and Ready.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_The_Great_Republic_of_Rough_and_Ready.svg",
+    "bytes": 13110,
+    "concerns": []
+  },
+  {
+    "name": "State of Buenos Aires",
+    "title": "State of Buenos Aires",
+    "date": "1852–1861",
+    "region": "Americas",
+    "now": "Argentina",
+    "file": "Flag of the State of Buenos Aires (1852-1861).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_State_of_Buenos_Aires_(1852-1861).svg",
+    "bytes": 348676,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Baja California",
+    "title": "Republic of Baja California",
+    "date": "1853–1854",
+    "region": "Americas",
+    "now": "Mexico",
+    "file": "Flag of the Republic of Sonora.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_Sonora.svg",
+    "bytes": 3605,
+    "concerns": []
+  },
+  {
+    "name": "Provisional Revolutionary Government of Cibao",
+    "title": "Cibao",
+    "date": "1857–1861",
+    "region": "Americas",
+    "now": "Dominican Republic",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Palmetto Republic",
+    "title": "South Carolina in the American Civil War",
+    "date": "1860–1861",
+    "region": "Americas",
+    "now": "United States",
+    "file": "Flag of South Carolina (January 1861).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_South_Carolina_(January_1861).svg",
+    "bytes": 13501,
+    "concerns": [
+      "same file as South Carolina"
+    ]
+  },
+  {
+    "name": "Kingdom of Araucanía and Patagonia",
+    "title": "Kingdom of Araucan%C3%ADa and Patagonia",
+    "date": "1860–1862",
+    "region": "Americas",
+    "now": "Argentina and Chile",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "South Carolina",
+    "title": "Palmetto Republic",
+    "date": "1861",
+    "region": "Americas",
+    "now": "United States",
+    "file": "Flag of South Carolina (January 1861).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_South_Carolina_(January_1861).svg",
+    "bytes": 13501,
+    "concerns": [
+      "same file as Palmetto Republic"
+    ]
+  },
+  {
+    "name": "Republic of Manitobah",
+    "title": "Republic of Manitobah",
+    "date": "1867–1869",
+    "region": "Americas",
+    "now": "Canada",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Puerto Rico",
+    "title": "Republic of Puerto Rico",
+    "date": "1868, 1898",
+    "region": "Americas",
+    "now": "United States",
+    "file": "Flag of Grito de Lares (current, medium blue).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Grito_de_Lares_(current,_medium_blue).svg",
+    "bytes": 6207,
+    "concerns": []
+  },
+  {
+    "name": "Provisional Government of Assiniboia",
+    "title": "Legislative Assembly of Assiniboia",
+    "date": "1869–1870",
+    "region": "Americas",
+    "now": "Canada",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Independent Guyana",
+    "title": "Republic of Independent Guyana",
+    "date": "1886–1891",
+    "region": "Americas",
+    "now": "Brazil",
+    "file": "Flag of the Republic of Independent Guyana (1886-1887).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_Independent_Guyana_(1886-1887).svg",
+    "bytes": 298,
+    "concerns": []
+  },
+  {
+    "name": "Federal State of Loreto",
+    "title": "Federal State of Loreto",
+    "date": "1896",
+    "region": "Americas",
+    "now": "Peru",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kengwei Republic",
+    "title": "Kengwei Republic",
+    "date": "1776–1839",
+    "region": "Asia",
+    "now": "Indonesia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Biak-na-Bato",
+    "title": "Republic of Biak-na-Bato",
+    "date": "1897",
+    "region": "Asia",
+    "now": "Philippines",
+    "file": "Flag of the Biak-na-Bato.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Biak-na-Bato.svg",
+    "bytes": 5855,
+    "concerns": []
+  },
+  {
+    "name": "Couto Misto",
+    "title": "Couto Misto",
+    "date": "10th century–1868",
+    "region": "Europe",
+    "now": "Spain and Portugal",
+    "file": "Flag of the Couto Misto.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Couto_Misto.svg",
+    "bytes": 1146,
+    "concerns": []
+  },
+  {
+    "name": "Miecław's State",
+    "title": "Miec%C5%82aw%27s State",
+    "date": "1037–1047",
+    "region": "Europe",
+    "now": "Poland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Duchy of Lithuania",
+    "title": "Duchy of Lithuania",
+    "date": "1219–1251",
+    "region": "Europe",
+    "now": "Lithuania , Latvia , Belarus",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Poljica",
+    "title": "Republic of Poljica",
+    "date": "1239–1807",
+    "region": "Europe",
+    "now": "Croatia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Despotate of Lovech",
+    "title": "Despotate of Lovech",
+    "date": "1330–1446",
+    "region": "Europe",
+    "now": "Bulgaria",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Senarica",
+    "title": "Senarica",
+    "date": "1343–1797",
+    "region": "Europe",
+    "now": "Italy",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Duchy of Gniewkowo",
+    "title": "Duchy of Gniewkowo",
+    "date": "1373–1374 1375–1377",
+    "region": "Europe",
+    "now": "Poland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Wales",
+    "title": "Welsh Revolt",
+    "date": "1400–1415",
+    "region": "Europe",
+    "now": "United Kingdom",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Cospaia",
+    "title": "Republic of Cospaia",
+    "date": "1440–1826",
+    "region": "Europe",
+    "now": "Italy",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Croatia",
+    "title": "Croatia in personal union with Hungary",
+    "date": "1526–1527",
+    "region": "Europe",
+    "now": "Croatia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Eastern Hungarian Kingdom",
+    "title": "Eastern Hungarian Kingdom",
+    "date": "1526–1551, 1556–1570",
+    "region": "Europe",
+    "now": "Slovakia , Hungary , Romania and Ukraine",
+    "file": "Flag of John I of Hungary.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_John_I_of_Hungary.svg",
+    "bytes": 706814,
+    "concerns": []
+  },
+  {
+    "name": "First Earldom of Desmond",
+    "title": "Desmond Rebellions",
+    "date": "1569–1572",
+    "region": "Europe",
+    "now": "Ireland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Second Earldom of Desmond",
+    "title": "Second Desmond Rebellion",
+    "date": "1579–1582",
+    "region": "Europe",
+    "now": "Ireland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Polish–Swedish union",
+    "title": "Polish%E2%80%93Swedish union",
+    "date": "1592–1599",
+    "region": "Europe",
+    "now": "Poland , Sweden , Finland , Estonia , Latvia , Lithuania , Belarus , Ukraine and Russia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Irish alliance",
+    "title": "Nine Years%27 War (Ireland)",
+    "date": "1593–1603",
+    "region": "Europe",
+    "now": "Ireland and United Kingdom",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Bohemia",
+    "title": "Lands of the Bohemian Crown (1526%E2%80%931648)",
+    "date": "1618–1620",
+    "region": "Europe",
+    "now": "Czech Republic",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Catalan Republic",
+    "title": "Catalan Republic (1640%E2%80%931641)",
+    "date": "1640–1641",
+    "region": "Europe",
+    "now": "Spain and France",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Grand Duchy of Lithuania",
+    "title": "Swedish Lithuania",
+    "date": "1655–1657",
+    "region": "Europe",
+    "now": "Lithuania , Belarus and Poland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Grand Principality of Ruthenia",
+    "title": "Grand Principality of Rus%27 (1658)",
+    "date": "1658",
+    "region": "Europe",
+    "now": "Ukraine and Belarus",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Corsica",
+    "title": "Kingdom of Corsica",
+    "date": "1736",
+    "region": "Europe",
+    "now": "France",
+    "file": "Flag of Corsica (before 1755).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Corsica_(before_1755).svg",
+    "bytes": 28291,
+    "concerns": [
+      "file dates 1755–1755 don't overlap entry dates 1736"
+    ]
+  },
+  {
+    "name": "Republic of Liège",
+    "title": "Republic of Li%C3%A8ge",
+    "date": "1789–1791",
+    "region": "Europe",
+    "now": "Belgium",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Paris Commune",
+    "title": "Paris Commune (1789%E2%80%931795)",
+    "date": "1789–1795",
+    "region": "Europe",
+    "now": "France",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "United Belgian States",
+    "title": "United Belgian States",
+    "date": "1790",
+    "region": "Europe",
+    "now": "Belgium and Luxembourg",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Rauracian Republic",
+    "title": "Rauracian Republic",
+    "date": "1792",
+    "region": "Europe",
+    "now": "Switzerland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Bolognese Republic",
+    "title": "Bolognese Republic",
+    "date": "1796",
+    "region": "Europe",
+    "now": "Italy",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Roman Republic",
+    "title": "Roman Republic (18th century)",
+    "date": "1798–1799",
+    "region": "Europe",
+    "now": "Italy",
+    "file": "Flag of the Repubblica Romana (1798).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Repubblica_Romana_(1798).svg",
+    "bytes": 260,
+    "concerns": []
+  },
+  {
+    "name": "The Gozitan Nation",
+    "title": "Gozo (independent state)",
+    "date": "1798–1801",
+    "region": "Europe",
+    "now": "Malta",
+    "file": "Flag of the Kingdom of the Two Sicilies (1816).svg",
+    "duplicate": true,
+    "concerns": [
+      "file dates 1816–1816 don't overlap entry dates 1798–1801"
+    ]
+  },
+  {
+    "name": "State of Lucca",
+    "title": "Republic of Lucca",
+    "date": "1799",
+    "region": "Europe",
+    "now": "Italy",
+    "file": "Flag of Lucca.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Lucca.svg",
+    "bytes": 234,
+    "concerns": []
+  },
+  {
+    "name": "Revolutionary Serbia",
+    "title": "Revolutionary Serbia",
+    "date": "1804–1813",
+    "region": "Europe",
+    "now": "Serbia , Bosnia and Herzegovina",
+    "file": "Flag of Revolutionary Serbia.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Revolutionary_Serbia.svg",
+    "bytes": 103563,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Norway",
+    "title": "Kingdom of Norway (1814)",
+    "date": "1814",
+    "region": "Europe",
+    "now": "Norway",
+    "file": "Flag of the Kingdom of Norway (1814).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Kingdom_of_Norway_(1814).svg",
+    "bytes": 21805,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Pontecorvo",
+    "title": "Republic of Pontecorvo",
+    "date": "1820–1821",
+    "region": "Europe",
+    "now": "Italy",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Messenian Senate",
+    "title": "Messenian Senate",
+    "date": "1821",
+    "region": "Europe",
+    "now": "Greece",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Italian United Provinces",
+    "title": "Italy",
+    "date": "1831",
+    "region": "Europe",
+    "now": "Italy",
+    "file": "Flag of Italy.svg",
+    "duplicate": true,
+    "concerns": [
+      "file is a present-day country's flag"
+    ]
+  },
+  {
+    "name": "Sonderbund",
+    "title": "Sonderbund War",
+    "date": "1845–1847",
+    "region": "Europe",
+    "now": "Switzerland",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Provisional Government of Milan",
+    "title": "Five Days of Milan",
+    "date": "1848",
+    "region": "Europe",
+    "now": "Italy",
+    "file": "Flag of Italy with inscription «Italia libera Dio lo vuole».svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Italy_with_inscription_«Italia_libera_Dio_lo_vuole».svg",
+    "bytes": 151600,
+    "concerns": []
+  },
+  {
+    "name": "Sicily",
+    "title": "Sicilian revolution of 1848",
+    "date": "1848–1849",
+    "region": "Europe",
+    "now": "Italy",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Hungarian State",
+    "title": "Hungarian State",
+    "date": "1849",
+    "region": "Europe",
+    "now": "Hungary , Romania , Serbia , Austria , Slovakia and Ukraine",
+    "file": "Flag of Hungary with great coat of arms (1849).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Hungary_with_great_coat_of_arms_(1849).svg",
+    "bytes": 112435,
+    "concerns": []
+  },
+  {
+    "name": "Roman Republic",
+    "title": "Roman Republic (1849)",
+    "date": "1849–1850",
+    "region": "Europe",
+    "now": "Italy and Vatican City",
+    "file": "Flag of the Roman Republic (19th century).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Roman_Republic_(19th_century).svg",
+    "bytes": 7913,
+    "concerns": []
+  },
+  {
+    "name": "United Provinces of Central Italy",
+    "title": "Kingdom of Italy",
+    "date": "1859–1860",
+    "region": "Europe",
+    "now": "Italy",
+    "file": "Flag of Italy (1861-1946) crowned.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Italy_(1861-1946)_crowned.svg",
+    "bytes": 128437,
+    "concerns": []
+  },
+  {
+    "name": "Polish National Government",
+    "title": "Polish National Government (January Uprising)",
+    "date": "1863–1864",
+    "region": "Europe",
+    "now": "Poland",
+    "file": "Flag of the Polish-Lithuanian-Ruthenian Commonwealth (January Uprising).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Polish-Lithuanian-Ruthenian_Commonwealth_(January_Uprising).svg",
+    "bytes": 42478,
+    "concerns": []
+  },
+  {
+    "name": "Croatian People's Government",
+    "title": "Eugen Kvaternik",
+    "date": "1871",
+    "region": "Europe",
+    "now": "Croatia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Catalan State",
+    "title": "Catalan State (1873)",
+    "date": "1873",
+    "region": "Europe",
+    "now": "Spain",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Tamrash",
+    "title": "Republic of Tamrash",
+    "date": "1878–1886",
+    "region": "Europe",
+    "now": "Bulgaria",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Norfolk Island",
+    "title": "Norfolk Island convict mutinies",
+    "date": "1826–1827, 1830, 1834, 1842, 1846",
+    "region": "Oceania",
+    "now": "Australia",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "United Tribes of New Zealand",
+    "title": "United Tribes of New Zealand",
+    "date": "1835–1840",
+    "region": "Oceania",
+    "now": "New Zealand",
+    "file": "Flag of the United Tribes of New Zealand.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_United_Tribes_of_New_Zealand.svg",
+    "bytes": 1152,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Fiji",
+    "title": "Kingdom of Fiji",
+    "date": "1852–1871",
+    "region": "Oceania",
+    "now": "Fiji",
+    "file": "Flag of the Kingdom of Fiji (1871-1874).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Kingdom_of_Fiji_(1871-1874).svg",
+    "bytes": 59547,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Easter Island",
+    "title": "Kingdom of Easter Island",
+    "date": "1868–1876",
+    "region": "Oceania",
+    "now": "Chile",
+    "file": "Easter Island flag 1876 to 1888.svg",
+    "duplicate": false,
+    "image": "images/historical/Easter_Island_flag_1876_to_1888.svg",
+    "bytes": 13799,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Bora Bora",
+    "title": "Kingdom of Bora Bora",
+    "date": "1888–1895",
+    "region": "Oceania",
+    "now": "France",
+    "file": "Flag of the Kingdom of Bora Bora (1837-1842).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Kingdom_of_Bora_Bora_(1837-1842).svg",
+    "bytes": 324,
+    "concerns": [
+      "file dates 1837–1842 don't overlap entry dates 1888–1895"
+    ]
+  },
+  {
+    "name": "Independent Commune of Franceville",
+    "title": "Franceville, New Hebrides",
+    "date": "1889–1890",
+    "region": "Oceania",
+    "now": "Vanuatu",
+    "file": "Flag of Franceville.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Franceville.svg",
+    "bytes": 1546,
+    "concerns": []
+  }
+]

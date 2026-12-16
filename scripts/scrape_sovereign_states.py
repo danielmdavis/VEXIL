@@ -2,7 +2,7 @@
 """Scrape Wikipedia's list of national flags of sovereign states into data/sovereign-states.js.
 
 Only UN members and observers are written here; the page's de facto states table is used by
-scrape_errata.py. States listed on more than one continent are resolved by PRIMARY_CONTINENT.
+scrape_miscellanea.py. States listed on more than one continent are resolved by PRIMARY_CONTINENT.
 Each state's "Flag of X" article supplies its variants (state, civil, war flags); see flag_variants.
 
 Usage: python3 scripts/scrape_sovereign_states.py   (requires beautifulsoup4)

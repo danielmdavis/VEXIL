@@ -3,9 +3,9 @@
 {
   "id": "canadian-francophone-communities",
   "name": "Francophone communities of Canada",
-  "group": "errata",
+  "group": "miscellanea",
   "country": "Canada",
-  "errataGroup": "Francophone Communities of Canada",
+  "miscGroup": "Francophone Communities of Canada",
   "source": "https://en.wikipedia.org/wiki/List_of_Canadian_flags",
   "flags": [
     {

@@ -1,6 +1,7 @@
 """Shared helpers for scraping flag lists from Wikipedia and downloading images from Commons."""
 import json
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -169,6 +170,30 @@ def original_urls(file_names):
     return urls
 
 
+def fetch_file(url, dest, retries=10):
+    """Download one file with curl and a hard time limit.
+
+    urllib sometimes hangs forever on upload.wikimedia.org (socket stuck in
+    CLOSE_WAIT despite its timeout), so image downloads go through curl.
+    """
+    tmp = dest.with_name(dest.name + ".part")
+    delay = 5
+    for attempt in range(retries):
+        r = subprocess.run(
+            ["curl", "-s", "-m", "60", "-A", UA, "-o", str(tmp), "-w", "%{http_code}", url],
+            capture_output=True, text=True)
+        code = r.stdout.strip()
+        if r.returncode == 0 and code == "200":
+            tmp.replace(dest)
+            return
+        tmp.unlink(missing_ok=True)
+        if attempt == retries - 1 or code not in ("429", "503", "000", ""):
+            raise RuntimeError(f"download failed ({code or 'curl ' + str(r.returncode)}): {url}")
+        print(f"  {'rate limited' if code == '429' else 'retrying'}, waiting {delay}s", file=sys.stderr)
+        time.sleep(delay)
+        delay = min(delay * 2, 120)
+
+
 def download_images(file_names, subdir):
     """Download Commons files into images/<subdir>/, skipping existing ones.
 
@@ -184,7 +209,7 @@ def download_images(file_names, subdir):
             if n not in urls:
                 continue
             print(f"  [{i + 1}/{len(missing)}] {n}", file=sys.stderr)
-            local[n].write_bytes(fetch(urls[n], retries=10))
+            fetch_file(urls[n], local[n])
             time.sleep(6)
     return {n: str(p.relative_to(ROOT)) for n, p in local.items() if p.exists()}
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scrape Territorial Errata into data/errata.js:
+"""Scrape Territorial Miscellanea into data/miscellanea.js:
 
 - Dependent territories, from Wikipedia's gallery of flags of dependent territories, grouped by
   sovereign state.
@@ -11,7 +11,7 @@
 
 Run scripts/censor_flags.py first so the quiz versions with the polity's name hidden exist.
 
-Usage: python3 scripts/scrape_errata.py   (requires beautifulsoup4)
+Usage: python3 scripts/scrape_miscellanea.py   (requires beautifulsoup4)
 """
 import re
 
@@ -47,7 +47,7 @@ CONTINENT_OVERRIDES = {
 }
 
 # Not on Wikipedia's gallery of dependent-territory flags (BIOT omitted; Orkney/Shetland are
-# Scottish island counties, not dependencies — included here as UK territorial errata).
+# Scottish island counties, not dependencies — included here as UK territorial miscellanea).
 EXTRA_DEPENDENCIES = [
     {"title": "British Indian Ocean Territory", "name": "British Indian Ocean Territory",
      "aliases": ["BIOT", "Chagos Archipelago"], "sovereign": "United Kingdom"},
@@ -115,7 +115,7 @@ def only_non_un_recognised():
 def category(cat_id, name, flags, extra_keys=()):
     images = download_images([f["file"] for f in flags], cat_id)
     return {
-        "id": cat_id, "name": name, "group": "errata",
+        "id": cat_id, "name": name, "group": "miscellanea",
         "flags": [
             {"name": f["name"],
              **({"aliases": f["aliases"]} if f["aliases"] else {}),
@@ -143,7 +143,7 @@ def main():
     resolve_continents(dependencies + de_facto, CONTINENT_OVERRIDES)
     extra = [{**f, "file": infobox_flag(f["title"])} for f in EXTRA_UNRECOGNIZED]
 
-    write_data_file("errata.js", "scripts/scrape_errata.py", [
+    write_data_file("miscellanea.js", "scripts/scrape_miscellanea.py", [
         category("dependent-territories", "Dependent territories", dependencies,
                  ("sovereign", "formerIds")),
         category("limited-recognition", "States with limited recognition",

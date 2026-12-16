@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEXIL · Candidate flags</title>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <script>
+    try {
+      var t = sessionStorage.getItem("vexil-theme") || "";
+      if (t === "brutal" || t === "glitch") t = "bolshevik";
+      if (t === "chrome") t = "dream";
+      if (t && /^[a-z-]+$/.test(t)) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .review-header a { color: inherit; text-decoration: none; }
+    .review-tag { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .review-intro { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+    .review-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+    .review-nav a {
+      font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); background: var(--panel);
+      border-radius: 999px; padding: 4px 12px;
+    }
+    .review-nav a:hover { border-color: var(--accent); color: var(--accent); }
+    .card .big { color: var(--bad); font-weight: 600; }
+    .card .missing {
+      height: 100%; width: 100%; display: grid; place-items: center;
+      color: var(--muted); font-size: 12px; background: var(--bg); border-radius: 4px;
+    }
+    .leftovers { margin: 4px 0 0 20px; font-size: 13px; color: var(--muted); }
+    .leftovers summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+    .leftovers p { margin: 4px 0 8px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header class="review-header">
+    <h1><a href="/">VEXIL</a></h1>
+    <span class="review-tag">Candidate flags · review only</span>
+  </header>
+  <main>
+    <p class="review-intro">Not loaded by the app. Scraped by <code>scripts/scrape_candidates.py</code> into <code>data/candidates/</code>.</p>
+    <nav class="review-nav" id="nav"></nav>
+    <div id="sets"></div>
+  </main>
+  <script>
+    const SETS = [
+      ["micronations", "Micronations"],
+      ["pre20-unrecognized", "Pre-1900 unrecognized states"],
+      ["stateless-peoples", "Stateless peoples"],
+      ["armed-groups-parties", "Armed groups & parties (staged only)"],
+    ];
+    const size = (b) => b == null ? "" : b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`;
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const meta = (e) => [e.date, e.location, e.region, e.continent, e.states, e.status].filter(Boolean).map(esc).join(" · ");
+    (async () => {
+      const nav = document.getElementById("nav"), root = document.getElementById("sets");
+      for (const [id, title] of SETS) {
+        let entries;
+        try { entries = await fetch(`/data/candidates/${id}.json`, { cache: "no-store" }).then((r) => r.json()); }
+        catch { continue; }
+        const shown = entries.filter((e) => e.file && !e.duplicate);
+        const dup = entries.filter((e) => e.duplicate), none = entries.filter((e) => !e.file);
+        nav.insertAdjacentHTML("beforeend", `<a href="#${id}">${title} · ${shown.length}</a>`);
+        root.insertAdjacentHTML("beforeend", `
+          <details class="gallery-node depth-0" id="${id}" open>
+            <summary>${title} <span class="count">${shown.length}</span></summary>
+            <div class="grid">${shown.map((e) => `
+              <div class="card">
+                <div class="img-wrap">${e.image
+                  ? `<img loading="lazy" src="/${encodeURI(e.image)}" alt="${esc(e.name)}">`
+                  : `<div class="missing">not downloaded yet</div>`}</div>
+                <div class="name">${esc(e.name)}</div>
+                <div class="stats">${meta(e)}${e.manual ? " · added by hand" : ""}</div>
+                <div class="stats ${e.bytes > 1e6 ? "big" : ""}">${size(e.bytes)}</div>
+                ${(e.concerns || []).map((c) => `<div class="stats big" title="${esc(c)}">⚠ ${esc(c)}</div>`).join("")}
+              </div>`).join("")}</div>
+            <details class="leftovers"><summary>Already in the app (${dup.length})</summary><p>${dup.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
+            <details class="leftovers"><summary>No flag found (${none.length})</summary><p>${none.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
+          </details>`);
+      }
+    })();
+  </script>
+</body>
+</html>

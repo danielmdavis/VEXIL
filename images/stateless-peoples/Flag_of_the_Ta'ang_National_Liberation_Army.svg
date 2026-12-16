@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1e3" height="600" version="1.1" viewBox="0 0 1e3 600" xmlns="http://www.w3.org/2000/svg">
+ <path id="Rectángulo-1-cop" d="m0 0h1e3v600h-1e3z" fill="#1f9a03" stroke-width=".42379"/>
+ <path d="m0 200h1e3v400h-1e3z" fill="#fff" stroke-width=".59933"/>
+ <path d="m0 400h1e3v200h-1e3z" fill="#1f9a03" stroke-width=".42379"/>
+ <path d="m500 175c69.035 0 125 55.965 125 125 0 69.035-55.965 125-125 125-69.035 0-125-55.965-125-125 0-69.035 55.965-125 125-125z" fill="#dc2a26" stroke-width=".61125"/>
+</svg>
