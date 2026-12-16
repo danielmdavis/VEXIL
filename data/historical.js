@@ -2495,5 +2495,169 @@
       "home": "unrecognized-states"
     }
   ]
+},
+{
+  "id": "pre20-proto-american-variants",
+  "name": "Proto-American Variants",
+  "group": "historical",
+  "era": "prior-to-twentieth-century",
+  "flags": [
+    {
+      "name": "Sons of Liberty",
+      "image": "images/historical/US_Sons_OfLiberty_9Stripes_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1767,
+          1776
+        ]
+      ]
+    },
+    {
+      "name": "Continental Union",
+      "aliases": [
+        "Grand Union",
+        "Continental Colors"
+      ],
+      "image": "images/historical/Flag_of_the_United_States_(1776–1777).svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1775,
+          1777
+        ]
+      ]
+    },
+    {
+      "name": "Cowpens",
+      "image": "images/historical/Cowpens_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1781,
+          1781
+        ]
+      ]
+    },
+    {
+      "name": "Bennington",
+      "image": "images/historical/Bennington_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1777,
+          1777
+        ]
+      ]
+    },
+    {
+      "name": "Betsy Ross",
+      "image": "images/historical/Betsy_Ross_flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1777,
+          1795
+        ]
+      ]
+    },
+    {
+      "name": "Hulbert",
+      "image": "images/historical/Hulbert_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1775,
+          1776
+        ]
+      ]
+    },
+    {
+      "name": "Brandywine",
+      "image": "images/historical/Brandywine_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1777,
+          1777
+        ]
+      ]
+    },
+    {
+      "name": "Easton",
+      "image": "images/historical/Flag_of_Easton,_Pennsylvania.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1776,
+          1776
+        ]
+      ]
+    },
+    {
+      "name": "George Rex",
+      "aliases": [
+        "New York Union"
+      ],
+      "image": "images/historical/New_York_Union_Flag_(1775).svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1775,
+          1775
+        ]
+      ]
+    },
+    {
+      "name": "George Rogers Clark",
+      "aliases": [
+        "Clark"
+      ],
+      "image": "images/historical/George_Rogers_Clark_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1778,
+          1779
+        ]
+      ]
+    },
+    {
+      "name": "Serapis",
+      "aliases": [
+        "John Paul Jones"
+      ],
+      "image": "images/historical/Serapis_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1779,
+          1779
+        ]
+      ]
+    },
+    {
+      "name": "Fort Mercer",
+      "image": "images/historical/Fort-mercer-flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1777,
+          1777
+        ]
+      ]
+    },
+    {
+      "name": "French Alliance",
+      "image": "images/historical/French_Alliance_Flag_(United_States).svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1778,
+          1783
+        ]
+      ]
+    }
+  ]
 }
 );

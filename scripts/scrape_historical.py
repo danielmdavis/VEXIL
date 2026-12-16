@@ -15,6 +15,8 @@ Within each era, categories are:
   Soviet republics as their own category).
 - Soviet republics (twentieth century only).
 - Former unrecognized states: recognised by few or no states.
+- Proto-American Variants (prior to twentieth century only): Revolutionary War-era
+  Stars and Stripes variants. Flags rather than polities, so they have no `home`.
 
 Each flag records:
 - `existed`: [start, end] year periods, kept for filtering by decade later.
@@ -426,6 +428,31 @@ PRE20_FORMER_UNRECOGNIZED = [
       "Flag of the Sovereign Tagalog Nation.svg"),
 ]
 
+# Revolutionary-era Stars and Stripes oddities ("American Revolutionary War" gallery on
+# List of flags of the United States). Flags, not polities: no `home`, so they never mix
+# into Countries. Names leave off "flag", and no alias is ever just "<name> flag" — that's
+# redundant clutter. Years approximate.
+def v(name, existed, file, aliases=()):
+    return p(name, "North America", existed, None, file, aliases)
+
+
+PRE20_PROTO_AMERICAN = [
+    v("Sons of Liberty", [[1767, 1776]], "US Sons OfLiberty 9Stripes Flag.svg"),
+    v("Continental Union", [[1775, 1777]], "Flag of the United States (1776–1777).svg",
+      ["Grand Union", "Continental Colors"]),
+    v("Cowpens", [[1781, 1781]], "Cowpens Flag.svg"),
+    v("Bennington", [[1777, 1777]], "Bennington Flag.svg"),
+    v("Betsy Ross", [[1777, 1795]], "Betsy Ross flag.svg"),
+    v("Hulbert", [[1775, 1776]], "Hulbert Flag.svg"),
+    v("Brandywine", [[1777, 1777]], "Brandywine Flag.svg"),
+    v("Easton", [[1776, 1776]], "Flag of Easton, Pennsylvania.svg"),
+    v("George Rex", [[1775, 1775]], "New York Union Flag (1775).svg", ["New York Union"]),
+    v("George Rogers Clark", [[1778, 1779]], "George Rogers Clark Flag.svg", ["Clark"]),
+    v("Serapis", [[1779, 1779]], "Serapis Flag.svg", ["John Paul Jones"]),
+    v("Fort Mercer", [[1777, 1777]], "Fort-mercer-flag.svg"),
+    v("French Alliance", [[1778, 1783]], "French Alliance Flag (United States).svg"),
+]
+
 
 def resolve_files(flags):
     for f in flags:
@@ -451,7 +478,7 @@ def category(cat_id, name, flags, images, *, era, from_former_states=False):
             **({"variants": variants} if len(variants) > 1 else {}),
             "continent": f["continent"],
             "existed": f["existed"],
-            "home": f["home"],
+            **({"home": f["home"]} if f["home"] else {}),
             **({"sovereign": f["sovereign"]} if f["sovereign"] else {}),
             **({"country": f["country"]} if f["country"] else {}),
             **({"formerIds": [f"former-states/{slug(f['name'])}"]} if from_former_states else {}),
@@ -462,7 +489,8 @@ def category(cat_id, name, flags, images, *, era, from_former_states=False):
 def main():
     all_flags = (FORMER_STATES + FORMER_DEPENDENT_TERRITORIES + FORMER_SUBNATIONAL_UNITS
                  + FORMER_SOVIET_REPUBLICS + FORMER_UNRECOGNIZED
-                 + PRE20_FORMER_STATES + PRE20_FORMER_DEPENDENT + PRE20_FORMER_UNRECOGNIZED)
+                 + PRE20_FORMER_STATES + PRE20_FORMER_DEPENDENT + PRE20_FORMER_UNRECOGNIZED
+                 + PRE20_PROTO_AMERICAN)
     resolve_files(all_flags)
     images = download_images(
         [file for f in all_flags for file, _ in f["files"]], "historical")
@@ -496,6 +524,8 @@ def main():
                  complete(PRE20_FORMER_DEPENDENT), images, era=ERA_PRE),
         category("pre20-former-unrecognized", "Former unrecognized states",
                  complete(PRE20_FORMER_UNRECOGNIZED), images, era=ERA_PRE),
+        category("pre20-proto-american-variants", "Proto-American Variants",
+                 complete(PRE20_PROTO_AMERICAN), images, era=ERA_PRE),
     ])
 
 
