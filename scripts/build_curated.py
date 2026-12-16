@@ -139,7 +139,10 @@ BOER = [
 
 # ---------------------------------------------------------------- micronations
 
-MICRO_DROP = {"Islands of Refreshment"}  # lives in pre-1900 unrecognized states
+MICRO_DROP = {
+    "Islands of Refreshment",       # lives in pre-1900 unrecognized states
+    "Principality of Marlborough",  # just flew Australia's flag
+}
 HOST_FIX = {"Tanganyika": "Tanzania", "Other": None, "Antarctica": None}
 
 

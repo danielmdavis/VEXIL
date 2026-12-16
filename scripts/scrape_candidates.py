@@ -174,7 +174,7 @@ def years(s):
     return [int(y) for y in YEARS.findall(s or "")]
 
 
-def concerns(e, set_id, file_users, modern_country_files):
+def concerns(e, set_id, file_users, modern_country_files, modern_country_names=frozenset()):
     """Automatic red flags for one entry (see the VEXIL category workflow). Empty list = none."""
     f = e.get("file")
     if not f:
@@ -185,7 +185,8 @@ def concerns(e, set_id, file_users, modern_country_files):
     if len(file_users[f]) > 1:
         others = [n for n in file_users[f] if n != e["name"]]
         out.append(f"same file as {', '.join(others)}")
-    if f.replace(" ", "_") in modern_country_files:
+    if f.replace(" ", "_") in modern_country_files or \
+            re.sub(r"\.\w+$", "", f).removeprefix("Flag of ").removeprefix("the ") in modern_country_names:
         out.append("file is a present-day country's flag")
     fy, ey = years(f), years(e.get("date"))
     if fy and ey and (max(fy) < min(ey) - 1 or min(fy) > max(ey) + 1):
@@ -202,10 +203,16 @@ def modern_country_images():
     return set(re.findall(r'"image": "images/[^/]+/([^"]+)"', js))
 
 
+def modern_country_names():
+    js = (DATA_DIR / "sovereign-states.js").read_text()
+    return set(re.findall(r'"name": "([^"]+)"', js))
+
+
 def main():
     download = len(sys.argv) > 1 and sys.argv[1] == "download"
     used = existing_images()
     modern = modern_country_images()
+    names = modern_country_names()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for set_id, fn in (("micronations", micronations), ("pre20-unrecognized", pre20_unrecognized),
                        ("stateless-peoples", stateless)):
@@ -225,7 +232,7 @@ def main():
             if e.get("file"):
                 file_users.setdefault(e["file"], []).append(e["name"])
         for e in entries:
-            e["concerns"] = concerns(e, set_id, file_users, modern)
+            e["concerns"] = concerns(e, set_id, file_users, modern, names)
         (OUT_DIR / f"{set_id}.json").write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n")
         print(f"  {set_id}: {len(entries)} entries, {len(with_flag)} new with a flag, "
               f"{sum(e['duplicate'] for e in entries)} already in app, "

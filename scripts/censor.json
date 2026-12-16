@@ -306,7 +306,7 @@
     0.18
    ]
   ],
-  "Flag_of_Saint_Barth\u00e9lemy_(Local).svg": [
+  "Flag_of_Saint_Barthélemy_(Local).svg": [
    [
     "rect",
     0.29,
@@ -1211,6 +1211,163 @@
     8.2,
     49.5,
     0.07
+   ]
+  ],
+  "Flag_of_The_Great_Republic_of_Rough_and_Ready.svg": [
+   [
+    "rect",
+    0.21,
+    0.09,
+    0.66,
+    0.21
+   ],
+   [
+    "rect",
+    0.13,
+    0.32,
+    0.71,
+    0.27
+   ],
+   [
+    "rect",
+    0.38,
+    0.58,
+    0.24,
+    0.12
+   ],
+   [
+    "rect",
+    0.0,
+    0.66,
+    1.0,
+    0.34
+   ]
+  ]
+ },
+ "micronations": {
+  "Flag_of_Key_West,_Florida.svg": [
+   [
+    "rect",
+    0.15,
+    0.06,
+    0.71,
+    0.27
+   ],
+   [
+    "rect",
+    0.18,
+    0.79,
+    0.25,
+    0.09
+   ]
+  ],
+  "Flag_of_the_Free_Borough_of_Llanrwst.svg": [
+   [
+    "rect",
+    0.17,
+    0.05,
+    0.66,
+    0.14
+   ]
+  ],
+  "Rfw_neu.png": [
+   [
+    "rect",
+    0.03,
+    0.0,
+    0.95,
+    0.14
+   ],
+   [
+    "rect",
+    0.0,
+    0.64,
+    1.0,
+    0.36
+   ]
+  ],
+  "Flag_of_the_Principality_of_Filettino.png": [
+   [
+    "rect",
+    0.38,
+    0.255,
+    0.25,
+    0.075
+   ]
+  ],
+  "Bandera_Parva_Domus.svg": [
+   [
+    "rect",
+    0.43,
+    0.03,
+    0.14,
+    0.26
+   ],
+   [
+    "rect",
+    0.03,
+    0.37,
+    0.15,
+    0.26
+   ],
+   [
+    "rect",
+    0.8,
+    0.37,
+    0.16,
+    0.26
+   ],
+   [
+    "rect",
+    0.43,
+    0.69,
+    0.14,
+    0.29
+   ]
+  ],
+  "Flag_of_Freedonia.svg": [
+   [
+    "rect",
+    0.05,
+    0.37,
+    0.29,
+    0.22
+   ],
+   [
+    "rect",
+    0.65,
+    0.37,
+    0.34,
+    0.22
+   ]
+  ],
+  "Rose_Island_Micronation_flag.svg": [
+   [
+    "rect",
+    0.04,
+    0.06,
+    0.07,
+    0.9
+   ]
+  ],
+  "Nova_Roma_Flag.svg": [
+   [
+    "rect",
+    0.4,
+    0.4,
+    0.22,
+    0.15
+   ]
+  ]
+ },
+ "stateless-peoples": {
+  "Flag_of_Andalucía.svg": [
+   [
+    "rect",
+    0.43,
+    0.63,
+    0.14,
+    0.08
    ]
   ]
  }

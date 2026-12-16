@@ -251,6 +251,31 @@
       "home": "sovereign-states"
     },
     {
+      "name": "Sweden-Norway",
+      "aliases": [
+        "United Kingdoms of Sweden and Norway"
+      ],
+      "image": "images/historical/Swedish_civil_ensign_(1844–1905).svg",
+      "variants": [
+        {
+          "label": "Sweden, 1844–1905",
+          "image": "images/historical/Swedish_civil_ensign_(1844–1905).svg"
+        },
+        {
+          "label": "Norway, 1844–1899",
+          "image": "images/historical/Norge-Unionsflagg-1844.svg"
+        }
+      ],
+      "continent": "Europe",
+      "existed": [
+        [
+          1814,
+          1905
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
       "name": "Soviet Union",
       "aliases": [
         "USSR",
