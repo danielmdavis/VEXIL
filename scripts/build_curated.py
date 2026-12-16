@@ -252,6 +252,39 @@ def stateless():
     return sorted(canon, key=lambda f: f["name"]) + refs, armed
 
 
+# ---------------------------------------------------------------- sister republics
+# French revolutionary client republics. Cut: Tiberina (flew France's flag), Pescara (used the
+# Parthenopean flag), Bolognese (no flag known; the scraped file was a map), Parthenopean (= Romania),
+# Cisalpine / Transpadane / Cisrhenian (= Italy). Ligurian kept Genoa's flag -> shared record.
+
+SISTER = [
+    ("Subalpine Republic", "Flag_of_the_Subalpine_Republic.svg", [[1798, 1799], [1800, 1802]],
+     ["Piedmontese Republic"]),
+    ("Republic of Alba", "Flag_of_the_Republic_of_Alba.svg", [[1796, 1796]], []),
+    ("Anconine Republic", "Flag_of_the_Repubblica_Anconitana.svg", [[1797, 1798]], []),
+    ("Italian Republic", "Flag_of_the_Italian_Republic_(1802).svg", [[1802, 1805]], []),
+    ("Cispadane Republic", "Flag_of_the_Cispadane_Republic.svg", [[1796, 1797]], []),
+    ("Republic of Crema", "Flag_of_the_Repubblica_Cremasca.svg", [[1797, 1797]], []),
+    ("Republic of Liège", "LuikVlag.svg", [[1789, 1791]], []),
+    ("Batavian Republic", "Flag_of_the_Batavian_Republic.png", [[1795, 1806]], []),
+    ("Irish Republic of 1798", "Green_harp_flag_of_Ireland.svg", [[1798, 1798]], []),
+    ("Helvetic Republic", "Flag_of_the_Helvetic_Republic_(German).svg", [[1798, 1803]], []),
+    ("Republic of Valais", "CHE_Valais_1802_Flag.svg", [[1802, 1810]], []),
+]
+SISTER_REFS = [
+    {"ref": "pre20-former-unrecognized/roman-republic-of-1798"},
+    {"ref": "pre20-former-unrecognized/state-of-lucca"},
+    {"ref": "pre20-former-states/republic-of-genoa", "aliases": ["Ligurian Republic"]},
+]
+
+
+def sister_republics():
+    out = [flag(name, [(img("historical", f), "")], aliases=aliases, continent="Europe",
+                existed=existed, home="sovereign-states")
+           for name, f, existed, aliases in SISTER]
+    return sorted(out, key=lambda f: f["name"]) + SISTER_REFS
+
+
 def main():
     stateless_flags, armed = stateless()
     write_data_file("curated.js", "scripts/build_curated.py", [
@@ -259,6 +292,8 @@ def main():
          "era": "prior-to-twentieth-century", "flags": pre20()},
         {"id": "boer-republics", "name": "Boer Republics", "group": "historical",
          "era": "twentieth-century", "flags": [{"ref": r} for r in BOER]},
+        {"id": "pre20-sister-republics", "name": "Sister Republics", "group": "historical",
+         "era": "prior-to-twentieth-century", "flags": sister_republics()},
         {"id": "micronations", "name": "Micronations", "group": "non-territorial",
          "flags": micronations()},
         {"id": "stateless-peoples", "name": "Stateless peoples", "group": "non-territorial",

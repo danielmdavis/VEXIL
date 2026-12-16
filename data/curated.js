@@ -557,6 +557,168 @@
   ]
 },
 {
+  "id": "pre20-sister-republics",
+  "name": "Sister Republics",
+  "group": "historical",
+  "era": "prior-to-twentieth-century",
+  "flags": [
+    {
+      "name": "Anconine Republic",
+      "image": "images/historical/Flag_of_the_Repubblica_Anconitana.svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Repubblica_Anconitana.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1797,
+          1798
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Batavian Republic",
+      "image": "images/historical/Flag_of_the_Batavian_Republic.png",
+      "continent": "Europe",
+      "existed": [
+        [
+          1795,
+          1806
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Cispadane Republic",
+      "image": "images/historical/Flag_of_the_Cispadane_Republic.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1796,
+          1797
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Helvetic Republic",
+      "image": "images/historical/Flag_of_the_Helvetic_Republic_(German).svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Helvetic_Republic_(German).svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1798,
+          1803
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Irish Republic of 1798",
+      "image": "images/historical/Green_harp_flag_of_Ireland.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1798,
+          1798
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Italian Republic",
+      "image": "images/historical/Flag_of_the_Italian_Republic_(1802).svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1802,
+          1805
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Republic of Alba",
+      "image": "images/historical/Flag_of_the_Republic_of_Alba.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1796,
+          1796
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Republic of Crema",
+      "image": "images/historical/Flag_of_the_Repubblica_Cremasca.svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Repubblica_Cremasca.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1797,
+          1797
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Republic of Liège",
+      "image": "images/historical/LuikVlag.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1789,
+          1791
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Republic of Valais",
+      "image": "images/historical/CHE_Valais_1802_Flag.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1802,
+          1810
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Subalpine Republic",
+      "aliases": [
+        "Piedmontese Republic"
+      ],
+      "image": "images/historical/Flag_of_the_Subalpine_Republic.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1798,
+          1799
+        ],
+        [
+          1800,
+          1802
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "ref": "pre20-former-unrecognized/roman-republic-of-1798"
+    },
+    {
+      "ref": "pre20-former-unrecognized/state-of-lucca"
+    },
+    {
+      "ref": "pre20-former-states/republic-of-genoa",
+      "aliases": [
+        "Ligurian Republic"
+      ]
+    }
+  ]
+},
+{
   "id": "micronations",
   "name": "Micronations",
   "group": "non-territorial",
