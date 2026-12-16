@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="650" viewBox="0 0 277.8125 171.97917">
+  <g transform="translate(0 -125.02069)">
+    <path fill="#009000" d="M0 125.02069h277.8125v171.97917H0z" paint-order="stroke fill markers"/>
+    <path fill="#fff" d="M0 191.16653h277.8125v39.6875H0z" paint-order="stroke fill markers"/>
+    <path fill="#fff" d="M66.145836 125.02069h39.6875v171.97917h-39.6875z" paint-order="stroke fill markers"/>
+    <path fill="#009000" d="M0 192.48944h277.8125v37.041668H0z" paint-order="stroke fill markers"/>
+    <path fill="#009000" d="M67.46875 125.02069h37.041668v171.97917H67.46875z" paint-order="stroke fill markers"/>
+  </g>
+</svg>

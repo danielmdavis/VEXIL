@@ -1,0 +1,907 @@
+[
+  {
+    "name": "Tamils",
+    "file": "Tamil Eelam Flag.svg",
+    "continent": "Asia",
+    "states": "India , Sri Lanka",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Cantonese",
+    "file": "Tricolor Kapok.svg",
+    "continent": "Asia",
+    "states": "China",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Tricolor_Kapok.svg",
+    "bytes": 5897,
+    "concerns": []
+  },
+  {
+    "name": "Oromo people",
+    "file": "Flag of the Oromo Liberation Front.svg",
+    "continent": "Africa",
+    "states": "Ethiopia , Kenya",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Oromo_Liberation_Front.svg",
+    "bytes": 4890,
+    "concerns": [
+      "looks like an organisation's flag ('front')",
+      "looks like an organisation's flag ('liberation')"
+    ]
+  },
+  {
+    "name": "Kurds",
+    "file": "Flag of Kurdistan.svg",
+    "continent": "Asia",
+    "states": "Turkey , Iran , Iraq , Syria (homeland), Germany (largest diaspora)",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Yoruba people",
+    "file": "Flag of the Yoruba (Oduduwa).svg",
+    "continent": "Africa",
+    "states": "Nigeria , Benin and Togo , Ghana",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Yoruba_(Oduduwa).svg",
+    "bytes": 374819,
+    "concerns": []
+  },
+  {
+    "name": "Igbo people",
+    "file": "Flag of Biafra.svg",
+    "continent": "Africa",
+    "states": "Nigeria (almost exclusively)",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Sikhs",
+    "file": "Flag of the Khalistan movement.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Khalistan_movement.svg",
+    "bytes": 189634,
+    "concerns": [
+      "looks like an organisation's flag ('movement')"
+    ]
+  },
+  {
+    "name": "Shanghainese",
+    "file": "Proposed National Flag of Shanghai.svg",
+    "continent": "Asia",
+    "states": "China",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Proposed_National_Flag_of_Shanghai.svg",
+    "bytes": 271,
+    "concerns": [
+      "file name says 'proposed'"
+    ]
+  },
+  {
+    "name": "Occitans",
+    "file": "Flag of Occitania (with star).svg",
+    "continent": "Europe",
+    "states": "France , Monaco , Italy and Spain ( Val d'Aran )",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Occitania_(with_star).svg",
+    "bytes": 3028,
+    "concerns": []
+  },
+  {
+    "name": "Savoyard people",
+    "file": "Flag of Savoie.svg",
+    "continent": "Europe",
+    "states": "France , Switzerland and Italy",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Savoie.svg",
+    "bytes": 169,
+    "concerns": []
+  },
+  {
+    "name": "Assamese people",
+    "file": "Flag of United Liberation Front of Asom.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_United_Liberation_Front_of_Asom.svg",
+    "bytes": 3299,
+    "concerns": [
+      "looks like an organisation's flag ('front')",
+      "looks like an organisation's flag ('liberation')"
+    ]
+  },
+  {
+    "name": "Uyghur people",
+    "file": "Kokbayraq flag.svg",
+    "continent": "Asia",
+    "states": "China , Kazakhstan , Uzbekistan",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Zulu people",
+    "file": "Conjectural flag of Zululand (1884-1897) by Roberto Breschi taken from The South African Flag Book by A.P.Burgers.png",
+    "continent": "Africa",
+    "states": "South Africa , Lesotho , Zimbabwe , Eswatini",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Conjectural_flag_of_Zululand_(1884-1897)_by_Roberto_Breschi_taken_from_The_South_African_Flag_Book_by_A.P.Burgers.png",
+    "bytes": 3546,
+    "concerns": [
+      "file name says 'conjectural'",
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Hazaras",
+    "file": "Flag of Hazaristan.svg",
+    "continent": "Asia",
+    "states": "Afghanistan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Hazaristan.svg",
+    "bytes": 621,
+    "concerns": []
+  },
+  {
+    "name": "Romani people",
+    "file": "Flag of the Romani people.svg",
+    "continent": "Worldwide, mostly Eastern Europe and Americas",
+    "states": "",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Romani_people.svg",
+    "bytes": 577,
+    "concerns": []
+  },
+  {
+    "name": "Kongo people",
+    "file": "Flag of Musikongo.svg",
+    "continent": "Africa",
+    "states": "Democratic Republic of the Congo , Republic of the Congo , Angola",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Musikongo.svg",
+    "bytes": 729,
+    "concerns": []
+  },
+  {
+    "name": "Manchus",
+    "file": null,
+    "continent": "Asia",
+    "states": "China , Taiwan , Hong Kong",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Maya peoples",
+    "file": "Maya flag.svg",
+    "continent": "North America",
+    "states": "Guatemala , Mexico , Belize , Honduras , El Salvador",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Maya_flag.svg",
+    "bytes": 1201,
+    "concerns": []
+  },
+  {
+    "name": "Sylhetis",
+    "file": null,
+    "continent": "Asia",
+    "states": "Bangladesh and India",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Baloch people",
+    "file": "Flag of the Baloch People.svg",
+    "continent": "Asia",
+    "states": "Pakistan , Iran , Afghanistan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Baloch_People.svg",
+    "bytes": 1415,
+    "concerns": []
+  },
+  {
+    "name": "Andalusians",
+    "file": "Flag of Andalucía.svg",
+    "continent": "Europe",
+    "states": "Spain , Gibraltar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Andalucía.svg",
+    "bytes": 155319,
+    "concerns": []
+  },
+  {
+    "name": "Catalans",
+    "file": "Flag of Catalonia.svg",
+    "continent": "Europe",
+    "states": "Spain , Italy , Andorra and France",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Lombard people",
+    "file": "Flag of Milan.svg",
+    "continent": "Europe",
+    "states": "Italy, Switzerland",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Milan.svg",
+    "bytes": 266,
+    "concerns": []
+  },
+  {
+    "name": "Québécois",
+    "file": "Flag of Quebec.svg",
+    "continent": "North America",
+    "states": "Canada",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Quebec.svg",
+    "bytes": 835,
+    "concerns": []
+  },
+  {
+    "name": "Kashmiri people",
+    "file": "Jammu Kashmir Liberation Front flag.svg",
+    "continent": "Asia",
+    "states": "India and Pakistan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Jammu_Kashmir_Liberation_Front_flag.svg",
+    "bytes": 286,
+    "concerns": [
+      "looks like an organisation's flag ('front')",
+      "looks like an organisation's flag ('liberation')"
+    ]
+  },
+  {
+    "name": "Hongkongers",
+    "file": "Flag of Hong Kong (1959–1997).svg",
+    "continent": "Asia",
+    "states": "China",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Hong_Kong_(1959–1997).svg",
+    "bytes": 864769,
+    "concerns": []
+  },
+  {
+    "name": "Tibetan people",
+    "file": "Flag of Tibet.svg",
+    "continent": "Asia",
+    "states": "China , India , Nepal",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Tibet.svg",
+    "bytes": 51170,
+    "concerns": []
+  },
+  {
+    "name": "Moro people",
+    "file": "Flag of Bangsamoro.svg",
+    "continent": "Asia",
+    "states": "Philippines",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Bangsamoro.svg",
+    "bytes": 42537,
+    "concerns": []
+  },
+  {
+    "name": "Riffian people",
+    "file": "Flag of the Republic of the Rif.svg",
+    "continent": "Africa",
+    "states": "Morocco and Spain",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Mon",
+    "file": "Flag of Mon State (2018).svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Mon_State_(2018).svg",
+    "bytes": 177775,
+    "concerns": []
+  },
+  {
+    "name": "Hmong people",
+    "file": "Hmong Flag (UNPO).svg",
+    "continent": "Asia",
+    "states": "Laos , China , Vietnam , Myanmar and Thailand",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Hmong_Flag_(UNPO).svg",
+    "bytes": 17375,
+    "concerns": []
+  },
+  {
+    "name": "Arakanese (Rakhine)",
+    "file": "Flag of Rakhine.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Rakhine.svg",
+    "bytes": 9953,
+    "concerns": []
+  },
+  {
+    "name": "Circassians",
+    "file": "Flag of Adygea.svg",
+    "continent": "Europe",
+    "states": "Russia",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Adygea.svg",
+    "bytes": 807,
+    "concerns": []
+  },
+  {
+    "name": "Shan",
+    "file": "Flag of Shan State.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Shan_State.svg",
+    "bytes": 241,
+    "concerns": []
+  },
+  {
+    "name": "Sicilians",
+    "file": "Flag of Sicily.svg",
+    "continent": "Europe",
+    "states": "Italy",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Sicily.svg",
+    "bytes": 37079,
+    "concerns": []
+  },
+  {
+    "name": "Venetian people",
+    "file": "Flag of Veneto.svg",
+    "continent": "Europe",
+    "states": "Italy",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Veneto.svg",
+    "bytes": 581349,
+    "concerns": []
+  },
+  {
+    "name": "Scottish people",
+    "file": "Flag of Scotland.svg",
+    "continent": "Europe",
+    "states": "United Kingdom",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Scotland.svg",
+    "bytes": 221,
+    "concerns": []
+  },
+  {
+    "name": "Bretons",
+    "file": "Flag of Brittany (Gwenn ha du).svg",
+    "continent": "Europe",
+    "states": "France",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Brittany_(Gwenn_ha_du).svg",
+    "bytes": 1263,
+    "concerns": []
+  },
+  {
+    "name": "Karen (Kayin)",
+    "file": "Flag of the Karen National Union.svg",
+    "continent": "Asia",
+    "states": "Myanmar , Thailand",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Karen_National_Union.svg",
+    "bytes": 7860,
+    "concerns": [
+      "looks like an organisation's flag ('union')"
+    ]
+  },
+  {
+    "name": "Camba",
+    "file": "Flag of the Patujú flower.svg",
+    "continent": "South America",
+    "states": "Bolivia",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Patujú_flower.svg",
+    "bytes": 12682,
+    "concerns": []
+  },
+  {
+    "name": "Kabyle people",
+    "file": "Flag of the Republic of Kabylia.svg",
+    "continent": "Africa",
+    "states": "Algeria",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Republic_of_Kabylia.svg",
+    "bytes": 3878,
+    "concerns": []
+  },
+  {
+    "name": "Rohingya",
+    "file": "Rohingya flag.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Rohingya_flag.svg",
+    "bytes": 59714,
+    "concerns": []
+  },
+  {
+    "name": "Assyrians",
+    "file": "Flag of the Assyrians (gold and blue Assur).svg",
+    "continent": "Asia",
+    "states": "Syria , Iraq , Iran and Turkey",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Assyrians_(gold_and_blue_Assur).svg",
+    "bytes": 127311,
+    "concerns": []
+  },
+  {
+    "name": "Bodos",
+    "file": "Bandera Bodoland.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Bandera_Bodoland.svg",
+    "bytes": 474,
+    "concerns": []
+  },
+  {
+    "name": "Afrikaners",
+    "file": "Afrikaner Vryheidsvlag.svg",
+    "continent": "Africa",
+    "states": "South Africa and Namibia",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Afrikaner_Vryheidsvlag.svg",
+    "bytes": 210,
+    "concerns": []
+  },
+  {
+    "name": "Naga peoples",
+    "file": "Unofficial flag of Nagaland.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Unofficial_flag_of_Nagaland.svg",
+    "bytes": 929,
+    "concerns": [
+      "file name says 'unofficial'"
+    ]
+  },
+  {
+    "name": "Basques",
+    "file": "Flag of the Basque Country.svg",
+    "continent": "Europe",
+    "states": "France and Spain",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Basque_Country.svg",
+    "bytes": 321,
+    "concerns": []
+  },
+  {
+    "name": "Iraqi Turkmen people",
+    "file": "Flag of Iraq Turkmen FrontVEC.svg",
+    "continent": "Asia",
+    "states": "Iraq",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Iraq_Turkmen_FrontVEC.svg",
+    "bytes": 837,
+    "concerns": []
+  },
+  {
+    "name": "Welsh people",
+    "file": "Flag of Wales.svg",
+    "continent": "Europe",
+    "states": "United Kingdom",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Wales.svg",
+    "bytes": 16201,
+    "concerns": []
+  },
+  {
+    "name": "Galicians",
+    "file": "Flag of Galicia (civil).svg",
+    "continent": "Europe",
+    "states": "Spain",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Galicia_(civil).svg",
+    "bytes": 170,
+    "concerns": []
+  },
+  {
+    "name": "Kachin people",
+    "file": "Kachin People Flag.svg",
+    "continent": "Asia",
+    "states": "Myanmar, China",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Kachin_People_Flag.svg",
+    "bytes": 3027,
+    "concerns": []
+  },
+  {
+    "name": "Meitei people",
+    "file": "Flag of Kangleipak.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Kangleipak.svg",
+    "bytes": 530,
+    "concerns": []
+  },
+  {
+    "name": "Aragonese people",
+    "file": "Flag of Aragon.svg",
+    "continent": "Europe",
+    "states": "Spain",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Aragon.svg",
+    "bytes": 192248,
+    "concerns": []
+  },
+  {
+    "name": "Chechens",
+    "file": "Flag of Chechen Republic of Ichkeria.svg",
+    "continent": "Europe",
+    "states": "Russia",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Friulians",
+    "file": "Bandiere dal Friûl.svg",
+    "continent": "Europe",
+    "states": "Italy",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Bandiere_dal_Friûl.svg",
+    "bytes": 195235,
+    "concerns": []
+  },
+  {
+    "name": "Asturians",
+    "file": "Flag of Asturias (indoor).svg",
+    "continent": "Europe",
+    "states": "Spain and Portugal",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Asturias_(indoor).svg",
+    "bytes": 9172,
+    "concerns": []
+  },
+  {
+    "name": "Mapuche",
+    "file": "Flag of the Mapuches (1992).svg",
+    "continent": "South America",
+    "states": "Argentina and Chile",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Mapuches_(1992).svg",
+    "bytes": 28430,
+    "concerns": []
+  },
+  {
+    "name": "Sardinian people",
+    "file": "Flag of Sardinia, Italy (1950–1999).svg",
+    "continent": "Europe",
+    "states": "Italy",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Sardinia,_Italy_(1950–1999).svg",
+    "bytes": 53696,
+    "concerns": []
+  },
+  {
+    "name": "Ryukyuans (Okinawans)",
+    "file": "Fictional Flag of Ryukyu.svg",
+    "continent": "Asia",
+    "states": "Japan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Fictional_Flag_of_Ryukyu.svg",
+    "bytes": 1232,
+    "concerns": [
+      "file name says 'fictional'"
+    ]
+  },
+  {
+    "name": "Canarians",
+    "file": "Flag of the Canary Islands.svg",
+    "continent": "Africa",
+    "states": "Spain",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Canary_Islands.svg",
+    "bytes": 110229,
+    "concerns": []
+  },
+  {
+    "name": "Pa-O",
+    "file": "Flag of the Pa-O National Organisation.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Pa-O_National_Organisation.svg",
+    "bytes": 2489,
+    "concerns": [
+      "looks like an organisation's flag ('organisation')"
+    ]
+  },
+  {
+    "name": "Oron",
+    "file": "Flag of the Democratic Republic of Bakassi.svg",
+    "continent": "Africa",
+    "states": "Nigeria , Cameroon",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Democratic_Republic_of_Bakassi.svg",
+    "bytes": 5023,
+    "concerns": []
+  },
+  {
+    "name": "Palaung (Ta'ang)",
+    "file": "Flag of the Ta'ang National Liberation Army.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Ta'ang_National_Liberation_Army.svg",
+    "bytes": 551,
+    "concerns": [
+      "looks like an organisation's flag ('army')",
+      "looks like an organisation's flag ('liberation')"
+    ]
+  },
+  {
+    "name": "Tuareg people",
+    "file": "MNLA flag.svg",
+    "continent": "Africa",
+    "states": "Mali and Niger",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Frisians",
+    "file": "Flag of Frisia.svg",
+    "continent": "Europe",
+    "states": "Netherlands , Denmark , and Germany",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Frisia.svg",
+    "bytes": 8238,
+    "concerns": []
+  },
+  {
+    "name": "Jumma people",
+    "file": "Flag of the Chittagong Hill Tracts Shanti Bahini.svg",
+    "continent": "Asia",
+    "states": "Bangladesh",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Chittagong_Hill_Tracts_Shanti_Bahini.svg",
+    "bytes": 683,
+    "concerns": []
+  },
+  {
+    "name": "Lezgins",
+    "file": "Lezgian flag.svg",
+    "continent": "Europe",
+    "states": "Russia , Azerbaijan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Lezgian_flag.svg",
+    "bytes": 4122,
+    "concerns": []
+  },
+  {
+    "name": "Fur people",
+    "file": null,
+    "continent": "Africa",
+    "states": "Sudan",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Karenni (Kayah)",
+    "file": "Karenni people flag.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Karenni_people_flag.svg",
+    "bytes": 729521,
+    "concerns": []
+  },
+  {
+    "name": "Māori people",
+    "file": "Tino Rangatiratanga Maori sovereignty movement flag.svg",
+    "continent": "Oceania",
+    "states": "New Zealand",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Tino_Rangatiratanga_Maori_sovereignty_movement_flag.svg",
+    "bytes": 306,
+    "concerns": [
+      "looks like an organisation's flag ('movement')"
+    ]
+  },
+  {
+    "name": "Lahu",
+    "file": "Lahu flag.svg",
+    "continent": "Asia",
+    "states": "China, Myanmar, Thailand",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Lahu_flag.svg",
+    "bytes": 247,
+    "concerns": []
+  },
+  {
+    "name": "Macanese people",
+    "file": "Flag of the Government of Portuguese Macau (1976–1999).svg",
+    "continent": "Asia",
+    "states": "China",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Government_of_Portuguese_Macau_(1976–1999).svg",
+    "bytes": 226654,
+    "concerns": []
+  },
+  {
+    "name": "Chams",
+    "file": "Bandera Front Alliberament Cham.svg",
+    "continent": "Asia",
+    "states": "Vietnam , Cambodia",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Bandera_Front_Alliberament_Cham.svg",
+    "bytes": 1238,
+    "concerns": [
+      "looks like an organisation's flag ('front')"
+    ]
+  },
+  {
+    "name": "Karakalpaks",
+    "file": "Flag of Karakalpakstan.svg",
+    "continent": "Asia",
+    "states": "Uzbekistan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Karakalpakstan.svg",
+    "bytes": 675,
+    "concerns": []
+  },
+  {
+    "name": "Silesians",
+    "file": "Flag of Upper Silesia.png",
+    "continent": "Europe",
+    "states": "Poland , Germany , Czech Republic",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Upper_Silesia.png",
+    "bytes": 107399,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Ogoni people",
+    "file": "Flag of the Ogoni people.svg",
+    "continent": "Africa",
+    "states": "Nigeria",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Ogoni_people.svg",
+    "bytes": 2041,
+    "concerns": []
+  },
+  {
+    "name": "Hawaiian people",
+    "file": "Kanaka Maoli flag.svg",
+    "continent": "Oceania",
+    "states": "United States",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Kanaka_Maoli_flag.svg",
+    "bytes": 2747,
+    "concerns": []
+  },
+  {
+    "name": "Moravians",
+    "file": "Banner of arms of Moravia.svg",
+    "continent": "Europe",
+    "states": "Czech Republic and Slovakia",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Banner_of_arms_of_Moravia.svg",
+    "bytes": 32540,
+    "concerns": []
+  },
+  {
+    "name": "Crimean Tatars",
+    "file": "Flag of the Crimean Tatar people.svg",
+    "continent": "Europe",
+    "states": "Ukraine",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Crimean_Tatar_people.svg",
+    "bytes": 234,
+    "concerns": []
+  },
+  {
+    "name": "Sahrawi people",
+    "file": "Flag of the Sahrawi Arab Democratic Republic.svg",
+    "continent": "Africa",
+    "states": "Morocco , Algeria , Mauritania",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Corsican people",
+    "file": "Flag of Corsica.svg",
+    "continent": "Europe",
+    "states": "France",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Corsica.svg",
+    "bytes": 29995,
+    "concerns": []
+  },
+  {
+    "name": "Navajo",
+    "file": "Navajo flag.svg",
+    "continent": "North America",
+    "states": "United States",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Navajo_flag.svg",
+    "bytes": 15967,
+    "concerns": []
+  },
+  {
+    "name": "Bangladeshi Biharis",
+    "file": "Flag of the Urdu-speaking Biharis of Bangladesh.svg",
+    "continent": "Asia",
+    "states": "Bangladesh",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Urdu-speaking_Biharis_of_Bangladesh.svg",
+    "bytes": 624,
+    "concerns": []
+  },
+  {
+    "name": "Inuit",
+    "file": null,
+    "continent": "North America",
+    "states": "Canada , Denmark , United States",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Cornish people",
+    "file": "Flag of Cornwall.svg",
+    "continent": "Europe",
+    "states": "United Kingdom",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Cornwall.svg",
+    "bytes": 186,
+    "concerns": []
+  },
+  {
+    "name": "Scanians",
+    "file": "Skånska flaggan.svg",
+    "continent": "Europe",
+    "states": "Sweden",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Skånska_flaggan.svg",
+    "bytes": 200,
+    "concerns": []
+  },
+  {
+    "name": "Sami people",
+    "file": "Sami flag.svg",
+    "continent": "Europe",
+    "states": "Finland , Norway , Russia and Sweden",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Sami_flag.svg",
+    "bytes": 464,
+    "concerns": []
+  },
+  {
+    "name": "Faroese people",
+    "file": "Flag of the Faroe Islands.svg",
+    "continent": "Europe",
+    "states": "Denmark",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Sorbs",
+    "file": "Flag of Sorbs.svg",
+    "continent": "Europe",
+    "states": "Germany",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Sorbs.svg",
+    "bytes": 247,
+    "concerns": []
+  },
+  {
+    "name": "Ladin people",
+    "file": "Flag of Ladinia.svg",
+    "continent": "Europe",
+    "states": "Italy",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Ladinia.svg",
+    "bytes": 239,
+    "concerns": []
+  }
+]

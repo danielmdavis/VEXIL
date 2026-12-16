@@ -1,0 +1,868 @@
+[
+  {
+    "name": "Aerican Empire",
+    "file": "Flag of Aerica.svg",
+    "status": "current",
+    "date": "1987",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Aerica.svg",
+    "bytes": 611,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Aigues-Mortes",
+    "file": "Flag of Principality of Aigues-Mortes.svg",
+    "status": "current",
+    "date": "2010",
+    "location": "France",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Principality_of_Aigues-Mortes.svg",
+    "bytes": 1493,
+    "concerns": []
+  },
+  {
+    "name": "Akhzivland",
+    "file": "Flag of Akhzivland.svg",
+    "status": "current",
+    "date": "1971",
+    "location": "Israel",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Akhzivland.svg",
+    "bytes": 34701,
+    "concerns": []
+  },
+  {
+    "name": "Space Kingdom of Asgardia",
+    "file": "Flag of the Asgardia.svg",
+    "status": "current",
+    "date": "2016",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Asgardia.svg",
+    "bytes": 7674,
+    "concerns": []
+  },
+  {
+    "name": "Empire of Atlantium",
+    "file": "Bandera d'Atlantium.svg",
+    "status": "current",
+    "date": "1981",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Bandera_d'Atlantium.svg",
+    "bytes": 285,
+    "concerns": []
+  },
+  {
+    "name": "Empire of Austenasia",
+    "file": "Flag of Austenasia.svg",
+    "status": "current",
+    "date": "2008",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Austenasia.svg",
+    "bytes": 245,
+    "concerns": []
+  },
+  {
+    "name": "Grand Duchy of Avram",
+    "file": null,
+    "status": "current",
+    "date": "1980s",
+    "location": "Australia",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Conch Republic",
+    "file": "Flag of Key West, Florida.svg",
+    "status": "current",
+    "date": "1982",
+    "location": "United States",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Key_West,_Florida.svg",
+    "bytes": 553834,
+    "concerns": []
+  },
+  {
+    "name": "Maritime Republic of Eastport",
+    "file": null,
+    "status": "current",
+    "date": "1998",
+    "location": "United States",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Elgaland-Vargaland",
+    "file": "Elgaland-Vargaland flag.png",
+    "status": "current",
+    "date": "1992",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Elgaland-Vargaland_flag.png",
+    "bytes": 70263,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Kingdom of Elleore",
+    "file": "Flag of Elleore.svg",
+    "status": "current",
+    "date": "1944",
+    "location": "Denmark",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Elleore.svg",
+    "bytes": 231,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of EnenKio",
+    "file": "Flag of EnenKio.svg",
+    "status": "current",
+    "date": "1994",
+    "location": "United States",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_EnenKio.svg",
+    "bytes": 352,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Filettino",
+    "file": "Flag of the Principality of Filettino.png",
+    "status": "current",
+    "date": "2011",
+    "location": "Italy",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Principality_of_Filettino.png",
+    "bytes": 3855595,
+    "concerns": [
+      "not an SVG",
+      "over 1 MB"
+    ]
+  },
+  {
+    "name": "Grand Duchy of Flandrensis",
+    "file": "Flag of Grand Duchy of Flandrensis.svg",
+    "status": "current",
+    "date": "2008",
+    "location": "Antarctica",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Grand_Duchy_of_Flandrensis.svg",
+    "bytes": 11667,
+    "concerns": []
+  },
+  {
+    "name": "Sovereign State of Forvik",
+    "file": "Flag of Forvik.gif",
+    "status": "current",
+    "date": "2008",
+    "location": "United Kingdom",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Forvik.gif",
+    "bytes": 7133,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Freetown Christiania",
+    "file": "Flag of Christiania.svg",
+    "status": "current",
+    "date": "1971",
+    "location": "Denmark",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Christiania.svg",
+    "bytes": 449,
+    "concerns": []
+  },
+  {
+    "name": "Ganienkeh",
+    "file": "Flag of Mohawk Warrior Society.svg",
+    "status": "current",
+    "date": "1974",
+    "location": "United States",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Mohawk_Warrior_Society.svg",
+    "bytes": 26576,
+    "concerns": []
+  },
+  {
+    "name": "Federated States of Gapla",
+    "file": "Flag of Gapla (micronation).svg",
+    "status": "current",
+    "date": "2019",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Gapla_(micronation).svg",
+    "bytes": 671,
+    "concerns": []
+  },
+  {
+    "name": "Glacier Republic",
+    "file": "Glacier Republic Flag.svg",
+    "status": "current",
+    "date": "2014",
+    "location": "Chile",
+    "duplicate": false,
+    "image": "images/micronations/Glacier_Republic_Flag.svg",
+    "bytes": 1008,
+    "concerns": []
+  },
+  {
+    "name": "Global Country of World Peace",
+    "file": null,
+    "status": "current",
+    "date": "2000",
+    "location": "Other",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Islandia",
+    "file": "Islandia-2.png",
+    "status": "current",
+    "date": "2018",
+    "location": "Belize",
+    "duplicate": false,
+    "image": "images/micronations/Islandia-2.png",
+    "bytes": 28364,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "United Republics of Jämtland, Härjedalen, and Ravund",
+    "file": "Unofficial Flag of Jamtland.svg",
+    "status": "current",
+    "date": "1963",
+    "location": "Sweden",
+    "duplicate": false,
+    "image": "images/micronations/Unofficial_Flag_of_Jamtland.svg",
+    "bytes": 261936,
+    "concerns": [
+      "file name says 'unofficial'"
+    ]
+  },
+  {
+    "name": "Republic of Kugelmugel",
+    "file": "Flag of Kugelmugel in Austria.png",
+    "status": "current",
+    "date": "1975",
+    "location": "Austria",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Kugelmugel_in_Austria.png",
+    "bytes": 917929,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Principality of Laàs en Béarn",
+    "file": "Flag of the Principality of Laàs.svg",
+    "status": "current",
+    "date": "2015",
+    "location": "France",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Principality_of_Laàs.svg",
+    "bytes": 53525,
+    "concerns": []
+  },
+  {
+    "name": "Royal Republic of Ladonia",
+    "file": "Flag of Ladonia with contours.svg",
+    "status": "current",
+    "date": "1996",
+    "location": "Sweden",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Ladonia_with_contours.svg",
+    "bytes": 731,
+    "concerns": []
+  },
+  {
+    "name": "Free Republic of Liberland",
+    "file": "Flag of Liberland.svg",
+    "status": "current",
+    "date": "2015",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Liberland.svg",
+    "bytes": 1001174,
+    "concerns": [
+      "over 1 MB"
+    ]
+  },
+  {
+    "name": "Free Borough of Llanrwst",
+    "file": "Flag of the Free Borough of Llanrwst.svg",
+    "status": "current",
+    "date": "1276 and 1947",
+    "location": "United Kingdom",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Free_Borough_of_Llanrwst.svg",
+    "bytes": 20583,
+    "concerns": []
+  },
+  {
+    "name": "Other World Kingdom",
+    "file": "Flag of the Other World Kingdom.svg",
+    "status": "current",
+    "date": "1996",
+    "location": "Czech Republic",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Dominion of Melchizedek",
+    "file": null,
+    "status": "current",
+    "date": "1990",
+    "location": "Other",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Molossia",
+    "file": "Flag of the Republic of Molossia.svg",
+    "status": "current",
+    "date": "1977",
+    "location": "United States",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Republic_of_Molossia.svg",
+    "bytes": 466,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Montmartre",
+    "file": "Flag of Montmartre (Micronation).png",
+    "status": "current",
+    "date": "1921",
+    "location": "France",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Montmartre_(Micronation).png",
+    "bytes": 9326,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Most Serene Federal Republic of Montmartre",
+    "file": null,
+    "status": "current",
+    "date": "c. 1965",
+    "location": "United States",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Murrawarri Republic",
+    "file": "Flag of Murrawarri Republic.svg",
+    "status": "current",
+    "date": "2013",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Murrawarri_Republic.svg",
+    "bytes": 1296,
+    "concerns": []
+  },
+  {
+    "name": "Nova Roma",
+    "file": "Nova Roma Flag.svg",
+    "status": "current",
+    "date": "1998",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Nova_Roma_Flag.svg",
+    "bytes": 328195,
+    "concerns": []
+  },
+  {
+    "name": "Nutopia",
+    "file": "White flag of surrender.svg",
+    "status": "current",
+    "date": "1973",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/White_flag_of_surrender.svg",
+    "bytes": 111,
+    "concerns": []
+  },
+  {
+    "name": "Ambulatory Free States of Obsidia",
+    "file": "Flag of the Ambulatory Free States of Obsidia.svg",
+    "status": "current",
+    "date": "2015",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Ambulatory_Free_States_of_Obsidia.svg",
+    "bytes": 416068,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Parva Domus Magna Quies",
+    "file": "Bandera Parva Domus.svg",
+    "status": "current",
+    "date": "1878",
+    "location": "Uruguay",
+    "duplicate": false,
+    "image": "images/micronations/Bandera_Parva_Domus.svg",
+    "bytes": 5364,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Redonda",
+    "file": "Flag of the Kingdom of Redonda.svg",
+    "status": "current",
+    "date": "1865 (traditional) 1929 (historical)",
+    "location": "Antigua and Barbuda",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Kingdom_of_Redonda.svg",
+    "bytes": 285,
+    "concerns": []
+  },
+  {
+    "name": "Holy Empire of Reunion",
+    "file": "Flag of the Holy Empire of Reunion.svg",
+    "status": "current",
+    "date": "1997",
+    "location": "France",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Holy_Empire_of_Reunion.svg",
+    "bytes": 4131,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Saugeais",
+    "file": "Flag of Saugeais.svg",
+    "status": "current",
+    "date": "1947",
+    "location": "France",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Saugeais.svg",
+    "bytes": 26752,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Sealand",
+    "file": "Flag of Sealand.svg",
+    "status": "current",
+    "date": "1967",
+    "location": "United Kingdom",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Sealand.svg",
+    "bytes": 218,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Seborga",
+    "file": "Flag of the Principality of Seborga deprecated.svg",
+    "status": "current",
+    "date": "1963",
+    "location": "Italy",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Principality_of_Seborga_deprecated.svg",
+    "bytes": 12282,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Snake Hill",
+    "file": "Flag of the Principality of Snake Hill.svg",
+    "status": "current",
+    "date": "2003",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Principality_of_Snake_Hill.svg",
+    "bytes": 327,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Talossa",
+    "file": "Flag of the Kingdom of Talossa.svg",
+    "status": "current",
+    "date": "1979",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Kingdom_of_Talossa.svg",
+    "bytes": 217,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Vevčani",
+    "file": null,
+    "status": "current",
+    "date": "1991 and 2000",
+    "location": "North Macedonia",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Wallachia",
+    "file": "Flag of the Kingdom of Wallachia.svg",
+    "status": "current",
+    "date": "1997",
+    "location": "Czech Republic",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Kingdom_of_Wallachia.svg",
+    "bytes": 19997,
+    "concerns": []
+  },
+  {
+    "name": "Grand Duchy of Westarctica",
+    "file": "Flag of Westarctica.png",
+    "status": "current",
+    "date": "2001",
+    "location": "Antarctica",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Westarctica.png",
+    "bytes": 207215,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Principality of Wy",
+    "file": "Flag of the Principality of Wy.svg",
+    "status": "current",
+    "date": "2004",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Principality_of_Wy.svg",
+    "bytes": 1509,
+    "concerns": []
+  },
+  {
+    "name": "United Territories of the Sovereign Nation of The People's Republic of Slowjamastan",
+    "file": null,
+    "status": "current",
+    "date": "2021",
+    "location": "United States",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Sovereign Yidindji Government",
+    "file": null,
+    "status": "current",
+    "date": "2013",
+    "location": "Australia",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Zaqistan",
+    "file": "Zaqistan flag.png",
+    "status": "current",
+    "date": "2005",
+    "location": "United States",
+    "duplicate": false,
+    "image": "images/micronations/Zaqistan_flag.png",
+    "bytes": 902338,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Sovereign Humanitarian Mission State of Aeterna Lucia",
+    "file": "Flag of Aeterna Lucina.svg",
+    "status": "former",
+    "date": "1978–1996",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Aeterna_Lucina.svg",
+    "bytes": 43105,
+    "concerns": []
+  },
+  {
+    "name": "Province of Bumbunga",
+    "file": "Flag of Bumbunga.svg",
+    "status": "former",
+    "date": "1976– c. 2000",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Bumbunga.svg",
+    "bytes": 9446,
+    "concerns": []
+  },
+  {
+    "name": "Nation of Celestial Space",
+    "file": "Flag of Celestia.svg",
+    "status": "former",
+    "date": "1948–1970",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Celestia.svg",
+    "bytes": 2760,
+    "concerns": []
+  },
+  {
+    "name": "Gay and Lesbian Kingdom of the Coral Sea Islands",
+    "file": "Gay Pride Flag.svg",
+    "status": "former",
+    "date": "2004–2017",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Gay_Pride_Flag.svg",
+    "bytes": 339,
+    "concerns": []
+  },
+  {
+    "name": "Free Territory of Freedomland",
+    "file": null,
+    "status": "former",
+    "date": "1956–1974",
+    "location": "Other",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Freedonia",
+    "file": "Flag of Freedonia.svg",
+    "status": "former",
+    "date": "1997–2004",
+    "location": "United States",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Freedonia.svg",
+    "bytes": 15959,
+    "concerns": []
+  },
+  {
+    "name": "Frestonia",
+    "file": "Flag of Frestonia.svg",
+    "status": "former",
+    "date": "1977–1980s",
+    "location": "United Kingdom",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Frestonia.svg",
+    "bytes": 4505,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Hutt River",
+    "file": "Hutt River Flag.svg",
+    "status": "former",
+    "date": "1970–2020",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Hutt_River_Flag.svg",
+    "bytes": 18414,
+    "concerns": []
+  },
+  {
+    "name": "Kalakuta Republic",
+    "file": null,
+    "status": "former",
+    "date": "1970–1977",
+    "location": "Nigeria",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Keraton Agung Sejagat",
+    "file": "Majapahit fictitious flag.svg",
+    "status": "former",
+    "date": "2018–2020",
+    "location": "Indonesia",
+    "duplicate": false,
+    "image": "images/micronations/Majapahit_fictitious_flag.svg",
+    "bytes": 358,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of L'Anse-Saint-Jean",
+    "file": "L'Anse-Saint-Jean bayrağı.png",
+    "status": "former",
+    "date": "1997–2000",
+    "location": "Canada",
+    "duplicate": false,
+    "image": "images/micronations/L'Anse-Saint-Jean_bayrağı.png",
+    "bytes": 31543,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Sultanate of M'Simbati",
+    "file": "Sultanate of M'Simbati flag.svg",
+    "status": "former",
+    "date": "1959–1980",
+    "location": "Tanganyika",
+    "duplicate": false,
+    "image": "images/micronations/Sultanate_of_M'Simbati_flag.svg",
+    "bytes": 631,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Marlborough",
+    "file": "Flag of Australia.svg",
+    "status": "former",
+    "date": "1993–1993",
+    "location": "Australia",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Australia.svg",
+    "bytes": 1586,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Minerva",
+    "file": "Flag Minerva.svg",
+    "status": "former",
+    "date": "1972–1982",
+    "location": "Tonga",
+    "duplicate": false,
+    "image": "images/micronations/Flag_Minerva.svg",
+    "bytes": 3090,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Morac-Songhrati-Meads",
+    "file": "Flag of Morac-Songhrati-Meads.svg",
+    "status": "former",
+    "date": "1877 or 1946–1990s",
+    "location": "Other",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Morac-Songhrati-Meads.svg",
+    "bytes": 2842,
+    "concerns": []
+  },
+  {
+    "name": "New Atlantis",
+    "file": "Flag of New Atlantis (1964–1966).svg",
+    "status": "former",
+    "date": "1964–1966",
+    "location": "Jamaica",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_New_Atlantis_(1964–1966).svg",
+    "bytes": 395,
+    "concerns": []
+  },
+  {
+    "name": "Bunte Republik Neustadt",
+    "file": null,
+    "status": "former",
+    "date": "1990–1993",
+    "location": "Germany",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Operation Atlantis",
+    "file": null,
+    "status": "former",
+    "date": "1968–1973",
+    "location": "Other",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Outer Baldonia",
+    "file": "Flag of Outer Baldonia.svg",
+    "status": "former",
+    "date": "1949–1973",
+    "location": "Canada",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_Outer_Baldonia.svg",
+    "bytes": 8742,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Peščenica",
+    "file": null,
+    "status": "former",
+    "date": "1992–2010",
+    "location": "Croatia",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Independent State of Rainbow Creek",
+    "file": null,
+    "status": "former",
+    "date": "1979-mid–1980s",
+    "location": "Australia",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Islands of Refreshment",
+    "file": "Flag of the Islands of Refreshment.svg",
+    "status": "former",
+    "date": "1811–1816",
+    "location": "United Kingdom",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Islands_of_Refreshment.svg",
+    "bytes": 972,
+    "concerns": []
+  },
+  {
+    "name": "Republic of Rose Island",
+    "file": "Rose Island Micronation flag.svg",
+    "status": "former",
+    "date": "1968–1969",
+    "location": "Italy",
+    "duplicate": false,
+    "image": "images/micronations/Rose_Island_Micronation_flag.svg",
+    "bytes": 234118,
+    "concerns": []
+  },
+  {
+    "name": "Rüterberg",
+    "file": "Flagge Rueterberg.svg",
+    "status": "former",
+    "date": "1989",
+    "location": "Germany",
+    "duplicate": false,
+    "image": "images/micronations/Flagge_Rueterberg.svg",
+    "bytes": 136491,
+    "concerns": []
+  },
+  {
+    "name": "Sunda Democratic Empire",
+    "file": "Sunda Empire Flag Vector.svg",
+    "status": "former",
+    "date": "2003–2020",
+    "location": "Indonesia",
+    "duplicate": false,
+    "image": "images/micronations/Sunda_Empire_Flag_Vector.svg",
+    "bytes": 1675,
+    "concerns": []
+  },
+  {
+    "name": "Principality of Trinidad",
+    "file": "Flag of the Principality of Trinidad.svg",
+    "status": "former",
+    "date": "1893–1895",
+    "location": "Brazil",
+    "duplicate": false,
+    "image": "images/micronations/Flag_of_the_Principality_of_Trinidad.svg",
+    "bytes": 343,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Vikesland",
+    "file": "NewFlagVikesland.png",
+    "status": "former",
+    "date": "2005–2018",
+    "location": "Canada",
+    "duplicate": false,
+    "image": "images/micronations/NewFlagVikesland.png",
+    "bytes": 386093,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Free Republic of Wendland",
+    "file": "Rfw neu.png",
+    "status": "former",
+    "date": "1980",
+    "location": "Germany",
+    "duplicate": false,
+    "image": "images/micronations/Rfw_neu.png",
+    "bytes": 135427,
+    "concerns": [
+      "not an SVG"
+    ]
+  }
+]

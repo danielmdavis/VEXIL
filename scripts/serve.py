@@ -176,9 +176,9 @@ def _load_focus_index() -> dict[str, dict]:
                         }
                     else:
                         index[fid] = {"id": cat_id, "name": cat_name}
-                elif group == "errata" and sovereign:
+                elif group == "miscellanea" and sovereign:
                     index[fid] = {
-                        "id": f"errata/{cat_name}/{sovereign.group(1)}",
+                        "id": f"miscellanea/{cat_name}/{sovereign.group(1)}",
                         "name": f"{cat_name} of {sovereign.group(1)}",
                     }
                 else:

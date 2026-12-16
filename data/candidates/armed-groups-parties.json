@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Oromo",
+    "file": "Flag of the Oromo Liberation Front.svg",
+    "continent": "Africa",
+    "states": "Ethiopia , Kenya",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Oromo_Liberation_Front.svg",
+    "bytes": 4890,
+    "concerns": [
+      "looks like an organisation's flag ('front')",
+      "looks like an organisation's flag ('liberation')"
+    ],
+    "people": "Oromo people"
+  },
+  {
+    "name": "Sikhs",
+    "file": "Flag of the Khalistan movement.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Khalistan_movement.svg",
+    "bytes": 189634,
+    "concerns": [
+      "looks like an organisation's flag ('movement')"
+    ],
+    "people": "Sikhs"
+  },
+  {
+    "name": "Assamese",
+    "file": "Flag of United Liberation Front of Asom.svg",
+    "continent": "Asia",
+    "states": "India",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_United_Liberation_Front_of_Asom.svg",
+    "bytes": 3299,
+    "concerns": [
+      "looks like an organisation's flag ('front')",
+      "looks like an organisation's flag ('liberation')"
+    ],
+    "people": "Assamese people"
+  },
+  {
+    "name": "Kashmiris",
+    "file": "Jammu Kashmir Liberation Front flag.svg",
+    "continent": "Asia",
+    "states": "India and Pakistan",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Jammu_Kashmir_Liberation_Front_flag.svg",
+    "bytes": 286,
+    "concerns": [
+      "looks like an organisation's flag ('front')",
+      "looks like an organisation's flag ('liberation')"
+    ],
+    "people": "Kashmiri people"
+  },
+  {
+    "name": "Karen",
+    "file": "Flag of the Karen National Union.svg",
+    "continent": "Asia",
+    "states": "Myanmar , Thailand",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Karen_National_Union.svg",
+    "bytes": 7860,
+    "concerns": [
+      "looks like an organisation's flag ('union')"
+    ],
+    "people": "Karen (Kayin)"
+  },
+  {
+    "name": "Iraqi Turkmen",
+    "file": "Flag of Iraq Turkmen FrontVEC.svg",
+    "continent": "Asia",
+    "states": "Iraq",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_Iraq_Turkmen_FrontVEC.svg",
+    "bytes": 837,
+    "concerns": [],
+    "people": "Iraqi Turkmen people"
+  },
+  {
+    "name": "Pa-O",
+    "file": "Flag of the Pa-O National Organisation.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Pa-O_National_Organisation.svg",
+    "bytes": 2489,
+    "concerns": [
+      "looks like an organisation's flag ('organisation')"
+    ],
+    "people": "Pa-O"
+  },
+  {
+    "name": "Palaung",
+    "file": "Flag of the Ta'ang National Liberation Army.svg",
+    "continent": "Asia",
+    "states": "Myanmar",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Ta'ang_National_Liberation_Army.svg",
+    "bytes": 551,
+    "concerns": [
+      "looks like an organisation's flag ('army')",
+      "looks like an organisation's flag ('liberation')"
+    ],
+    "people": "Palaung (Ta'ang)"
+  },
+  {
+    "name": "Jumma",
+    "file": "Flag of the Chittagong Hill Tracts Shanti Bahini.svg",
+    "continent": "Asia",
+    "states": "Bangladesh",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Flag_of_the_Chittagong_Hill_Tracts_Shanti_Bahini.svg",
+    "bytes": 683,
+    "concerns": [],
+    "people": "Jumma people"
+  },
+  {
+    "name": "Chams",
+    "file": "Bandera Front Alliberament Cham.svg",
+    "continent": "Asia",
+    "states": "Vietnam , Cambodia",
+    "duplicate": false,
+    "image": "images/stateless-peoples/Bandera_Front_Alliberament_Cham.svg",
+    "bytes": 1238,
+    "concerns": [
+      "looks like an organisation's flag ('front')"
+    ],
+    "people": "Chams"
+  }
+]

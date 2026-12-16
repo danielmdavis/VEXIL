@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Build data/curated.js from the reviewed candidate sets in data/candidates/*.json.
+
+scrape_candidates.py scrapes and stages; this script holds the decisions the user approved
+after review (drops, merges, renames, shared records) and writes the categories the app loads:
+
+- pre20-former-unrecognized (extends the category of the same id in historical.js)
+- boer-republics: Historical > Twentieth century. Every entry is a *shared record* (`ref`)
+  pointing at the flag's own category, so it has one id and one score.
+- micronations, stateless-peoples: the Non-Territorial Miscellanea group. Peoples whose flag is
+  already in the app are shared records too, with the people's name added as an alias.
+
+It also writes data/candidates/armed-groups-parties.json (staged only, not loaded by the app).
+
+Usage: python3 scripts/build_curated.py
+"""
+import json
+import re
+from pathlib import Path
+
+from flaglib import DATA_DIR, ROOT, quiz_image, write_data_file
+
+CAND = DATA_DIR / "candidates"
+
+
+def slug(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def load(set_id):
+    return json.loads((CAND / f"{set_id}.json").read_text())
+
+
+def img(folder, file):
+    path = f"images/{folder}/{file.replace(' ', '_')}"
+    if not (ROOT / path).exists():
+        raise SystemExit(f"missing image: {path}")
+    return path
+
+
+def years(date):
+    ys = [int(y) for y in re.findall(r"\b(1[0-9]{3})\b", date or "")]
+    return [[min(ys), max(ys)]] if ys else None
+
+
+def flag(name, files, *, aliases=(), **extra):
+    """files: list of (image path, variant label). First one is the main flag."""
+    variants = [{"label": label, "image": path,
+                 **({"quizImage": q} if (q := quiz_image(path)) else {})} for path, label in files]
+    return {
+        "name": name,
+        **({"aliases": list(aliases)} if aliases else {}),
+        "image": variants[0]["image"],
+        **({"quizImage": variants[0]["quizImage"]} if "quizImage" in variants[0] else {}),
+        **({"variants": variants} if len(variants) > 1 else {}),
+        **{k: v for k, v in extra.items() if v is not None},
+    }
+
+
+# ---------------------------------------------------------------- pre-1900 unrecognized
+
+PRE20_DROP = {
+    "Griqualand West",             # showed Griqualand East's flag
+    "Republic of Texas|1819",      # showed Spain's flag
+    "Republic of Lijdensrust",     # showed Imperial Germany's flag; real flag unknown
+    "United Provinces of Central Italy",  # flew the plain Italian tricolour (already in app)
+    "Republic of Pirates",         # no state flag; Jolly Roger never adopted as one
+    "Eastern Hungarian Kingdom",   # John I's personal banner
+    "Peruvian Republic",           # just Peru's national flag of the time
+    # merged into other entries below
+    "South Carolina", "Free State of Mariquita", "Second Republic of Venezuela",
+    "Third Republic of Venezuela",
+}
+PRE20_RENAME = {
+    "Islands of Refreshment (Tristan da Cunha)": "Islands of Refreshment",
+    "Republic of Stellaland": "Stellaland",
+    "Roman Republic|1798–1799": "Roman Republic of 1798",
+    "Roman Republic|1849–1850": "Roman Republic of 1849",
+    "American Confederation of Venezuela": "Venezuelan Republic",
+}
+PRE20_ALIASES = {
+    "Republic of Baja California": ["Republic of Sonora"],
+    "Nieuwe Republiek": ["New Republic"],
+    "Klein Vrystaat": ["Little Free State"],
+}
+# Extra flag versions for merged entities: name -> [(folder file, label), ...] (main first).
+PRE20_VARIANTS = {
+    "Stellaland": [("First flag of Stellaland.svg", "1882–1883"), ("Flag of Stellaland.svg", "1883–1885")],
+    "Venezuelan Republic": [("Flag of Venezuela (1811).svg", "First Republic, 1811–1812"),
+                            ("Flag of Venezuela (1811–1836, no coat of arms).svg", "Second Republic, 1813–1814"),
+                            ("Bandera de la Tercera República de Venezuela, 1817-1819.svg", "Third Republic, 1817–1819")],
+    "United Provinces of New Granada": [("Flag of New Granada (1811-1814).svg", "1811–1814"),
+                                        ("Flag of New Granada (1814-1816).svg", "1814–1816")],
+    "Kingdom of Bora Bora": [("Flag of Bora Bora.svg", "1847–1888"),
+                             ("Flag of the Kingdom of Bora Bora (1837-1842).svg", "1837–1842")],
+}
+PRE20_DATES = {"Venezuelan Republic": "1811–1819", "Palmetto Republic": "1860–1861"}
+# Additions not on the scraped list (Boer republics).
+PRE20_EXTRA = [
+    {"name": "Natalia Republic", "file": "Flag of Natalia Republic.svg", "date": "1839–1843",
+     "region": "Africa"},
+    {"name": "Republic of Goshen", "file": "Flag of the Republic of Goshen.svg", "date": "1882–1883",
+     "region": "Africa"},
+]
+AMERICAS_SOUTH = {"Venezuelan Republic", "United Provinces of New Granada", "Free Province of Guayaquil",
+                  "Protectorate of Peru", "State of Buenos Aires", "Republic of Independent Guyana"}
+
+
+def pre20():
+    out = []
+    for e in load("pre20-unrecognized") + PRE20_EXTRA:
+        if not e.get("file") or e.get("duplicate"):
+            continue
+        key = f"{e['name']}|{e.get('date')}"
+        if e["name"] in PRE20_DROP or key in PRE20_DROP:
+            continue
+        name = PRE20_RENAME.get(key) or PRE20_RENAME.get(e["name"]) or e["name"]
+        region = e.get("region")
+        continent = region if region != "Americas" else (
+            "South America" if name in AMERICAS_SOUTH else "North America")
+        files = [(img("historical", f), label) for f, label in PRE20_VARIANTS.get(name, [])] \
+            or [(img("historical", e["file"]), "")]
+        out.append(flag(name, files, aliases=PRE20_ALIASES.get(name, ()), continent=continent,
+                        existed=years(PRE20_DATES.get(name) or e.get("date")),
+                        home="unrecognized-states"))
+    return sorted(out, key=lambda f: f["name"])
+
+
+BOER = [
+    "former-states/orange-free-state", "former-states/south-african-republic",
+    "pre20-former-unrecognized/natalia-republic", "pre20-former-unrecognized/stellaland",
+    "pre20-former-unrecognized/republic-of-goshen", "pre20-former-unrecognized/nieuwe-republiek",
+    "pre20-former-unrecognized/klein-vrystaat",
+    "pre20-former-unrecognized/griqualand-east",  # Griqua, honorary Boer republic
+]
+
+# ---------------------------------------------------------------- micronations
+
+MICRO_DROP = {"Islands of Refreshment"}  # lives in pre-1900 unrecognized states
+HOST_FIX = {"Tanganyika": "Tanzania", "Other": None, "Antarctica": None}
+
+
+def sovereign_continents():
+    js = (DATA_DIR / "sovereign-states.js").read_text()
+    body = js[js.index("push(") + 5: js.rindex(");")]
+    cats = json.loads(f"[{body}]")
+    return {f["name"]: f["continent"] for c in cats for f in c["flags"]}
+
+
+def micronations():
+    cont = sovereign_continents()
+    out = []
+    for e in load("micronations"):
+        if not e.get("image") or e.get("duplicate") or e["name"] in MICRO_DROP:
+            continue
+        loc = e.get("location")
+        host = HOST_FIX.get(loc, loc)
+        image = e["image"]
+        if image.endswith("Flag_of_Liberland.svg"):  # rasterized: the SVG embedded 178 PNGs (1 MB)
+            image = image[:-4] + ".png"
+        out.append(flag(e["name"], [(image, "")], country=host,
+                        continent=cont.get(host) or ("Antarctica" if loc == "Antarctica" else None),
+                        status=e.get("status")))
+    return sorted(out, key=lambda f: f["name"])
+
+
+# ---------------------------------------------------------------- stateless peoples
+
+STATELESS_DROP = {
+    # fake, conjectural or proposal flags
+    "Ryukyuans (Okinawans)", "Shanghainese", "Cantonese", "Zulu people",
+    # colonial government flags
+    "Macanese people",
+    # wrong subject
+    "Lombard people", "Camba", "Oron",
+}
+ARMED_OR_PARTY = {
+    "Oromo people", "Assamese people", "Kashmiri people", "Karen (Kayin)", "Jumma people",
+    "Palaung (Ta'ang)", "Pa-O", "Iraqi Turkmen people", "Chams", "Sikhs",
+}
+# People already flown by a record in the app: shared record + the people's name as alias.
+STATELESS_SHARED = {
+    "Tamils": ("former-unrecognized/tamil-eelam", "Tamils"),
+    "Kurds": ("unrecognized-states/kurdistan-region", "Kurds"),
+    "Igbo people": ("former-unrecognized/biafra", "Igbo"),
+    "Uyghur people": ("former-unrecognized/east-turkestan", "Uyghurs"),
+    "Catalans": ("former-unrecognized/catalan-republic", "Catalans"),
+    "Riffian people": ("former-unrecognized/republic-of-the-rif", "Riffians"),
+    "Chechens": ("former-unrecognized/chechen-republic-of-ichkeria", "Chechens"),
+    "Tuareg people": ("former-unrecognized/azawad", "Tuareg"),
+    "Sahrawi people": ("limited-recognition/sahrawi-arab-democratic-republic", "Sahrawis"),
+    "Faroese people": ("dependent-territories/faroe-islands", "Faroese"),
+    "Tibetan people": ("former-unrecognized/tibet", "Tibetans"),
+    "Hongkongers": ("dependent-territories/hong-kong", "Hongkongers"),
+}
+STATELESS_NAME = {
+    "Oromo people": "Oromo", "Yoruba people": "Yoruba", "Romani people": "Romani",
+    "Kongo people": "Kongo", "Maya peoples": "Maya", "Baloch people": "Baloch",
+    "Kashmiri people": "Kashmiris", "Moro people": "Moro", "Hmong people": "Hmong",
+    "Arakanese (Rakhine)": "Arakanese", "Scottish people": "Scots", "Karen (Kayin)": "Karen",
+    "Kabyle people": "Kabyles", "Naga peoples": "Naga", "Welsh people": "Welsh",
+    "Kachin people": "Kachin", "Meitei people": "Meitei", "Aragonese people": "Aragonese",
+    "Sardinian people": "Sardinians", "Palaung (Ta'ang)": "Palaung", "Karenni (Kayah)": "Karenni",
+    "Māori people": "Māori", "Ogoni people": "Ogoni", "Hawaiian people": "Native Hawaiians",
+    "Corsican people": "Corsicans", "Cornish people": "Cornish", "Sami people": "Sámi",
+    "Ladin people": "Ladins", "Savoyard people": "Savoyards", "Venetian people": "Venetians",
+    "Assamese people": "Assamese", "Iraqi Turkmen people": "Iraqi Turkmen",
+    "Jumma people": "Jumma",
+}
+STATELESS_FILE_FIX = {"Sardinian people": "Flag of Sardinia, Italy.svg"}  # current flag, not 1950–99
+
+
+def stateless():
+    canon, refs, armed = [], [], []
+    for e in load("stateless-peoples"):
+        n = e["name"]
+        if n in STATELESS_SHARED:
+            ref, alias = STATELESS_SHARED[n]
+            refs.append({"ref": ref, "aliases": [alias]})
+            continue
+        if not e.get("image") or e.get("duplicate") or n in STATELESS_DROP:
+            continue
+        name = STATELESS_NAME.get(n, n)
+        continent = e.get("continent") if e.get("continent") in (
+            "Africa", "Asia", "Europe", "North America", "South America", "Oceania") else None
+        if n in ARMED_OR_PARTY:
+            armed.append({**e, "name": name, "people": n})
+            continue
+        image = img("stateless-peoples", STATELESS_FILE_FIX[n]) if n in STATELESS_FILE_FIX else e["image"]
+        canon.append(flag(name, [(image, "")], continent=continent))
+    return sorted(canon, key=lambda f: f["name"]) + refs, armed
+
+
+def main():
+    stateless_flags, armed = stateless()
+    write_data_file("curated.js", "scripts/build_curated.py", [
+        {"id": "pre20-former-unrecognized", "name": "Former unrecognized states", "group": "historical",
+         "era": "prior-to-twentieth-century", "flags": pre20()},
+        {"id": "boer-republics", "name": "Boer Republics", "group": "historical",
+         "era": "twentieth-century", "flags": [{"ref": r} for r in BOER]},
+        {"id": "micronations", "name": "Micronations", "group": "non-territorial",
+         "flags": micronations()},
+        {"id": "stateless-peoples", "name": "Stateless peoples", "group": "non-territorial",
+         "flags": stateless_flags},
+    ])
+    (CAND / "armed-groups-parties.json").write_text(json.dumps(armed, indent=2, ensure_ascii=False) + "\n")
+    print(f"armed groups / parties (staged only): {len(armed)}")
+
+
+if __name__ == "__main__":
+    main()

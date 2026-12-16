@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240">
+<rect width="360" height="240" fill="#003893"/>
+<path d="M0,240 270,0H330z" fill="#dd7500"/>
+<path d="M0,240 360,75V117.5z" fill="#fff"/>
+<path d="M311.686,23.93 330.661,82.8 280.545,46.274 342.66,46.504 292.272,82.658z" fill="#fff"/>
+</svg>

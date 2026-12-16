@@ -7,16 +7,35 @@
     s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-  const CATEGORIES = (window.FLAG_CATEGORIES || []).map((cat) => ({
+  // Data files may extend a category defined elsewhere (same id): merge their flag lists.
+  const RAW_CATEGORIES = [];
+  for (const cat of window.FLAG_CATEGORIES || []) {
+    const prev = RAW_CATEGORIES.find((c) => c.id === cat.id);
+    if (prev) prev.flags = [...prev.flags, ...cat.flags];
+    else RAW_CATEGORIES.push({ ...cat, flags: [...cat.flags] });
+  }
+
+  // Shared records: a flag listed in several categories is ONE record (one id, one score).
+  // Data marks extra listings as { ref: "<category id>/<slug>", aliases?: [...] }; their
+  // aliases (e.g. a people's name) join the record everywhere.
+  const refAliases = {};
+  for (const cat of RAW_CATEGORIES) {
+    for (const f of cat.flags) {
+      if (f.ref && f.aliases) refAliases[f.ref] = [...(refAliases[f.ref] || []), ...f.aliases];
+    }
+  }
+
+  const CANONICAL = RAW_CATEGORIES.map((cat) => ({
     ...cat,
-    flags: cat.flags.map((f) => {
+    flags: cat.flags.filter((f) => !f.ref).map((f) => {
       const { alt, aliases: dataAliases, country: flagCountry, ...rest } = f;
+      const id = `${cat.id}/${slug(f.name)}`;
       return {
         ...rest,
-        aliases: dataAliases || alt || [],
+        aliases: [...new Set([...(dataAliases || alt || []), ...(refAliases[id] || [])])],
         variants: (f.variants || [{ label: "", image: f.image, quizImage: f.quizImage }])
           .map((v) => ({ ...v, quizImage: v.quizImage || v.image })),
-        id: `${cat.id}/${slug(f.name)}`,
+        id,
         categoryId: cat.id,
         categoryName: cat.name,
         group: cat.group,
@@ -24,13 +43,38 @@
         country: cat.country || flagCountry,
         hostCountry: flagCountry || cat.country || null,
         state: f.state || null,
-        errataGroup: cat.errataGroup || cat.name,
+        miscGroup: cat.miscGroup || cat.name,
         formerIds: f.formerIds || [],
         era: cat.era || null,
       };
     }),
   }));
-  const ALL_FLAGS = CATEGORIES.flatMap((c) => c.flags);
+  // Every record once, in its own category. Quizzes, stats and counts use this.
+  const ALL_FLAGS = CANONICAL.flatMap((c) => c.flags);
+  const RECORDS = new Map(ALL_FLAGS.map((f) => [f.id, f]));
+
+  // A shared listing is the record itself, placed in another category for the trees only.
+  // `listedIn` keeps the placing category; the record's own data (kind, lineage) is untouched.
+  const CATEGORIES = CANONICAL.map((cat) => {
+    const raw = RAW_CATEGORIES.find((c) => c.id === cat.id);
+    const listings = raw.flags.filter((f) => f.ref).map((f) => {
+      const rec = RECORDS.get(f.ref);
+      if (!rec) {
+        console.warn(`Shared listing in ${cat.id} points at unknown record ${f.ref}`);
+        return null;
+      }
+      return {
+        ...rec,
+        categoryId: cat.id, categoryName: cat.name, group: cat.group,
+        era: cat.era || null, miscGroup: cat.miscGroup || cat.name,
+        home: undefined, listedIn: cat.id, record: rec,
+      };
+    }).filter(Boolean);
+    return { ...cat, flags: [...cat.flags, ...listings] };
+  });
+  // Every listing (records + shared listings): only for building category trees.
+  const LISTINGS = CATEGORIES.flatMap((c) => c.flags);
+  const recordOf = (f) => (f && f.record) || f;
   const isSecret = (f) => !!f.secret;
   const secretsUnlocked = () => document.documentElement.dataset.theme === "dream";
 
@@ -49,7 +93,7 @@
     name: "Omnia Video",
     secret: true,
     arg: "omnia-video",
-    group: "errata",
+    group: "miscellanea",
     categoryId: "arg",
     categoryName: "ARG",
     aliases: [],
@@ -155,9 +199,15 @@
 
   const byName = (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 
+  // A shared record can sit under two children of one node (e.g. Boer Republics and Former
+  // unrecognized states under Historical): count it once.
+  const uniqueById = (flags) => {
+    const seen = new Set();
+    return flags.filter((f) => !seen.has(f.id) && seen.add(f.id));
+  };
   const node = (key, label, children, flags) => ({
     key, label, children,
-    flags: children ? children.flatMap((c) => c.flags) : [...flags].sort(byName),
+    flags: children ? uniqueById(children.flatMap((c) => c.flags)) : uniqueById(flags).sort(byName),
   });
 
   const uniqueInOrder = (xs) => [...new Set(xs)];
@@ -183,12 +233,12 @@
     });
   }
 
-  // Unmixed errata are grouped by errataGroup (e.g. "Dependent territories"), then by
+  // Unmixed miscellanea are grouped by miscGroup (e.g. "Dependent territories"), then by
   // sovereign state if the flags have one, else by category if the group has several.
-  function errataTree(flags) {
-    return uniqueInOrder(flags.map((f) => f.errataGroup)).map((group) => {
-      const inGroup = flags.filter((f) => f.errataGroup === group);
-      const key = `errata/${group}`;
+  function miscTree(flags) {
+    return uniqueInOrder(flags.map((f) => f.miscGroup)).map((group) => {
+      const inGroup = flags.filter((f) => f.miscGroup === group);
+      const key = `miscellanea/${group}`;
       if (inGroup.some((f) => f.sovereign)) {
         const sovereigns = uniqueInOrder(inGroup.map((f) => f.sovereign || "Other")).sort();
         return node(key, group, sovereigns.map((s) =>
@@ -205,7 +255,7 @@
     });
   }
 
-  // Mixed-in historical flags join their `home` category (a country list, errata, or
+  // Mixed-in historical flags join their `home` category (a country list, miscellanea, or
   // the subnational group), keeping their id.
   function asHome(f) {
     if (f.home === "subnational") {
@@ -217,7 +267,7 @@
     }
     const home = CATEGORIES.find((c) => c.id === f.home);
     return {
-      ...f, group: home.group, errataGroup: home.errataGroup || home.name,
+      ...f, group: home.group, miscGroup: home.miscGroup || home.name,
       categoryId: home.id, categoryName: home.name, historicalName: f.categoryName,
       country: home.country || f.country,
     };
@@ -236,6 +286,26 @@
     return theme === "acid" || theme === "midnight";
   };
 
+  const FLAT_HISTORICAL = new Set(["pre20-proto-american-variants", "boer-republics"]);
+
+  // Non-Territorial Miscellanea: micronations (current / former) and stateless peoples
+  // (by continent). Never mixed into other groups.
+  const nonTerritorialTree = (flags) => {
+    const cats = uniqueInOrder(flags.map((f) => f.categoryId)).map((id) => {
+      const fs = flags.filter((f) => f.categoryId === id);
+      const key = `non-territorial/${id}`;
+      if (id === "micronations") {
+        const parts = [["current", "Current"], ["former", "Former"]]
+          .map(([s, label]) => [label, fs.filter((f) => (f.status || "current") === s)])
+          .filter(([, sub]) => sub.length)
+          .map(([label, sub]) => node(`${key}/${label}`, label, null, sub));
+        return node(key, fs[0].categoryName, parts);
+      }
+      return node(key, fs[0].categoryName, byContinent(key, fs));
+    });
+    return node("non-territorial", "Non-Territorial Miscellanea", cats);
+  };
+
   const historicalTree = (flags) => {
     const eras = HISTORICAL_ERAS.map(([eraId, eraName]) => {
       const eraFlags = flags.filter((f) =>
@@ -244,8 +314,8 @@
       const cats = uniqueInOrder(eraFlags.map((f) => f.categoryId)).map((id) => {
         const fs = eraFlags.filter((f) => f.categoryId === id);
         const key = `historical/${eraId}/${id}`;
-        // Proto-American Variants are all North American: list the flags directly.
-        if (id === "pre20-proto-american-variants") return node(key, fs[0].categoryName, null, fs);
+        // Single-region categories list their flags directly (no lone continent folder).
+        if (FLAT_HISTORICAL.has(id)) return node(key, fs[0].categoryName, null, fs);
         return node(key, fs[0].categoryName, byContinent(key, fs));
       });
       return node(`historical/${eraId}`, eraName, cats);
@@ -257,11 +327,12 @@
     return node("historical", "Historical", eras);
   };
 
-  // When mixed, errata attached to a country join that country's subnational units;
+  // When mixed, miscellanea attached to a country join that country's subnational units;
   // the rest join their continent under Countries.
   // Secret flags only appear when `secrets` is true (Dream gallery); never in quiz setup.
-  function buildTree({ mixErrata, mixHistorical } = prefs, { secrets = false } = {}) {
-    const inGroup = (g) => ALL_FLAGS.filter((f) =>
+  function buildTree({ mixMiscellanea, mixHistorical } = prefs, { secrets = false } = {}) {
+    // Trees place every listing, so shared records show in each of their categories.
+    const inGroup = (g) => LISTINGS.filter((f) =>
       f.group === g && (!isSecret(f) || secrets));
     // Operations: unlocked after OV blackout, visible only in Acid / Midnight.
     const historical = inGroup("historical").filter((f) => !isOpsFlag(f) || operationsVisible());
@@ -269,8 +340,8 @@
     const mixableHistorical = historical.filter((f) => !isOpsFlag(f) && f.home);
     const homed = mixHistorical ? mixableHistorical.map(asHome) : [];
     const countries = [...inGroup("countries"), ...homed.filter((f) => f.group === "countries")];
-    const errata = [...inGroup("errata"), ...homed.filter((f) => f.group === "errata")];
-    const mixed = mixErrata ? errata : [];
+    const miscellanea = [...inGroup("miscellanea"), ...homed.filter((f) => f.group === "miscellanea")];
+    const mixed = mixMiscellanea ? miscellanea : [];
     const tree = [
       node("countries", "Countries",
         byContinent("countries", [...countries, ...mixed.filter((f) => !f.country)])),
@@ -282,8 +353,10 @@
         ])),
       node("municipal", "Municipalities", byCountry("municipal", inGroup("municipal"))),
     ];
-    if (!mixErrata) tree.push(node("errata", "Territorial Errata", errataTree(errata)));
+    if (!mixMiscellanea) tree.push(node("miscellanea", "Territorial Miscellanea", miscTree(miscellanea)));
     if (!mixHistorical && historical.length) tree.push(historicalTree(historical));
+    const nonTerritorial = inGroup("non-territorial");
+    if (nonTerritorial.length) tree.push(nonTerritorialTree(nonTerritorial));
     return tree;
   }
 
@@ -296,19 +369,25 @@
       if (raw) {
         const galleryStatus = ["all", "pending", "project", "learned", "learned-due"]
           .includes(raw.galleryStatus) ? raw.galleryStatus : "all";
+        // "Territorial Errata" was renamed "Territorial Miscellanea" (Dec 2026): carry over
+        // the old mix toggle and the open/closed state of its folders.
+        const open = {};
+        for (const [k, v] of Object.entries(raw.open || {})) {
+          open[k.replace(/^([a-z-]+:)errata(?=\/|$)/, "$1miscellanea")] = v;
+        }
         return {
-          mixErrata: !!raw.mixErrata,
+          mixMiscellanea: !!(raw.mixMiscellanea ?? raw.mixErrata),
           mixHistorical: !!raw.mixHistorical,
           answerParent: !!raw.answerParent,
           answerGrandparent: !!raw.answerGrandparent,
-          open: raw.open || {},
+          open,
           view: raw.view === "gallery" ? "gallery" : "quiz",
           galleryStatus,
         };
       }
     } catch {}
     return {
-      mixErrata: false, mixHistorical: false,
+      mixMiscellanea: false, mixHistorical: false,
       answerParent: false, answerGrandparent: false,
       open: {}, view: "quiz", galleryStatus: "all",
     };
@@ -649,8 +728,10 @@
     const last3 = historyFor(id).slice(-3);
     if (last3.length >= 3 && last3.every((a) => a.ok)) setFlagStatus(id, STATUS.learned);
     else if (statusFor(id) === STATUS.learned) setFlagStatus(id, STATUS.project);
-    const flag = ALL_FLAGS.find((f) => f.id === id);
-    if (flag) refreshCategoryStatus(flag.categoryId);
+    // A shared record counts toward every category it's listed in.
+    for (const c of CATEGORIES) {
+      if (c.flags.some((f) => f.id === id)) refreshCategoryStatus(c.id);
+    }
   }
 
   // Existing history → Project/Learned; everything else stays Pending.
@@ -904,13 +985,18 @@
       if (isCityStateCapital(flag)) return "country";
       return "city";
     }
-    if (flag.group === "errata") {
+    if (flag.group === "miscellanea") {
       if (flag.categoryId === "dependent-territories") return "dependency";
       if (flag.categoryId === "canadian-francophone-communities") return "community";
       // Limited / unrecognized: label as if recognized.
       if (flag.categoryId === "limited-recognition" || flag.categoryId === "unrecognized-states") {
         return "country";
       }
+      return "polity";
+    }
+    if (flag.group === "non-territorial") {
+      if (flag.categoryId === "micronations") return "micronation";
+      if (flag.categoryId === "stateless-peoples") return "people";
       return "polity";
     }
     if (flag.group === "historical") {
@@ -1013,7 +1099,7 @@
       };
     }
 
-    // Errata / historical dependencies: sovereign then continent.
+    // Miscellanea / historical dependencies: sovereign then continent.
     if (flag.sovereign) {
       const parent = countryParent(flag.sovereign);
       const grandparent = continentParent(flag.continent);
@@ -1597,7 +1683,7 @@
         ALL_FLAGS.filter((f) => f.group !== "countries").map((f) => f.id)
       );
       saveSetup();
-      prefs.mixErrata = false;
+      prefs.mixMiscellanea = false;
       prefs.mixHistorical = false;
       prefs.answerParent = false;
       prefs.answerGrandparent = false;
@@ -1827,11 +1913,11 @@
           name: flag.categoryName || titleCaseId(flag.categoryId),
         };
       }
-      if (flag.group === "errata") {
-        const group = flag.errataGroup || flag.categoryName || flag.categoryId;
+      if (flag.group === "miscellanea") {
+        const group = flag.miscGroup || flag.categoryName || flag.categoryId;
         if (flag.sovereign) {
           return {
-            id: `errata/${group}/${flag.sovereign}`,
+            id: `miscellanea/${group}/${flag.sovereign}`,
             name: `${group} of ${flag.sovereign}`,
           };
         }
@@ -2553,7 +2639,7 @@
     const meta = document.createElement("div");
     meta.className = "stats";
     const notes = [];
-    if (f.group === "errata" && prefs.mixErrata) {
+    if (f.group === "miscellanea" && prefs.mixMiscellanea) {
       notes.push(f.sovereign ? `${f.categoryName} (${f.sovereign})` : f.categoryName);
     }
     if (f.historicalName) notes.push(f.historicalName);

@@ -3,8 +3,8 @@
 {
   "id": "secrets",
   "name": "Secrets",
-  "group": "errata",
-  "errataGroup": "Dependent territories",
+  "group": "miscellanea",
+  "miscGroup": "Dependent territories",
   "flags": [
     {
       "name": "Left Kitchen",
