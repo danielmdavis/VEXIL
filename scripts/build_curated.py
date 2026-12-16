@@ -142,6 +142,13 @@ BOER = [
 MICRO_DROP = {
     "Islands of Refreshment",       # lives in pre-1900 unrecognized states
     "Principality of Marlborough",  # just flew Australia's flag
+    # No thing in a place: online, paper or purely conceptual claims (cut 2026-12-16).
+    "Federated States of Gapla", "Nova Roma", "Holy Empire of Reunion",
+    "Grand Duchy of Flandrensis", "Grand Duchy of Westarctica", "Kingdom of EnenKio",
+    "Nation of Celestial Space", "Republic of Morac-Songhrati-Meads",
+    "Principality of Freedonia", "Aerican Empire", "Sunda Democratic Empire",
+    "Kingdom of Talossa", "Elgaland-Vargaland", "Ambulatory Free States of Obsidia",
+    "Nutopia", "Space Kingdom of Asgardia", "Principality of Trinidad", "Glacier Republic",
 }
 HOST_FIX = {"Tanganyika": "Tanzania", "Other": None, "Antarctica": None}
 # The list says "Other" for these; place them where they're based or claim.

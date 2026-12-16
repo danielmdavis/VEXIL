@@ -580,21 +580,10 @@
   "group": "non-territorial",
   "flags": [
     {
-      "name": "Aerican Empire",
-      "image": "images/micronations/Flag_of_Aerica.svg",
-      "continent": "North America",
-      "status": "current"
-    },
-    {
       "name": "Akhzivland",
       "image": "images/micronations/Flag_of_Akhzivland.svg",
       "country": "Israel",
       "continent": "Asia",
-      "status": "current"
-    },
-    {
-      "name": "Ambulatory Free States of Obsidia",
-      "image": "images/micronations/Flag_of_the_Ambulatory_Free_States_of_Obsidia.svg",
       "status": "current"
     },
     {
@@ -603,12 +592,6 @@
       "quizImage": "images/micronations-censored/Flag_of_Key_West,_Florida.svg",
       "country": "United States",
       "continent": "North America",
-      "status": "current"
-    },
-    {
-      "name": "Elgaland-Vargaland",
-      "image": "images/micronations/Elgaland-Vargaland_flag.png",
-      "continent": "Europe",
       "status": "current"
     },
     {
@@ -622,11 +605,6 @@
       "name": "Empire of Austenasia",
       "image": "images/micronations/Flag_of_Austenasia.svg",
       "continent": "Europe",
-      "status": "current"
-    },
-    {
-      "name": "Federated States of Gapla",
-      "image": "images/micronations/Flag_of_Gapla_(micronation).svg",
       "status": "current"
     },
     {
@@ -680,32 +658,6 @@
       "status": "former"
     },
     {
-      "name": "Glacier Republic",
-      "image": "images/micronations/Glacier_Republic_Flag.svg",
-      "country": "Chile",
-      "continent": "South America",
-      "status": "current"
-    },
-    {
-      "name": "Grand Duchy of Flandrensis",
-      "image": "images/micronations/Flag_of_Grand_Duchy_of_Flandrensis.svg",
-      "continent": "Antarctica",
-      "status": "current"
-    },
-    {
-      "name": "Grand Duchy of Westarctica",
-      "image": "images/micronations/Flag_of_Westarctica.png",
-      "continent": "Antarctica",
-      "status": "current"
-    },
-    {
-      "name": "Holy Empire of Reunion",
-      "image": "images/micronations/Flag_of_the_Holy_Empire_of_Reunion.svg",
-      "country": "France",
-      "continent": "Europe",
-      "status": "current"
-    },
-    {
       "name": "Keraton Agung Sejagat",
       "image": "images/micronations/Majapahit_fictitious_flag.svg",
       "country": "Indonesia",
@@ -720,13 +672,6 @@
       "status": "current"
     },
     {
-      "name": "Kingdom of EnenKio",
-      "image": "images/micronations/Flag_of_EnenKio.svg",
-      "country": "United States",
-      "continent": "North America",
-      "status": "current"
-    },
-    {
       "name": "Kingdom of L'Anse-Saint-Jean",
       "image": "images/micronations/L'Anse-Saint-Jean_bayrağı.png",
       "country": "Canada",
@@ -737,12 +682,6 @@
       "name": "Kingdom of Redonda",
       "image": "images/micronations/Flag_of_the_Kingdom_of_Redonda.svg",
       "country": "Antigua and Barbuda",
-      "continent": "North America",
-      "status": "current"
-    },
-    {
-      "name": "Kingdom of Talossa",
-      "image": "images/micronations/Flag_of_the_Kingdom_of_Talossa.svg",
       "continent": "North America",
       "status": "current"
     },
@@ -768,29 +707,11 @@
       "status": "current"
     },
     {
-      "name": "Nation of Celestial Space",
-      "image": "images/micronations/Flag_of_Celestia.svg",
-      "continent": "North America",
-      "status": "former"
-    },
-    {
       "name": "New Atlantis",
       "image": "images/micronations/Flag_of_New_Atlantis_(1964–1966).svg",
       "country": "Jamaica",
       "continent": "North America",
       "status": "former"
-    },
-    {
-      "name": "Nova Roma",
-      "image": "images/micronations/Nova_Roma_Flag.svg",
-      "quizImage": "images/micronations-censored/Nova_Roma_Flag.svg",
-      "status": "current"
-    },
-    {
-      "name": "Nutopia",
-      "image": "images/micronations/White_flag_of_surrender.svg",
-      "continent": "North America",
-      "status": "current"
     },
     {
       "name": "Principality of Aigues-Mortes",
@@ -806,14 +727,6 @@
       "country": "Italy",
       "continent": "Europe",
       "status": "current"
-    },
-    {
-      "name": "Principality of Freedonia",
-      "image": "images/micronations/Flag_of_Freedonia.svg",
-      "quizImage": "images/micronations-censored/Flag_of_Freedonia.svg",
-      "country": "United States",
-      "continent": "North America",
-      "status": "former"
     },
     {
       "name": "Principality of Hutt River",
@@ -865,13 +778,6 @@
       "status": "current"
     },
     {
-      "name": "Principality of Trinidad",
-      "image": "images/micronations/Flag_of_the_Principality_of_Trinidad.svg",
-      "country": "Brazil",
-      "continent": "South America",
-      "status": "former"
-    },
-    {
       "name": "Principality of Wy",
       "image": "images/micronations/Flag_of_the_Principality_of_Wy.svg",
       "country": "Australia",
@@ -912,12 +818,6 @@
       "country": "France",
       "continent": "Europe",
       "status": "current"
-    },
-    {
-      "name": "Republic of Morac-Songhrati-Meads",
-      "image": "images/micronations/Flag_of_Morac-Songhrati-Meads.svg",
-      "continent": "Asia",
-      "status": "former"
     },
     {
       "name": "Republic of Parva Domus Magna Quies",
@@ -971,22 +871,10 @@
       "status": "current"
     },
     {
-      "name": "Space Kingdom of Asgardia",
-      "image": "images/micronations/Flag_of_the_Asgardia.svg",
-      "status": "current"
-    },
-    {
       "name": "Sultanate of M'Simbati",
       "image": "images/micronations/Sultanate_of_M'Simbati_flag.svg",
       "country": "Tanzania",
       "continent": "Africa",
-      "status": "former"
-    },
-    {
-      "name": "Sunda Democratic Empire",
-      "image": "images/micronations/Sunda_Empire_Flag_Vector.svg",
-      "country": "Indonesia",
-      "continent": "Asia",
       "status": "former"
     },
     {
