@@ -336,6 +336,16 @@ POSTWWI_NEW = [
      ["Saar Basin"]),
     ("Neutral Moresnet", "Flag_of_Moresnet.svg", [[1816, 1920]],
      "Europe", "former-dependent-territories", "dependent-territories", "Prussia and Belgium", []),
+    ("Italian Regency of Carnaro", [("Labaro_Reggenza_Italiana_del_Carnaro.svg", "Gonfalon"),
+                                    ("Ensign_of_the_Regency_of_Carnaro_(1920).svg", "War ensign")],
+     [[1920, 1920]], "Europe", "former-unrecognized", "unrecognized-states", None,
+     ["Regency of Carnaro"]),
+    ("Centrocaspian Dictatorship", "Flag_of_the_Centrocaspian_Dictatorship.svg", [[1918, 1918]],
+     "Asia", "former-unrecognized", "unrecognized-states", None, []),
+    ("South-West Caucasian Republic", "Flag_of_the_South-West_Caucasian_Republic.svg", [[1918, 1919]],
+     "Asia", "former-unrecognized", "unrecognized-states", None, []),
+    ("Lemko-Rusyn Republic", "Flag_of_the_Lemko_Republic.svg", [[1918, 1920]],
+     "Europe", "former-unrecognized", "unrecognized-states", None, ["Lemko Republic"]),
 ]
 
 
@@ -343,7 +353,9 @@ def postwwi_new():
     """{category id: [records]} for the natural homes, plus refs for the Post-WWI STG."""
     by_cat = {}
     for name, f, existed, continent, cat, home, sovereign, aliases in POSTWWI_NEW:
-        by_cat.setdefault(cat, []).append(flag(name, [(img("historical", f), "")], aliases=aliases,
+        files = [(img("historical", x), label) for x, label in f] if isinstance(f, list) \
+            else [(img("historical", f), "")]
+        by_cat.setdefault(cat, []).append(flag(name, files, aliases=aliases,
                                                 continent=continent, existed=existed, home=home,
                                                 sovereign=sovereign))
     refs = [f"{cat}/{slug(name)}" for name, _, _, _, cat, *_ in POSTWWI_NEW]

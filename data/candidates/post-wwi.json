@@ -12,7 +12,8 @@
     "concerns": [
       "same file as Ukrainian State, West Ukrainian People's Republic, Hutsul Republic, Komancza Republic"
     ],
-    "proposal": "cut: same blue-yellow as Ukraine's flag today"
+    "proposal": "cut: same blue-yellow as Ukraine's flag today",
+    "decided": "cut"
   },
   {
     "name": "Ukrainian State",
@@ -27,7 +28,8 @@
     "concerns": [
       "same file as Ukrainian People's Republic, West Ukrainian People's Republic, Hutsul Republic, Komancza Republic"
     ],
-    "proposal": "cut: same blue-yellow as Ukraine's flag today"
+    "proposal": "cut: same blue-yellow as Ukraine's flag today",
+    "decided": "cut"
   },
   {
     "name": "West Ukrainian People's Republic",
@@ -42,7 +44,8 @@
     "concerns": [
       "same file as Ukrainian People's Republic, Ukrainian State, Hutsul Republic, Komancza Republic"
     ],
-    "proposal": "cut: same blue-yellow as Ukraine's flag today"
+    "proposal": "cut: same blue-yellow as Ukraine's flag today",
+    "decided": "cut"
   },
   {
     "name": "Belarusian Democratic Republic",
@@ -81,7 +84,8 @@
     "image": "images/historical/Flag_of_Armenia_(1918–1922).svg",
     "bytes": 267,
     "concerns": [],
-    "proposal": "cut: identical to Armenia's flag today"
+    "proposal": "cut: identical to Armenia's flag today",
+    "decided": "cut"
   },
   {
     "name": "Azerbaijan Democratic Republic",
@@ -102,9 +106,13 @@
     "date": "1921",
     "continent": "Asia",
     "proposed_home": "?",
-    "file": null,
+    "file": "Flag_of_the_Republic_of_Mountainous_Armenia.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "image": "images/historical/Flag_of_the_Republic_of_Mountainous_Armenia.svg",
+    "bytes": 449,
+    "manual": true,
+    "proposal": "cut: identical to Armenia's flag"
   },
   {
     "name": "South-West Caucasian Republic",
@@ -112,9 +120,15 @@
     "date": "1918–1919",
     "continent": "Asia",
     "proposed_home": "?",
-    "file": null,
+    "file": "Flag_of_the_South-West_Caucasian_Republic.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [
+      "drawn by Claude from the FOTW image (no Commons file)"
+    ],
+    "image": "images/historical/Flag_of_the_South-West_Caucasian_Republic.svg",
+    "bytes": 534,
+    "manual": true,
+    "proposal": "keep → 20th c. Former unrecognized states · Asia"
   },
   {
     "name": "Aras Republic",
@@ -127,7 +141,8 @@
     "image": "images/historical/Flag_of_the_Republic_of_Aras.svg",
     "bytes": 1001,
     "concerns": [],
-    "proposal": "cut: just the Ottoman/Turkish crescent flag"
+    "proposal": "cut: just the Ottoman/Turkish crescent flag",
+    "decided": "cut"
   },
   {
     "name": "Centrocaspian Dictatorship",
@@ -135,9 +150,15 @@
     "date": "1918",
     "continent": "Asia",
     "proposed_home": "?",
-    "file": null,
+    "file": "Flag_of_the_Centrocaspian_Dictatorship.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [
+      "source: FOTW (Jaume Ollé, 1996)"
+    ],
+    "image": "images/historical/Flag_of_the_Centrocaspian_Dictatorship.svg",
+    "bytes": 197,
+    "manual": true,
+    "proposal": "keep → 20th c. Former unrecognized states · Asia"
   },
   {
     "name": "Bukharan People's Soviet Republic",
@@ -178,7 +199,8 @@
     "concerns": [
       "same file as Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Banat Republic, Slovak Soviet Republic"
     ],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Odessa Soviet Republic",
@@ -193,7 +215,8 @@
     "concerns": [
       "same file as Terek Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Banat Republic, Slovak Soviet Republic"
     ],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Donetsk–Krivoy Rog Soviet Republic",
@@ -208,7 +231,8 @@
     "concerns": [
       "same file as Terek Soviet Republic, Odessa Soviet Republic, Bavarian Soviet Republic, Banat Republic, Slovak Soviet Republic"
     ],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Russian State",
@@ -222,7 +246,8 @@
       "same file as South Russia",
       "file is a present-day country's flag"
     ],
-    "proposal": "cut: Russia's flag"
+    "proposal": "cut: Russia's flag",
+    "decided": "cut"
   },
   {
     "name": "South Russia",
@@ -236,7 +261,8 @@
       "same file as Russian State",
       "file is a present-day country's flag"
     ],
-    "proposal": "cut: Russia's flag"
+    "proposal": "cut: Russia's flag",
+    "decided": "cut"
   },
   {
     "name": "Northern Region",
@@ -246,7 +272,8 @@
     "proposed_home": "?",
     "file": null,
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "note": "no flag found: no source describes a flag of its own (White Russian government; likely Russia's tricolour)"
   },
   {
     "name": "Komuch",
@@ -261,7 +288,8 @@
     "concerns": [
       "not an SVG"
     ],
-    "proposal": "cut: red banner with a slogan; censored it's plain red"
+    "proposal": "cut: red banner with a slogan; censored it's plain red",
+    "decided": "cut"
   },
   {
     "name": "Provisional Siberian Government",
@@ -274,7 +302,8 @@
     "image": "images/historical/Flag_of_Siberia_dark.svg",
     "bytes": 510,
     "concerns": [],
-    "proposal": "cut: same white-green flag as the Siberian Republic (already in app)"
+    "proposal": "cut: same white-green flag as the Siberian Republic (already in app)",
+    "decided": "cut"
   },
   {
     "name": "Finnish Socialist Workers' Republic",
@@ -284,7 +313,8 @@
     "proposed_home": "?",
     "file": null,
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "note": "no flag found: plain red flag"
   },
   {
     "name": "Kingdom of Finland",
@@ -297,7 +327,8 @@
     "image": "images/historical/Flag_of_Finland_1918-1920_(State).svg",
     "bytes": 136969,
     "concerns": [],
-    "proposal": "cut: Finland's blue cross (state flag), adopted before the kingdom"
+    "proposal": "cut: Finland's blue cross (state flag), adopted before the kingdom",
+    "decided": "cut"
   },
   {
     "name": "United Baltic Duchy",
@@ -307,7 +338,8 @@
     "proposed_home": "?",
     "file": null,
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "note": "no flag found: FOTW says no known flag or flag project"
   },
   {
     "name": "Kingdom of Lithuania",
@@ -320,7 +352,8 @@
     "image": "images/historical/Flag_of_Lithuania_(1918).svg",
     "bytes": 50061,
     "concerns": [],
-    "proposal": "cut: modern reconstruction; FOTW says the kingdom had no flag of its own"
+    "proposal": "cut: modern reconstruction; FOTW says the kingdom had no flag of its own",
+    "decided": "cut"
   },
   {
     "name": "Regency Kingdom of Poland",
@@ -330,7 +363,8 @@
     "proposed_home": "?",
     "file": null,
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "note": "no flag found: used Poland's white-red de facto, never adopted one"
   },
   {
     "name": "Commune of the Working People of Estonia",
@@ -343,7 +377,8 @@
     "image": "images/historical/Flag_of_the_Estonian_Workers'_Commune_(1918-1919).svg",
     "bytes": 92156,
     "concerns": [],
-    "proposal": "cut: all slogan text"
+    "proposal": "cut: all slogan text",
+    "decided": "cut"
   },
   {
     "name": "Latvian Socialist Soviet Republic",
@@ -356,7 +391,8 @@
     "image": "images/historical/Flag_of_the_Latvian_Socialist_Soviet_Republic_(1918–1920).svg",
     "bytes": 4175,
     "concerns": [],
-    "proposal": "cut: red with the letters LSPR; censored it's plain red"
+    "proposal": "cut: red with the letters LSPR; censored it's plain red",
+    "decided": "cut"
   },
   {
     "name": "Lithuanian–Byelorussian SSR",
@@ -369,7 +405,8 @@
     "image": "images/historical/Flag_of_the_Lithuanian-Byelorussian_SSR.svg",
     "bytes": 1199,
     "concerns": [],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Republic of Central Lithuania",
@@ -397,7 +434,8 @@
     "concerns": [
       "same file as Terek Soviet Republic, Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Banat Republic, Slovak Soviet Republic"
     ],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Free State of Bottleneck",
@@ -412,7 +450,8 @@
     "concerns": [
       "not an SVG"
     ],
-    "proposal": "cut: no source for this flag; same black-white-red as the Roman Republic 1798"
+    "proposal": "cut: no source for this flag; same black-white-red as the Roman Republic 1798",
+    "decided": "cut"
   },
   {
     "name": "Rhenish Republic",
@@ -459,9 +498,15 @@
     "date": "1919–1920",
     "continent": "Europe",
     "proposed_home": "?",
-    "file": null,
+    "file": "Labaro_Reggenza_Italiana_del_Carnaro.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [
+      "the gonfalon is a tall vertical banner; motto 'Quis contra nos?' is not the state's name, so no censoring"
+    ],
+    "image": "images/historical/Labaro_Reggenza_Italiana_del_Carnaro.svg",
+    "bytes": 188733,
+    "manual": true,
+    "proposal": "keep → 20th c. Former unrecognized states · Europe; main flag = d'Annunzio's gonfalon (ouroboros round Ursa Major), war ensign as a second version"
   },
   {
     "name": "Banat Republic",
@@ -476,7 +521,8 @@
     "concerns": [
       "same file as Terek Soviet Republic, Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Slovak Soviet Republic"
     ],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Slovak Soviet Republic",
@@ -491,7 +537,8 @@
     "concerns": [
       "same file as Terek Soviet Republic, Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Banat Republic"
     ],
-    "proposal": "cut: plain red flag"
+    "proposal": "cut: plain red flag",
+    "decided": "cut"
   },
   {
     "name": "Republic of Prekmurje",
@@ -504,7 +551,8 @@
     "image": "images/historical/Flag_of_the_Slovene_Nation.svg",
     "bytes": 1318,
     "concerns": [],
-    "proposal": "cut: Slovene white-blue-red = Russia's flag"
+    "proposal": "cut: Slovene white-blue-red = Russia's flag",
+    "decided": "cut"
   },
   {
     "name": "Baranya-Baja Republic",
@@ -517,7 +565,8 @@
     "concerns": [
       "file is a present-day country's flag"
     ],
-    "proposal": "cut: Serbia's civil flag"
+    "proposal": "cut: Serbia's civil flag",
+    "decided": "cut"
   },
   {
     "name": "Lajtabánság",
@@ -530,7 +579,8 @@
     "image": "images/historical/Flag_of_Banate_of_Leitha.svg",
     "bytes": 9293,
     "concerns": [],
-    "proposal": "cut: modern reconstruction (FOTW); near Hungary's flag"
+    "proposal": "cut: modern reconstruction (FOTW); near Hungary's flag",
+    "decided": "cut"
   },
   {
     "name": "Hutsul Republic",
@@ -545,7 +595,8 @@
     "concerns": [
       "same file as Ukrainian People's Republic, Ukrainian State, West Ukrainian People's Republic, Komancza Republic"
     ],
-    "proposal": "cut: same blue-yellow as Ukraine (and only 'purportedly' used)"
+    "proposal": "cut: same blue-yellow as Ukraine (and only 'purportedly' used)",
+    "decided": "cut"
   },
   {
     "name": "Lemko-Rusyn Republic",
@@ -553,9 +604,15 @@
     "date": "1918–1920",
     "continent": "Europe",
     "proposed_home": "?",
-    "file": null,
+    "file": "Flag_of_the_Lemko_Republic.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [
+      "Rusyn blue-yellow-green; FOTW thinks the true shades are darker; no source on official adoption"
+    ],
+    "image": "images/historical/Flag_of_the_Lemko_Republic.svg",
+    "bytes": 268,
+    "manual": true,
+    "proposal": "keep → 20th c. Former unrecognized states · Europe"
   },
   {
     "name": "Komancza Republic",
@@ -570,7 +627,8 @@
     "concerns": [
       "same file as Ukrainian People's Republic, Ukrainian State, West Ukrainian People's Republic, Hutsul Republic"
     ],
-    "proposal": "cut: same blue-yellow as Ukraine"
+    "proposal": "cut: same blue-yellow as Ukraine",
+    "decided": "cut"
   },
   {
     "name": "Republic of Labin",
@@ -580,7 +638,8 @@
     "proposed_home": "?",
     "file": null,
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "note": "no flag found: plain red flag"
   },
   {
     "name": "Irish Republic",
@@ -593,7 +652,8 @@
     "concerns": [
       "file is a present-day country's flag"
     ],
-    "proposal": "cut: Ireland's flag"
+    "proposal": "cut: Ireland's flag",
+    "decided": "cut"
   },
   {
     "name": "Tripolitanian Republic",
@@ -601,8 +661,12 @@
     "date": "1918–1922",
     "continent": "Africa",
     "proposed_home": "?",
-    "file": null,
+    "file": "Flag_of_the_Tripolitanian_Republic.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [],
+    "image": "images/historical/Flag_of_the_Tripolitanian_Republic.svg",
+    "bytes": 17147,
+    "manual": true,
+    "proposal": "cut: customarily attributed but undocumented (Wikipedia); the palm and star come from Italy's 1919 colonial arms"
   }
 ]

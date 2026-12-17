@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 216" width="1350" height="900">
+<defs><mask id="m"><rect width="324" height="216" fill="#fff"/><circle cx="216" cy="107.5" r="38" fill="#000"/></mask></defs>
+<rect width="324" height="216" fill="#f00"/><rect width="108" height="216" fill="#090"/>
+<circle cx="216" cy="125" r="55" fill="#fff" mask="url(#m)"/>
+<polygon points="216.00,37.50 222.85,58.57 245.01,58.57 227.08,71.60 233.93,92.68 216.00,79.65 198.07,92.68 204.92,71.60 186.99,58.57 209.15,58.57" fill="#fff"/>
+</svg>
