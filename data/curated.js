@@ -1000,13 +1000,6 @@
       "status": "former"
     },
     {
-      "name": "Sovereign State of Forvik",
-      "image": "images/micronations/Flag_of_Forvik.svg",
-      "country": "United Kingdom",
-      "continent": "Europe",
-      "status": "current"
-    },
-    {
       "name": "Sultanate of M'Simbati",
       "image": "images/micronations/Sultanate_of_M'Simbati_flag.svg",
       "country": "Tanzania",

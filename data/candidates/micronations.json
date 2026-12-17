@@ -156,16 +156,15 @@
   },
   {
     "name": "Sovereign State of Forvik",
-    "file": "Flag of Forvik.gif",
+    "file": null,
     "status": "current",
     "date": "2008",
     "location": "United Kingdom",
     "duplicate": false,
-    "image": "images/micronations/Flag_of_Forvik.gif",
+    "image": null,
     "bytes": 7133,
-    "concerns": [
-      "not an SVG"
-    ]
+    "concerns": [],
+    "note": "only a 432px GIF exists; too small to use"
   },
   {
     "name": "Freetown Christiania",

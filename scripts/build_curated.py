@@ -149,6 +149,7 @@ MICRO_DROP = {
     "Kingdom of Talossa", "Elgaland-Vargaland", "Ambulatory Free States of Obsidia",
     "Nutopia", "Space Kingdom of Asgardia", "Principality of Trinidad", "Glacier Republic",
     "Sovereign Humanitarian Mission State of Aeterna Lucia",  # real land, never marked as its own
+    "Sovereign State of Forvik",    # no usable flag image: only a 432px GIF exists anywhere
 }
 HOST_FIX = {"Tanganyika": "Tanzania", "Other": None, "Antarctica": None}
 # The list says "Other" for these; place them where they're based or claim.
@@ -175,7 +176,6 @@ MICRO_IMAGE = {f: f"images/micronations/{new}" for f, new in {
     "Islandia-2.png": "Flag_of_Islandia.svg",
     "Flag_of_Montmartre_(Micronation).png": "Flag_of_the_Republic_of_Montmartre.svg",
     "Rfw_neu.png": "Flag_of_the_Republik_Freies_Wendland.svg",
-    "Flag_of_Forvik.gif": "Flag_of_Forvik.svg",
     "Zaqistan_flag.png": "Flag_of_Zaqistan.svg",
 }.items()}
 
