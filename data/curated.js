@@ -558,7 +558,7 @@
 },
 {
   "id": "pre20-sister-republics",
-  "name": "Sister Republics",
+  "name": "Revolutionary Sister Republics",
   "group": "historical",
   "era": "prior-to-twentieth-century",
   "flags": [

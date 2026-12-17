@@ -306,7 +306,7 @@ def main():
          "era": "prior-to-twentieth-century", "flags": pre20()},
         {"id": "boer-republics", "name": "Boer Republics", "group": "historical",
          "era": "twentieth-century", "flags": [{"ref": r} for r in BOER]},
-        {"id": "pre20-sister-republics", "name": "Sister Republics", "group": "historical",
+        {"id": "pre20-sister-republics", "name": "Revolutionary Sister Republics", "group": "historical",
          "era": "prior-to-twentieth-century", "flags": sister_republics()},
         {"id": "micronations", "name": "Micronations", "group": "non-territorial",
          "flags": micronations()},
