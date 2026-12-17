@@ -767,8 +767,7 @@
     },
     {
       "name": "Free Republic of Wendland",
-      "image": "images/micronations/Rfw_neu.png",
-      "quizImage": "images/micronations-censored/Rfw_neu.png",
+      "image": "images/micronations/Flag_of_the_Republik_Freies_Wendland.svg",
       "country": "Germany",
       "continent": "Europe",
       "status": "former"
@@ -817,7 +816,7 @@
     },
     {
       "name": "Kingdom of L'Anse-Saint-Jean",
-      "image": "images/micronations/L'Anse-Saint-Jean_bayrağı.png",
+      "image": "images/micronations/Flag_of_L'Anse-Saint-Jean.svg",
       "country": "Canada",
       "continent": "North America",
       "status": "former"
@@ -881,7 +880,7 @@
     },
     {
       "name": "Principality of Islandia",
-      "image": "images/micronations/Islandia-2.png",
+      "image": "images/micronations/Flag_of_Islandia.svg",
       "country": "Belize",
       "continent": "North America",
       "status": "current"
@@ -937,7 +936,7 @@
     },
     {
       "name": "Republic of Kugelmugel",
-      "image": "images/micronations/Flag_of_Kugelmugel_in_Austria.png",
+      "image": "images/micronations/Flag_of_Kugelmugel.svg",
       "country": "Austria",
       "continent": "Europe",
       "status": "current"
@@ -958,7 +957,7 @@
     },
     {
       "name": "Republic of Montmartre",
-      "image": "images/micronations/Flag_of_Montmartre_(Micronation).png",
+      "image": "images/micronations/Flag_of_the_Republic_of_Montmartre.svg",
       "country": "France",
       "continent": "Europe",
       "status": "current"
@@ -1002,7 +1001,7 @@
     },
     {
       "name": "Sovereign State of Forvik",
-      "image": "images/micronations/Flag_of_Forvik.gif",
+      "image": "images/micronations/Flag_of_Forvik.svg",
       "country": "United Kingdom",
       "continent": "Europe",
       "status": "current"
@@ -1023,7 +1022,7 @@
     },
     {
       "name": "Zaqistan",
-      "image": "images/micronations/Zaqistan_flag.png",
+      "image": "images/micronations/Flag_of_Zaqistan.svg",
       "country": "United States",
       "continent": "North America",
       "status": "current"
