@@ -280,7 +280,7 @@ SISTER = [
     ("Cispadane Republic", "Flag_of_the_Cispadane_Republic.svg", [[1796, 1797]], []),
     ("Republic of Crema", "Flag_of_the_Repubblica_Cremasca.svg", [[1797, 1797]], []),
     ("Republic of Liège", "LuikVlag.svg", [[1789, 1791]], []),
-    ("Batavian Republic", "Flag_of_the_Batavian_Republic.png", [[1795, 1806]], []),
+    ("Batavian Republic", "Flag_of_the_Batavian_Republic.svg", [[1795, 1806]], []),
     ("Irish Republic of 1798", "Green_harp_flag_of_Ireland.svg", [[1798, 1798]], []),
     ("Helvetic Republic", "Flag_of_the_Helvetic_Republic_(German).svg", [[1798, 1803]], []),
     ("Republic of Valais", "CHE_Valais_1802_Flag.svg", [[1802, 1810]], []),

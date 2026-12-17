@@ -551,7 +551,7 @@
     },
     {
       "name": "Batavian Republic",
-      "image": "images/historical/Flag_of_the_Batavian_Republic.png",
+      "image": "images/historical/Flag_of_the_Batavian_Republic.svg",
       "continent": "Europe",
       "existed": [
         [
