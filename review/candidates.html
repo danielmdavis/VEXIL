@@ -88,7 +88,7 @@
         try { entries = await fetch(`/data/candidates/${id}.json`, { cache: "no-store" }).then((r) => r.json()); }
         catch { continue; }
         const isLive = (e) => e.duplicate || (e.file && live(e));
-        const cut = DECIDED.has(id) ? entries.filter((e) => e.file && !isLive(e) && !e.pending) : [];
+        const cut = entries.filter((e) => e.file && !isLive(e) && (e.decided === "cut" || (DECIDED.has(id) && !e.pending)));
         const shown = entries.filter((e) => e.file && !isLive(e) && !cut.includes(e));
         const dup = entries.filter(isLive), none = entries.filter((e) => !e.file);
         nav.insertAdjacentHTML("beforeend", `<a href="#${id}">${title} · ${shown.length}</a>`);
@@ -107,8 +107,8 @@
                 ${(e.concerns || []).map((c) => `<div class="stats big" title="${esc(c)}">⚠ ${esc(c)}</div>`).join("")}
               </div>`).join("")}</div>
             <details class="leftovers"><summary>Already in the app, live (${dup.length})</summary><p>${dup.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
-            ${DECIDED.has(id) ? `<details class="leftovers"><summary>Cut or merged (${cut.length})</summary><p>${cut.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>` : ""}
-            <details class="leftovers"><summary>No flag found (${none.length})</summary><p>${none.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
+            ${cut.length ? `<details class="leftovers"><summary>Cut or merged (${cut.length})</summary><p>${cut.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>` : ""}
+            <details class="leftovers"><summary>No flag found (${none.length})</summary><p>${none.map((e) => esc(e.name) + (e.note ? ` <span class="stats">(${esc(e.note.replace(/^no flag found: /, ""))})</span>` : "")).join(" · ") || "none"}</p></details>
           </details>`);
       }
     })();

@@ -756,6 +756,18 @@
       "home": "unrecognized-states"
     },
     {
+      "name": "Centrocaspian Dictatorship",
+      "image": "images/historical/Flag_of_the_Centrocaspian_Dictatorship.svg",
+      "continent": "Asia",
+      "existed": [
+        [
+          1918,
+          1918
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
       "name": "Commune of the Working People of Estonia",
       "aliases": [
         "Estonian Workers' Commune"
@@ -784,6 +796,46 @@
       "home": "unrecognized-states"
     },
     {
+      "name": "Italian Regency of Carnaro",
+      "aliases": [
+        "Regency of Carnaro"
+      ],
+      "image": "images/historical/Labaro_Reggenza_Italiana_del_Carnaro.svg",
+      "variants": [
+        {
+          "label": "Gonfalon",
+          "image": "images/historical/Labaro_Reggenza_Italiana_del_Carnaro.svg"
+        },
+        {
+          "label": "War ensign",
+          "image": "images/historical/Ensign_of_the_Regency_of_Carnaro_(1920).svg"
+        }
+      ],
+      "continent": "Europe",
+      "existed": [
+        [
+          1920,
+          1920
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "Lemko-Rusyn Republic",
+      "aliases": [
+        "Lemko Republic"
+      ],
+      "image": "images/historical/Flag_of_the_Lemko_Republic.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1918,
+          1920
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
       "name": "Republic of Central Lithuania",
       "aliases": [
         "Central Lithuania"
@@ -806,6 +858,18 @@
         [
           1923,
           1924
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "South-West Caucasian Republic",
+      "image": "images/historical/Flag_of_the_South-West_Caucasian_Republic.svg",
+      "continent": "Asia",
+      "existed": [
+        [
+          1918,
+          1919
         ]
       ],
       "home": "unrecognized-states"
@@ -1171,6 +1235,18 @@
     },
     {
       "ref": "former-dependent-territories/neutral-moresnet"
+    },
+    {
+      "ref": "former-unrecognized/italian-regency-of-carnaro"
+    },
+    {
+      "ref": "former-unrecognized/centrocaspian-dictatorship"
+    },
+    {
+      "ref": "former-unrecognized/south-west-caucasian-republic"
+    },
+    {
+      "ref": "former-unrecognized/lemko-rusyn-republic"
     }
   ]
 },
