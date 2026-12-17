@@ -3,9 +3,8 @@
 {
   "id": "canadian-francophone-communities",
   "name": "Francophone communities of Canada",
-  "group": "miscellanea",
+  "group": "non-territorial",
   "country": "Canada",
-  "miscGroup": "Francophone Communities of Canada",
   "source": "https://en.wikipedia.org/wiki/List_of_Canadian_flags",
   "flags": [
     {
@@ -14,43 +13,50 @@
         "Acadia",
         "Acadian"
       ],
-      "image": "images/canadian-francophone-communities/Flag_of_Acadia.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_Acadia.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Ontarians",
       "aliases": [
         "Franco-Ontarian"
       ],
-      "image": "images/canadian-francophone-communities/Franco-Ontarian_flag.svg"
+      "image": "images/canadian-francophone-communities/Franco-Ontarian_flag.svg",
+      "continent": "North America"
     },
     {
       "name": "Fransaskois",
-      "image": "images/canadian-francophone-communities/Flag_of_the_Fransaskois.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_Fransaskois.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Manitoban",
       "aliases": [
         "Franco-Manitobans"
       ],
-      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Manitobains.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Manitobains.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Columbian",
       "aliases": [
         "Franco-Columbians"
       ],
-      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Colombiens.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Colombiens.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Albertans",
       "aliases": [
         "Franco-Albertan"
       ],
-      "image": "images/canadian-francophone-communities/Flag_of_the_Franco_Albertains.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_Franco_Albertains.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Yukonnais",
-      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Yukonnais.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Yukonnais.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Newfoundlander",
@@ -58,15 +64,18 @@
         "Franco-Newfoundlanders",
         "Franco-Terreneuviens"
       ],
-      "image": "images/canadian-francophone-communities/Flag_of_Franco-Terreneuviens.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_Franco-Terreneuviens.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Ténois",
-      "image": "images/canadian-francophone-communities/Flag_of_the_FrancoTenois.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_FrancoTenois.svg",
+      "continent": "North America"
     },
     {
       "name": "Franco-Nunavois",
-      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Nunavois.svg"
+      "image": "images/canadian-francophone-communities/Flag_of_the_Franco-Nunavois.svg",
+      "continent": "North America"
     }
   ]
 }

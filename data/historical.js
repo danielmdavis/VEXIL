@@ -797,15 +797,7 @@
       "formerIds": [
         "former-states/kingdom-of-wurttemberg"
       ]
-    }
-  ]
-},
-{
-  "id": "former-soviet-republics",
-  "name": "Soviet republics",
-  "group": "historical",
-  "era": "twentieth-century",
-  "flags": [
+    },
     {
       "name": "Russian SFSR",
       "aliases": [
@@ -821,7 +813,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/russian-sfsr"
+      ]
     },
     {
       "name": "Ukrainian SSR",
@@ -848,7 +843,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/ukrainian-ssr"
+      ]
     },
     {
       "name": "Byelorussian SSR",
@@ -877,7 +875,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/byelorussian-ssr"
+      ]
     },
     {
       "name": "Uzbek SSR",
@@ -894,7 +895,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/uzbek-ssr"
+      ]
     },
     {
       "name": "Kazakh SSR",
@@ -911,7 +915,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/kazakh-ssr"
+      ]
     },
     {
       "name": "Georgian SSR",
@@ -927,7 +934,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/georgian-ssr"
+      ]
     },
     {
       "name": "Azerbaijan SSR",
@@ -944,7 +954,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/azerbaijan-ssr"
+      ]
     },
     {
       "name": "Lithuanian SSR",
@@ -960,7 +973,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/lithuanian-ssr"
+      ]
     },
     {
       "name": "Moldavian SSR",
@@ -977,7 +993,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/moldavian-ssr"
+      ]
     },
     {
       "name": "Latvian SSR",
@@ -993,7 +1012,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/latvian-ssr"
+      ]
     },
     {
       "name": "Kirghiz SSR",
@@ -1011,7 +1033,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/kirghiz-ssr"
+      ]
     },
     {
       "name": "Tajik SSR",
@@ -1028,7 +1053,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/tajik-ssr"
+      ]
     },
     {
       "name": "Armenian SSR",
@@ -1044,7 +1072,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/armenian-ssr"
+      ]
     },
     {
       "name": "Turkmen SSR",
@@ -1061,7 +1092,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/turkmen-ssr"
+      ]
     },
     {
       "name": "Estonian SSR",
@@ -1077,7 +1111,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/estonian-ssr"
+      ]
     },
     {
       "name": "Karelo-Finnish SSR",
@@ -1094,7 +1131,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/karelo-finnish-ssr"
+      ]
     },
     {
       "name": "Transcaucasian SFSR",
@@ -1111,7 +1151,10 @@
         ]
       ],
       "home": "subnational",
-      "country": "Soviet Union"
+      "country": "Soviet Union",
+      "formerIds": [
+        "former-soviet-republics/transcaucasian-sfsr"
+      ]
     }
   ]
 },
@@ -2524,8 +2567,7 @@
 {
   "id": "pre20-proto-american-variants",
   "name": "Proto-American Variants",
-  "group": "historical",
-  "era": "prior-to-twentieth-century",
+  "group": "special",
   "flags": [
     {
       "name": "Sons of Liberty",
@@ -2682,6 +2724,64 @@
           1783
         ]
       ]
+    }
+  ]
+},
+{
+  "id": "former-soviet-republics",
+  "name": "Soviet Republics",
+  "group": "special",
+  "flags": [
+    {
+      "ref": "former-subnational-units/russian-sfsr"
+    },
+    {
+      "ref": "former-subnational-units/ukrainian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/byelorussian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/uzbek-ssr"
+    },
+    {
+      "ref": "former-subnational-units/kazakh-ssr"
+    },
+    {
+      "ref": "former-subnational-units/georgian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/azerbaijan-ssr"
+    },
+    {
+      "ref": "former-subnational-units/lithuanian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/moldavian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/latvian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/kirghiz-ssr"
+    },
+    {
+      "ref": "former-subnational-units/tajik-ssr"
+    },
+    {
+      "ref": "former-subnational-units/armenian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/turkmen-ssr"
+    },
+    {
+      "ref": "former-subnational-units/estonian-ssr"
+    },
+    {
+      "ref": "former-subnational-units/karelo-finnish-ssr"
+    },
+    {
+      "ref": "former-subnational-units/transcaucasian-sfsr"
     }
   ]
 }

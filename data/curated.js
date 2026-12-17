@@ -528,10 +528,192 @@
   ]
 },
 {
+  "id": "pre20-former-states",
+  "name": "Former states",
+  "group": "historical",
+  "era": "prior-to-twentieth-century",
+  "flags": [
+    {
+      "name": "Anconine Republic",
+      "image": "images/historical/Flag_of_the_Repubblica_Anconitana.svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Repubblica_Anconitana.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1797,
+          1798
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/anconine-republic"
+      ]
+    },
+    {
+      "name": "Batavian Republic",
+      "image": "images/historical/Flag_of_the_Batavian_Republic.png",
+      "continent": "Europe",
+      "existed": [
+        [
+          1795,
+          1806
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/batavian-republic"
+      ]
+    },
+    {
+      "name": "Cispadane Republic",
+      "image": "images/historical/Flag_of_the_Cispadane_Republic.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1796,
+          1797
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/cispadane-republic"
+      ]
+    },
+    {
+      "name": "Helvetic Republic",
+      "image": "images/historical/Flag_of_the_Helvetic_Republic_(German).svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Helvetic_Republic_(German).svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1798,
+          1803
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/helvetic-republic"
+      ]
+    },
+    {
+      "name": "Irish Republic of 1798",
+      "image": "images/historical/Green_harp_flag_of_Ireland.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1798,
+          1798
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/irish-republic-of-1798"
+      ]
+    },
+    {
+      "name": "Italian Republic",
+      "image": "images/historical/Flag_of_the_Italian_Republic_(1802).svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1802,
+          1805
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/italian-republic"
+      ]
+    },
+    {
+      "name": "Republic of Alba",
+      "image": "images/historical/Flag_of_the_Republic_of_Alba.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1796,
+          1796
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/republic-of-alba"
+      ]
+    },
+    {
+      "name": "Republic of Crema",
+      "image": "images/historical/Flag_of_the_Repubblica_Cremasca.svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Repubblica_Cremasca.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1797,
+          1797
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/republic-of-crema"
+      ]
+    },
+    {
+      "name": "Republic of Liège",
+      "image": "images/historical/LuikVlag.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1789,
+          1791
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/republic-of-liege"
+      ]
+    },
+    {
+      "name": "Republic of Valais",
+      "image": "images/historical/CHE_Valais_1802_Flag.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1802,
+          1810
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/republic-of-valais"
+      ]
+    },
+    {
+      "name": "Subalpine Republic",
+      "aliases": [
+        "Piedmontese Republic"
+      ],
+      "image": "images/historical/Flag_of_the_Subalpine_Republic.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1798,
+          1799
+        ],
+        [
+          1800,
+          1802
+        ]
+      ],
+      "home": "sovereign-states",
+      "formerIds": [
+        "pre20-sister-republics/subalpine-republic"
+      ]
+    }
+  ]
+},
+{
   "id": "boer-republics",
   "name": "Boer Republics",
-  "group": "historical",
-  "era": "twentieth-century",
+  "group": "special",
   "flags": [
     {
       "ref": "former-states/orange-free-state"
@@ -557,152 +739,98 @@
   ]
 },
 {
-  "id": "pre20-sister-republics",
-  "name": "Revolutionary Sister Republics",
-  "group": "historical",
-  "era": "prior-to-twentieth-century",
+  "id": "bantustans",
+  "name": "Bantustans",
+  "group": "special",
   "flags": [
     {
-      "name": "Anconine Republic",
-      "image": "images/historical/Flag_of_the_Repubblica_Anconitana.svg",
-      "quizImage": "images/historical-censored/Flag_of_the_Repubblica_Anconitana.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1797,
-          1798
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "former-unrecognized/transkei"
     },
     {
-      "name": "Batavian Republic",
-      "image": "images/historical/Flag_of_the_Batavian_Republic.png",
-      "continent": "Europe",
-      "existed": [
-        [
-          1795,
-          1806
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "former-unrecognized/bophuthatswana"
     },
     {
-      "name": "Cispadane Republic",
-      "image": "images/historical/Flag_of_the_Cispadane_Republic.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1796,
-          1797
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "former-unrecognized/venda"
     },
     {
-      "name": "Helvetic Republic",
-      "image": "images/historical/Flag_of_the_Helvetic_Republic_(German).svg",
-      "quizImage": "images/historical-censored/Flag_of_the_Helvetic_Republic_(German).svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1798,
-          1803
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "former-unrecognized/ciskei"
+    }
+  ]
+},
+{
+  "id": "stg-canadian-francophone-communities",
+  "name": "Francophone communities of Canada",
+  "group": "special",
+  "flags": [
+    {
+      "ref": "canadian-francophone-communities/acadians"
     },
     {
-      "name": "Irish Republic of 1798",
-      "image": "images/historical/Green_harp_flag_of_Ireland.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1798,
-          1798
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/franco-ontarians"
     },
     {
-      "name": "Italian Republic",
-      "image": "images/historical/Flag_of_the_Italian_Republic_(1802).svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1802,
-          1805
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/fransaskois"
     },
     {
-      "name": "Republic of Alba",
-      "image": "images/historical/Flag_of_the_Republic_of_Alba.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1796,
-          1796
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/franco-manitoban"
     },
     {
-      "name": "Republic of Crema",
-      "image": "images/historical/Flag_of_the_Repubblica_Cremasca.svg",
-      "quizImage": "images/historical-censored/Flag_of_the_Repubblica_Cremasca.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1797,
-          1797
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/franco-columbian"
     },
     {
-      "name": "Republic of Liège",
-      "image": "images/historical/LuikVlag.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1789,
-          1791
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/franco-albertans"
     },
     {
-      "name": "Republic of Valais",
-      "image": "images/historical/CHE_Valais_1802_Flag.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1802,
-          1810
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/franco-yukonnais"
     },
     {
-      "name": "Subalpine Republic",
-      "aliases": [
-        "Piedmontese Republic"
-      ],
-      "image": "images/historical/Flag_of_the_Subalpine_Republic.svg",
-      "continent": "Europe",
-      "existed": [
-        [
-          1798,
-          1799
-        ],
-        [
-          1800,
-          1802
-        ]
-      ],
-      "home": "sovereign-states"
+      "ref": "canadian-francophone-communities/franco-newfoundlander"
+    },
+    {
+      "ref": "canadian-francophone-communities/franco-tenois"
+    },
+    {
+      "ref": "canadian-francophone-communities/franco-nunavois"
+    }
+  ]
+},
+{
+  "id": "pre20-sister-republics",
+  "name": "Sister Republics of the French Revolution",
+  "group": "special",
+  "flags": [
+    {
+      "ref": "pre20-former-states/subalpine-republic"
+    },
+    {
+      "ref": "pre20-former-states/republic-of-alba"
+    },
+    {
+      "ref": "pre20-former-states/anconine-republic"
+    },
+    {
+      "ref": "pre20-former-states/italian-republic"
+    },
+    {
+      "ref": "pre20-former-states/cispadane-republic"
+    },
+    {
+      "ref": "pre20-former-states/republic-of-crema"
+    },
+    {
+      "ref": "pre20-former-states/republic-of-liege"
+    },
+    {
+      "ref": "pre20-former-states/batavian-republic"
+    },
+    {
+      "ref": "pre20-former-states/irish-republic-of-1798"
+    },
+    {
+      "ref": "pre20-former-states/helvetic-republic"
+    },
+    {
+      "ref": "pre20-former-states/republic-of-valais"
     },
     {
       "ref": "pre20-former-unrecognized/roman-republic-of-1798"
@@ -715,6 +843,85 @@
       "aliases": [
         "Ligurian Republic"
       ]
+    }
+  ]
+},
+{
+  "id": "post-wwi-ephemera",
+  "name": "Post-WWI and Russian Revolutionary Ephemera",
+  "group": "special",
+  "flags": [
+    {
+      "ref": "former-unrecognized/alash-autonomy"
+    },
+    {
+      "ref": "former-unrecognized/far-eastern-republic"
+    },
+    {
+      "ref": "former-unrecognized/green-ukraine"
+    },
+    {
+      "ref": "former-unrecognized/kingdom-of-kurdistan"
+    },
+    {
+      "ref": "former-unrecognized/persian-socialist-soviet-republic"
+    },
+    {
+      "ref": "former-unrecognized/siberian-republic"
+    },
+    {
+      "ref": "former-unrecognized/transcaucasian-democratic-federative-republic"
+    },
+    {
+      "ref": "former-unrecognized/turkestan-autonomy"
+    },
+    {
+      "ref": "former-unrecognized/republic-of-alsace-lorraine"
+    },
+    {
+      "ref": "former-unrecognized/crimean-people-s-republic"
+    },
+    {
+      "ref": "former-unrecognized/don-republic"
+    },
+    {
+      "ref": "former-unrecognized/free-territory"
+    },
+    {
+      "ref": "former-unrecognized/galician-soviet-socialist-republic"
+    },
+    {
+      "ref": "former-unrecognized/hungarian-soviet-republic"
+    },
+    {
+      "ref": "former-unrecognized/idel-ural-state"
+    },
+    {
+      "ref": "former-unrecognized/kuban-people-s-republic"
+    },
+    {
+      "ref": "former-unrecognized/moldavian-democratic-republic"
+    },
+    {
+      "ref": "former-unrecognized/soviet-republic-of-naissaar"
+    },
+    {
+      "ref": "former-unrecognized/north-caucasian-emirate"
+    },
+    {
+      "ref": "former-unrecognized/republic-of-north-ingria"
+    },
+    {
+      "ref": "former-unrecognized/mountainous-republic-of-the-northern-caucasus"
+    },
+    {
+      "ref": "former-unrecognized/republic-of-uhtua"
+    },
+    {
+      "ref": "former-states/free-state-of-fiume"
+    },
+    {
+      "ref": "former-dependent-territories/free-city-of-danzig"
     }
   ]
 },
