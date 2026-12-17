@@ -167,6 +167,19 @@ def sovereign_continents():
     return {f["name"]: f["continent"] for c in cats for f in c["flags"]}
 
 
+# Sharp replacements for blurry rasters (traced with scripts/trace_flag.py, hand-drawn,
+# or the proper SVG from Commons).
+MICRO_IMAGE = {f: f"images/micronations/{new}" for f, new in {
+    "Flag_of_Kugelmugel_in_Austria.png": "Flag_of_Kugelmugel.svg",
+    "L'Anse-Saint-Jean_bayrağı.png": "Flag_of_L'Anse-Saint-Jean.svg",
+    "Islandia-2.png": "Flag_of_Islandia.svg",
+    "Flag_of_Montmartre_(Micronation).png": "Flag_of_the_Republic_of_Montmartre.svg",
+    "Rfw_neu.png": "Flag_of_the_Republik_Freies_Wendland.svg",
+    "Flag_of_Forvik.gif": "Flag_of_Forvik.svg",
+    "Zaqistan_flag.png": "Flag_of_Zaqistan.svg",
+}.items()}
+
+
 def micronations():
     cont = sovereign_continents()
     out = []
@@ -178,6 +191,7 @@ def micronations():
         image = e["image"]
         if image.endswith("Flag_of_Liberland.svg"):  # rasterized: the SVG embedded 178 PNGs (1 MB)
             image = image[:-4] + ".png"
+        image = MICRO_IMAGE.get(image.rsplit("/", 1)[1], image)
         out.append(flag(e["name"], [(image, "")], country=host,
                         continent=MICRO_CONTINENT.get(e["name"]) or cont.get(host)
                         or ("Antarctica" if loc == "Antarctica" else None),
