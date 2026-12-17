@@ -28,7 +28,8 @@ from flaglib import (DATA_DIR, ROOT, download_images, file_name_from_href, parse
 
 OUT_DIR = DATA_DIR / "candidates"
 FOLDERS = {"micronations": "micronations", "pre20-unrecognized": "historical",
-           "stateless-peoples": "stateless-peoples", "sister-republics": "historical"}
+           "stateless-peoples": "stateless-peoples", "sister-republics": "historical",
+           "bantustans": "historical", "post-wwi": "historical", "extras": "historical"}
 
 # Infobox flags the generic picker misses (file names without "flag").
 SISTER_FILES = {
@@ -184,6 +185,89 @@ def sister_republics():
     return out
 
 
+# Hand-picked lists (Wikipedia articles), staged for review like the scraped sets.
+# (name, article, years, continent, proposed natural home)
+BANTUSTANS = [(n, t, y, "Africa", "20th c. Former unrecognized states") for n, t, y in [
+    ("KwaZulu", "KwaZulu", "1970–1994"), ("Lebowa", "Lebowa", "1972–1994"),
+    ("Gazankulu", "Gazankulu", "1971–1994"), ("QwaQwa", "QwaQwa", "1974–1994"),
+    ("KaNgwane", "KaNgwane", "1981–1994"), ("KwaNdebele", "KwaNdebele", "1981–1994"),
+    ("Ovamboland", "Ovamboland", "1968–1989"), ("Kavangoland", "Kavangoland", "1970–1989"),
+    ("East Caprivi", "East Caprivi", "1972–1989"), ("Rehoboth", "Rehoboth Gebiet", "1979–1989"),
+    ("Damaraland", "Damaraland", "1980–1989"), ("Hereroland", "Hereroland", "1970–1989"),
+    ("Namaland", "Namaland", "1980–1989"), ("Kaokoland", "Kaokoland", "1970–1989"),
+    ("Bushmanland", "Bushmanland", "1976–1989"), ("Tswanaland", "Tswanaland", "1979–1989"),
+]]
+POST_WWI = [(n, t, y, c, h) for n, t, y, c, h in [
+    ("Ukrainian People's Republic", "Ukrainian People's Republic", "1917–1921", "Europe", "?"),
+    ("Ukrainian State", "Ukrainian State", "1918", "Europe", "?"),
+    ("West Ukrainian People's Republic", "West Ukrainian People's Republic", "1918–1919", "Europe", "?"),
+    ("Belarusian Democratic Republic", "Belarusian Democratic Republic", "1918–1919", "Europe", "?"),
+    ("Democratic Republic of Georgia", "Democratic Republic of Georgia", "1918–1921", "Asia", "?"),
+    ("First Republic of Armenia", "First Republic of Armenia", "1918–1920", "Asia", "?"),
+    ("Azerbaijan Democratic Republic", "Azerbaijan Democratic Republic", "1918–1920", "Asia", "?"),
+    ("Mountainous Armenia", "Republic of Mountainous Armenia", "1921", "Asia", "?"),
+    ("South-West Caucasian Republic", "South-West Caucasian Republic", "1918–1919", "Asia", "?"),
+    ("Aras Republic", "Aras Republic", "1918–1919", "Asia", "?"),
+    ("Centrocaspian Dictatorship", "Centrocaspian Dictatorship", "1918", "Asia", "?"),
+    ("Bukharan People's Soviet Republic", "Bukharan People's Soviet Republic", "1920–1924", "Asia", "?"),
+    ("Khorezm People's Soviet Republic", "Khorezm People's Soviet Republic", "1920–1924", "Asia", "?"),
+    ("Terek Soviet Republic", "Terek Soviet Republic", "1918", "Europe", "?"),
+    ("Odessa Soviet Republic", "Odessa Soviet Republic", "1918", "Europe", "?"),
+    ("Donetsk–Krivoy Rog Soviet Republic", "Donetsk–Krivoy Rog Soviet Republic", "1918", "Europe", "?"),
+    ("Russian State", "Russian State (1918–1920)", "1918–1920", "Europe", "?"),
+    ("South Russia", "South Russia (1919–1920)", "1919–1920", "Europe", "?"),
+    ("Northern Region", "Northern Region (1918–1920)", "1918–1920", "Europe", "?"),
+    ("Komuch", "Komuch", "1918", "Europe", "?"),
+    ("Provisional Siberian Government", "Provisional Siberian Government (Omsk)", "1918", "Asia", "?"),
+    ("Finnish Socialist Workers' Republic", "Finnish Socialist Workers' Republic", "1918", "Europe", "?"),
+    ("Kingdom of Finland", "Kingdom of Finland (1918)", "1918", "Europe", "?"),
+    ("United Baltic Duchy", "United Baltic Duchy", "1918", "Europe", "?"),
+    ("Kingdom of Lithuania", "Kingdom of Lithuania (1918)", "1918", "Europe", "?"),
+    ("Regency Kingdom of Poland", "Kingdom of Poland (1917–1918)", "1916–1918", "Europe", "?"),
+    ("Commune of the Working People of Estonia", "Commune of the Working People of Estonia", "1918–1919", "Europe", "?"),
+    ("Latvian Socialist Soviet Republic", "Latvian Socialist Soviet Republic", "1918–1920", "Europe", "?"),
+    ("Lithuanian–Byelorussian SSR", "Lithuanian–Byelorussian Soviet Socialist Republic", "1919", "Europe", "?"),
+    ("Republic of Central Lithuania", "Republic of Central Lithuania", "1920–1922", "Europe", "?"),
+    ("Bavarian Soviet Republic", "Bavarian Soviet Republic", "1919", "Europe", "?"),
+    ("Free State of Bottleneck", "Free State of Bottleneck", "1919–1923", "Europe", "?"),
+    ("Rhenish Republic", "Rhenish Republic", "1923–1924", "Europe", "?"),
+    ("Memel Territory", "Klaipėda Region", "1920–1923", "Europe", "?"),
+    ("Territory of the Saar Basin", "Territory of the Saar Basin", "1920–1935", "Europe", "?"),
+    ("Italian Regency of Carnaro", "Italian Regency of Carnaro", "1919–1920", "Europe", "?"),
+    ("Banat Republic", "Banat Republic", "1918", "Europe", "?"),
+    ("Slovak Soviet Republic", "Slovak Soviet Republic", "1919", "Europe", "?"),
+    ("Republic of Prekmurje", "Republic of Prekmurje", "1919", "Europe", "?"),
+    ("Baranya-Baja Republic", "Serbian–Hungarian Baranya–Baja Republic", "1921", "Europe", "?"),
+    ("Lajtabánság", "Lajtabánság", "1921", "Europe", "?"),
+    ("Hutsul Republic", "Hutsul Republic", "1918–1919", "Europe", "?"),
+    ("Lemko-Rusyn Republic", "Lemko-Rusyn Republic", "1918–1920", "Europe", "?"),
+    ("Komancza Republic", "Komancza Republic", "1918–1919", "Europe", "?"),
+    ("Republic of Labin", "Republic of Labin", "1921", "Europe", "?"),
+    ("Irish Republic", "Irish Republic", "1919–1922", "Europe", "?"),
+    ("Tripolitanian Republic", "Tripolitanian Republic", "1918–1922", "Africa", "?"),
+]]
+EXTRAS = [
+    ("Neutral Moresnet", "Neutral Moresnet", "1816–1920", "Europe", "20th c. Former dependent territories"),
+    ("Republic of West Florida", "Republic of West Florida", "1810", "North America",
+     "pre-1900 Former unrecognized states"),
+]
+
+
+def manual(rows):
+    def fn():
+        out = []
+        for name, title, date, continent, home in rows:
+            e = {"name": name, "title": title, "date": date, "continent": continent, "proposed_home": home}
+            try:
+                e["file"] = infobox_only_flag(title)
+            except LookupError:
+                e["file"] = None
+            print(f"  {'✓' if e['file'] else '·'} {name}", file=sys.stderr)
+            out.append(e)
+        return out
+    return fn
+
+
 def existing_images():
     used = set()
     for js in DATA_DIR.glob("*.js"):
@@ -247,7 +331,9 @@ def main():
     names = modern_country_names()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     sets = (("micronations", micronations), ("pre20-unrecognized", pre20_unrecognized),
-            ("stateless-peoples", stateless), ("sister-republics", sister_republics))
+            ("stateless-peoples", stateless), ("sister-republics", sister_republics),
+            ("bantustans", manual(BANTUSTANS)), ("post-wwi", manual(POST_WWI)),
+            ("extras", manual(EXTRAS)))
     only = sys.argv[2:]  # e.g. `download sister-republics` re-scrapes just that set
     for set_id, fn in sets:
         if only and set_id not in only:

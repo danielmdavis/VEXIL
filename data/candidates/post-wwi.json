@@ -1,0 +1,608 @@
+[
+  {
+    "name": "Ukrainian People's Republic",
+    "title": "Ukrainian People's Republic",
+    "date": "1917–1921",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Ukraine (1917–1921).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Ukraine_(1917–1921).svg",
+    "bytes": 182,
+    "concerns": [
+      "same file as Ukrainian State, West Ukrainian People's Republic, Hutsul Republic, Komancza Republic"
+    ],
+    "proposal": "cut: same blue-yellow as Ukraine's flag today"
+  },
+  {
+    "name": "Ukrainian State",
+    "title": "Ukrainian State",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Ukraine (1917–1921).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Ukraine_(1917–1921).svg",
+    "bytes": 182,
+    "concerns": [
+      "same file as Ukrainian People's Republic, West Ukrainian People's Republic, Hutsul Republic, Komancza Republic"
+    ],
+    "proposal": "cut: same blue-yellow as Ukraine's flag today"
+  },
+  {
+    "name": "West Ukrainian People's Republic",
+    "title": "West Ukrainian People's Republic",
+    "date": "1918–1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Ukraine (1917–1921).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Ukraine_(1917–1921).svg",
+    "bytes": 182,
+    "concerns": [
+      "same file as Ukrainian People's Republic, Ukrainian State, Hutsul Republic, Komancza Republic"
+    ],
+    "proposal": "cut: same blue-yellow as Ukraine's flag today"
+  },
+  {
+    "name": "Belarusian Democratic Republic",
+    "title": "Belarusian Democratic Republic",
+    "date": "1918–1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Belarus (1918, 1991–1995).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Belarus_(1918,_1991–1995).svg",
+    "bytes": 178,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former unrecognized states · Europe"
+  },
+  {
+    "name": "Democratic Republic of Georgia",
+    "title": "Democratic Republic of Georgia",
+    "date": "1918–1921",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of Georgia (1918–1921, 4-5).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Georgia_(1918–1921,_4-5).svg",
+    "bytes": 175,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former states · Asia"
+  },
+  {
+    "name": "First Republic of Armenia",
+    "title": "First Republic of Armenia",
+    "date": "1918–1920",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of Armenia (1918–1922).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Armenia_(1918–1922).svg",
+    "bytes": 267,
+    "concerns": [],
+    "proposal": "cut: identical to Armenia's flag today"
+  },
+  {
+    "name": "Azerbaijan Democratic Republic",
+    "title": "Azerbaijan Democratic Republic",
+    "date": "1918–1920",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of the Democratic Republic of Azerbaijan (1918).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Democratic_Republic_of_Azerbaijan_(1918).svg",
+    "bytes": 1023,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former states · Asia (the red June–Nov 1918 flag; later it used today's tricolour)"
+  },
+  {
+    "name": "Mountainous Armenia",
+    "title": "Republic of Mountainous Armenia",
+    "date": "1921",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "South-West Caucasian Republic",
+    "title": "South-West Caucasian Republic",
+    "date": "1918–1919",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Aras Republic",
+    "title": "Aras Republic",
+    "date": "1918–1919",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of the Republic of Aras.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Republic_of_Aras.svg",
+    "bytes": 1001,
+    "concerns": [],
+    "proposal": "cut: just the Ottoman/Turkish crescent flag"
+  },
+  {
+    "name": "Centrocaspian Dictatorship",
+    "title": "Centrocaspian Dictatorship",
+    "date": "1918",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Bukharan People's Soviet Republic",
+    "title": "Bukharan People's Soviet Republic",
+    "date": "1920–1924",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of the Bukharan People's Soviet Republic.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Bukharan_People's_Soviet_Republic.svg",
+    "bytes": 4378,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former states · Asia (censor БНСР)"
+  },
+  {
+    "name": "Khorezm People's Soviet Republic",
+    "title": "Khorezm People's Soviet Republic",
+    "date": "1920–1924",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of Khiva 1920-1923.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Khiva_1920-1923.svg",
+    "bytes": 5684,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former states · Asia"
+  },
+  {
+    "name": "Terek Soviet Republic",
+    "title": "Terek Soviet Republic",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Socialist red flag.svg",
+    "duplicate": false,
+    "image": "images/historical/Socialist_red_flag.svg",
+    "bytes": 174,
+    "concerns": [
+      "same file as Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Banat Republic, Slovak Soviet Republic"
+    ],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Odessa Soviet Republic",
+    "title": "Odessa Soviet Republic",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Socialist red flag.svg",
+    "duplicate": false,
+    "image": "images/historical/Socialist_red_flag.svg",
+    "bytes": 174,
+    "concerns": [
+      "same file as Terek Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Banat Republic, Slovak Soviet Republic"
+    ],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Donetsk–Krivoy Rog Soviet Republic",
+    "title": "Donetsk–Krivoy Rog Soviet Republic",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Socialist red flag.svg",
+    "duplicate": false,
+    "image": "images/historical/Socialist_red_flag.svg",
+    "bytes": 174,
+    "concerns": [
+      "same file as Terek Soviet Republic, Odessa Soviet Republic, Bavarian Soviet Republic, Banat Republic, Slovak Soviet Republic"
+    ],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Russian State",
+    "title": "Russian State (1918–1920)",
+    "date": "1918–1920",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Russia.svg",
+    "duplicate": true,
+    "concerns": [
+      "same file as South Russia",
+      "file is a present-day country's flag"
+    ],
+    "proposal": "cut: Russia's flag"
+  },
+  {
+    "name": "South Russia",
+    "title": "South Russia (1919–1920)",
+    "date": "1919–1920",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Russia.svg",
+    "duplicate": true,
+    "concerns": [
+      "same file as Russian State",
+      "file is a present-day country's flag"
+    ],
+    "proposal": "cut: Russia's flag"
+  },
+  {
+    "name": "Northern Region",
+    "title": "Northern Region (1918–1920)",
+    "date": "1918–1920",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Komuch",
+    "title": "Komuch",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Komuch.png",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Komuch.png",
+    "bytes": 22777,
+    "concerns": [
+      "not an SVG"
+    ],
+    "proposal": "cut: red banner with a slogan; censored it's plain red"
+  },
+  {
+    "name": "Provisional Siberian Government",
+    "title": "Provisional Siberian Government (Omsk)",
+    "date": "1918",
+    "continent": "Asia",
+    "proposed_home": "?",
+    "file": "Flag of Siberia dark.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Siberia_dark.svg",
+    "bytes": 510,
+    "concerns": [],
+    "proposal": "cut: same white-green flag as the Siberian Republic (already in app)"
+  },
+  {
+    "name": "Finnish Socialist Workers' Republic",
+    "title": "Finnish Socialist Workers' Republic",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Finland",
+    "title": "Kingdom of Finland (1918)",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Finland 1918-1920 (State).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Finland_1918-1920_(State).svg",
+    "bytes": 136969,
+    "concerns": [],
+    "proposal": "cut: Finland's blue cross (state flag), adopted before the kingdom"
+  },
+  {
+    "name": "United Baltic Duchy",
+    "title": "United Baltic Duchy",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Kingdom of Lithuania",
+    "title": "Kingdom of Lithuania (1918)",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Lithuania (1918).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Lithuania_(1918).svg",
+    "bytes": 50061,
+    "concerns": [],
+    "proposal": "cut: modern reconstruction; FOTW says the kingdom had no flag of its own"
+  },
+  {
+    "name": "Regency Kingdom of Poland",
+    "title": "Kingdom of Poland (1917–1918)",
+    "date": "1916–1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Commune of the Working People of Estonia",
+    "title": "Commune of the Working People of Estonia",
+    "date": "1918–1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of the Estonian Workers' Commune (1918-1919).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Estonian_Workers'_Commune_(1918-1919).svg",
+    "bytes": 92156,
+    "concerns": [],
+    "proposal": "cut: all slogan text"
+  },
+  {
+    "name": "Latvian Socialist Soviet Republic",
+    "title": "Latvian Socialist Soviet Republic",
+    "date": "1918–1920",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of the Latvian Socialist Soviet Republic (1918–1920).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Latvian_Socialist_Soviet_Republic_(1918–1920).svg",
+    "bytes": 4175,
+    "concerns": [],
+    "proposal": "cut: red with the letters LSPR; censored it's plain red"
+  },
+  {
+    "name": "Lithuanian–Byelorussian SSR",
+    "title": "Lithuanian–Byelorussian Soviet Socialist Republic",
+    "date": "1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of the Lithuanian-Byelorussian SSR.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Lithuanian-Byelorussian_SSR.svg",
+    "bytes": 1199,
+    "concerns": [],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Republic of Central Lithuania",
+    "title": "Republic of Central Lithuania",
+    "date": "1920–1922",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Central Lithuania 1920.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Central_Lithuania_1920.svg",
+    "bytes": 375887,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former unrecognized states · Europe"
+  },
+  {
+    "name": "Bavarian Soviet Republic",
+    "title": "Bavarian Soviet Republic",
+    "date": "1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Socialist red flag.svg",
+    "duplicate": false,
+    "image": "images/historical/Socialist_red_flag.svg",
+    "bytes": 174,
+    "concerns": [
+      "same file as Terek Soviet Republic, Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Banat Republic, Slovak Soviet Republic"
+    ],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Free State of Bottleneck",
+    "title": "Free State of Bottleneck",
+    "date": "1919–1923",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of the Free State of Bottleneck.png",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Free_State_of_Bottleneck.png",
+    "bytes": 11527,
+    "concerns": [
+      "not an SVG"
+    ],
+    "proposal": "cut: no source for this flag; same black-white-red as the Roman Republic 1798"
+  },
+  {
+    "name": "Rhenish Republic",
+    "title": "Rhenish Republic",
+    "date": "1923–1924",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of North Rhine-Westphalia.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_North_Rhine-Westphalia.svg",
+    "bytes": 297,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former unrecognized states · Europe (green-white-red; file is the same design as today's North Rhine-Westphalia, not in app)"
+  },
+  {
+    "name": "Memel Territory",
+    "title": "Klaipėda Region",
+    "date": "1920–1923",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of the Klaipėda Region.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Klaipėda_Region.svg",
+    "bytes": 16979,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former dependent territories · Europe"
+  },
+  {
+    "name": "Territory of the Saar Basin",
+    "title": "Territory of the Saar Basin",
+    "date": "1920–1935",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Saar 1920-1935.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Saar_1920-1935.svg",
+    "bytes": 413,
+    "concerns": [],
+    "proposal": "keep → 20th c. Former dependent territories · Europe"
+  },
+  {
+    "name": "Italian Regency of Carnaro",
+    "title": "Italian Regency of Carnaro",
+    "date": "1919–1920",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Banat Republic",
+    "title": "Banat Republic",
+    "date": "1918",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Socialist red flag.svg",
+    "duplicate": false,
+    "image": "images/historical/Socialist_red_flag.svg",
+    "bytes": 174,
+    "concerns": [
+      "same file as Terek Soviet Republic, Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Slovak Soviet Republic"
+    ],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Slovak Soviet Republic",
+    "title": "Slovak Soviet Republic",
+    "date": "1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Socialist red flag.svg",
+    "duplicate": false,
+    "image": "images/historical/Socialist_red_flag.svg",
+    "bytes": 174,
+    "concerns": [
+      "same file as Terek Soviet Republic, Odessa Soviet Republic, Donetsk–Krivoy Rog Soviet Republic, Bavarian Soviet Republic, Banat Republic"
+    ],
+    "proposal": "cut: plain red flag"
+  },
+  {
+    "name": "Republic of Prekmurje",
+    "title": "Republic of Prekmurje",
+    "date": "1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of the Slovene Nation.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_the_Slovene_Nation.svg",
+    "bytes": 1318,
+    "concerns": [],
+    "proposal": "cut: Slovene white-blue-red = Russia's flag"
+  },
+  {
+    "name": "Baranya-Baja Republic",
+    "title": "Serbian–Hungarian Baranya–Baja Republic",
+    "date": "1921",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Civil flag of Serbia.svg",
+    "duplicate": true,
+    "concerns": [
+      "file is a present-day country's flag"
+    ],
+    "proposal": "cut: Serbia's civil flag"
+  },
+  {
+    "name": "Lajtabánság",
+    "title": "Lajtabánság",
+    "date": "1921",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Banate of Leitha.svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Banate_of_Leitha.svg",
+    "bytes": 9293,
+    "concerns": [],
+    "proposal": "cut: modern reconstruction (FOTW); near Hungary's flag"
+  },
+  {
+    "name": "Hutsul Republic",
+    "title": "Hutsul Republic",
+    "date": "1918–1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Ukraine (1917–1921).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Ukraine_(1917–1921).svg",
+    "bytes": 182,
+    "concerns": [
+      "same file as Ukrainian People's Republic, Ukrainian State, West Ukrainian People's Republic, Komancza Republic"
+    ],
+    "proposal": "cut: same blue-yellow as Ukraine (and only 'purportedly' used)"
+  },
+  {
+    "name": "Lemko-Rusyn Republic",
+    "title": "Lemko-Rusyn Republic",
+    "date": "1918–1920",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Komancza Republic",
+    "title": "Komancza Republic",
+    "date": "1918–1919",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Ukraine (1917–1921).svg",
+    "duplicate": false,
+    "image": "images/historical/Flag_of_Ukraine_(1917–1921).svg",
+    "bytes": 182,
+    "concerns": [
+      "same file as Ukrainian People's Republic, Ukrainian State, West Ukrainian People's Republic, Hutsul Republic"
+    ],
+    "proposal": "cut: same blue-yellow as Ukraine"
+  },
+  {
+    "name": "Republic of Labin",
+    "title": "Republic of Labin",
+    "date": "1921",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Irish Republic",
+    "title": "Irish Republic",
+    "date": "1919–1922",
+    "continent": "Europe",
+    "proposed_home": "?",
+    "file": "Flag of Ireland.svg",
+    "duplicate": true,
+    "concerns": [
+      "file is a present-day country's flag"
+    ],
+    "proposal": "cut: Ireland's flag"
+  },
+  {
+    "name": "Tripolitanian Republic",
+    "title": "Tripolitanian Republic",
+    "date": "1918–1922",
+    "continent": "Africa",
+    "proposed_home": "?",
+    "file": null,
+    "duplicate": false,
+    "concerns": []
+  }
+]

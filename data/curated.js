@@ -276,6 +276,18 @@
       "home": "unrecognized-states"
     },
     {
+      "name": "Republic of Cospaia",
+      "image": "images/historical/Flag_of_the_Republic_of_Cospaia.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1440,
+          1826
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
       "name": "Republic of East Florida",
       "image": "images/historical/East_Florida_Patriot_Flag.svg",
       "continent": "North America",
@@ -355,6 +367,18 @@
         [
           1836,
           1846
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "Republic of West Florida",
+      "image": "images/historical/West_Florida_Flag.svg",
+      "continent": "North America",
+      "existed": [
+        [
+          1810,
+          1810
         ]
       ],
       "home": "unrecognized-states"
@@ -711,6 +735,195 @@
   ]
 },
 {
+  "id": "former-unrecognized",
+  "name": "Former unrecognized states",
+  "group": "historical",
+  "era": "twentieth-century",
+  "flags": [
+    {
+      "name": "Belarusian Democratic Republic",
+      "aliases": [
+        "Belarusian People's Republic"
+      ],
+      "image": "images/historical/Flag_of_Belarus_(1918,_1991–1995).svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1918,
+          1919
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "Commune of the Working People of Estonia",
+      "aliases": [
+        "Estonian Workers' Commune"
+      ],
+      "image": "images/historical/Flag_of_the_Estonian_Workers'_Commune_(1918-1919).svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Estonian_Workers'_Commune_(1918-1919).svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1918,
+          1919
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "Free State of Bottleneck",
+      "image": "images/historical/Flag_of_the_Free_State_of_Bottleneck.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1919,
+          1923
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "Republic of Central Lithuania",
+      "aliases": [
+        "Central Lithuania"
+      ],
+      "image": "images/historical/Flag_of_Central_Lithuania_1920.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1920,
+          1922
+        ]
+      ],
+      "home": "unrecognized-states"
+    },
+    {
+      "name": "Rhenish Republic",
+      "image": "images/historical/Flag_of_the_Rhenish_Republic.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1923,
+          1924
+        ]
+      ],
+      "home": "unrecognized-states"
+    }
+  ]
+},
+{
+  "id": "former-states",
+  "name": "Former states",
+  "group": "historical",
+  "era": "twentieth-century",
+  "flags": [
+    {
+      "name": "Azerbaijan Democratic Republic",
+      "image": "images/historical/Flag_of_the_Democratic_Republic_of_Azerbaijan_(1918).svg",
+      "continent": "Asia",
+      "existed": [
+        [
+          1918,
+          1920
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Bukharan People's Soviet Republic",
+      "image": "images/historical/Flag_of_the_Bukharan_People's_Soviet_Republic.svg",
+      "quizImage": "images/historical-censored/Flag_of_the_Bukharan_People's_Soviet_Republic.svg",
+      "continent": "Asia",
+      "existed": [
+        [
+          1920,
+          1924
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Democratic Republic of Georgia",
+      "image": "images/historical/Flag_of_Georgia_(1918–1921,_4-5).svg",
+      "continent": "Asia",
+      "existed": [
+        [
+          1918,
+          1921
+        ]
+      ],
+      "home": "sovereign-states"
+    },
+    {
+      "name": "Khorezm People's Soviet Republic",
+      "image": "images/historical/Flag_of_Khiva_1920-1923.svg",
+      "continent": "Asia",
+      "existed": [
+        [
+          1920,
+          1924
+        ]
+      ],
+      "home": "sovereign-states"
+    }
+  ]
+},
+{
+  "id": "former-dependent-territories",
+  "name": "Former dependent territories",
+  "group": "historical",
+  "era": "twentieth-century",
+  "flags": [
+    {
+      "name": "Memel Territory",
+      "aliases": [
+        "Klaipėda Region",
+        "Memelland"
+      ],
+      "image": "images/historical/Flag_of_the_Klaipėda_Region.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1920,
+          1923
+        ]
+      ],
+      "home": "dependent-territories",
+      "sovereign": "Allied Powers"
+    },
+    {
+      "name": "Neutral Moresnet",
+      "image": "images/historical/Flag_of_Moresnet.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1816,
+          1920
+        ]
+      ],
+      "home": "dependent-territories",
+      "sovereign": "Prussia and Belgium"
+    },
+    {
+      "name": "Territory of the Saar Basin",
+      "aliases": [
+        "Saar Basin"
+      ],
+      "image": "images/historical/Flag_of_Saar_1920-1935.svg",
+      "continent": "Europe",
+      "existed": [
+        [
+          1920,
+          1935
+        ]
+      ],
+      "home": "dependent-territories",
+      "sovereign": "League of Nations"
+    }
+  ]
+},
+{
   "id": "boer-republics",
   "name": "Boer Republics",
   "group": "special",
@@ -922,6 +1135,42 @@
     },
     {
       "ref": "former-dependent-territories/free-city-of-danzig"
+    },
+    {
+      "ref": "former-unrecognized/belarusian-democratic-republic"
+    },
+    {
+      "ref": "former-states/democratic-republic-of-georgia"
+    },
+    {
+      "ref": "former-states/azerbaijan-democratic-republic"
+    },
+    {
+      "ref": "former-states/bukharan-people-s-soviet-republic"
+    },
+    {
+      "ref": "former-states/khorezm-people-s-soviet-republic"
+    },
+    {
+      "ref": "former-unrecognized/republic-of-central-lithuania"
+    },
+    {
+      "ref": "former-unrecognized/rhenish-republic"
+    },
+    {
+      "ref": "former-unrecognized/commune-of-the-working-people-of-estonia"
+    },
+    {
+      "ref": "former-unrecognized/free-state-of-bottleneck"
+    },
+    {
+      "ref": "former-dependent-territories/memel-territory"
+    },
+    {
+      "ref": "former-dependent-territories/territory-of-the-saar-basin"
+    },
+    {
+      "ref": "former-dependent-territories/neutral-moresnet"
     }
   ]
 },
