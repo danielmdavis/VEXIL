@@ -286,7 +286,18 @@
     return theme === "acid" || theme === "midnight";
   };
 
-  const FLAT_HISTORICAL = new Set(["pre20-proto-american-variants", "boer-republics", "pre20-sister-republics"]);
+  // Special Topical Groupings: themed lists, always flat. Most entries are second listings
+  // of records whose natural home is elsewhere (Proto-American Variants live only here).
+  const SPECIAL_ORDER = ["pre20-proto-american-variants", "former-soviet-republics", "boer-republics",
+    "bantustans", "stg-canadian-francophone-communities", "pre20-sister-republics", "post-wwi-ephemera"];
+  const specialTree = (flags) => {
+    const ids = uniqueInOrder(flags.map((f) => f.categoryId))
+      .sort((a, b) => (SPECIAL_ORDER.indexOf(a) + 1 || 99) - (SPECIAL_ORDER.indexOf(b) + 1 || 99));
+    return node("special", "Special Topical Groupings", ids.map((id) => {
+      const fs = flags.filter((f) => f.categoryId === id);
+      return node(`special/${id}`, fs[0].categoryName, null, fs);
+    }));
+  };
 
   // Non-Territorial Miscellanea: micronations (current / former) and stateless peoples
   // (by continent). Never mixed into other groups.
@@ -301,7 +312,10 @@
           .map(([label, sub]) => node(`${key}/${label}`, label, byContinent(`${key}/${label}`, sub)));
         return node(key, fs[0].categoryName, parts);
       }
-      return node(key, fs[0].categoryName, byContinent(key, fs));
+      const continents = byContinent(key, fs);
+      // A single-continent category (Francophone communities of Canada) lists its flags directly.
+      return continents.length === 1 ? node(key, fs[0].categoryName, null, fs)
+        : node(key, fs[0].categoryName, continents);
     });
     return node("non-territorial", "Non-Territorial Miscellanea", cats);
   };
@@ -314,8 +328,6 @@
       const cats = uniqueInOrder(eraFlags.map((f) => f.categoryId)).map((id) => {
         const fs = eraFlags.filter((f) => f.categoryId === id);
         const key = `historical/${eraId}/${id}`;
-        // Single-region categories list their flags directly (no lone continent folder).
-        if (FLAT_HISTORICAL.has(id)) return node(key, fs[0].categoryName, null, fs);
         return node(key, fs[0].categoryName, byContinent(key, fs));
       });
       return node(`historical/${eraId}`, eraName, cats);
@@ -357,6 +369,8 @@
     const nonTerritorial = inGroup("non-territorial");
     if (nonTerritorial.length) tree.push(nonTerritorialTree(nonTerritorial));
     if (!mixHistorical && historical.length) tree.push(historicalTree(historical));
+    const special = inGroup("special");
+    if (special.length) tree.push(specialTree(special));
     return tree;
   }
 
@@ -604,6 +618,7 @@
       if (storeHasData(remote)) {
         changed = mergeStore(remote) || changed;
       }
+      migrateFormerIds();
       saveStoreLocal();
       if (applyOmniaRemote(payload.omnia)) changed = true;
       // Push so server store.aliases drops any built-in names that were seeded earlier.
@@ -656,13 +671,17 @@
     }
   }
 
-  // Flags that moved category keep their history and aliases.
-  (function migrateFormerIds() {
+  // Flags that moved category keep their history and aliases. Runs at load and again after
+  // every server merge (the server may still hold old ids); attempts already moved are
+  // matched by timestamp, so they're never counted twice.
+  function migrateFormerIds() {
     let changed = false;
     for (const f of ALL_FLAGS) {
       for (const old of f.formerIds) {
         if (store.history[old]) {
-          store.history[f.id] = [...(store.history[f.id] || []), ...store.history[old]]
+          const cur = store.history[f.id] || [];
+          const seen = new Set(cur.map((a) => a.t));
+          store.history[f.id] = [...cur, ...store.history[old].filter((a) => !seen.has(a.t))]
             .sort((a, b) => a.t - b.t);
           delete store.history[old];
           changed = true;
@@ -679,20 +698,26 @@
           delete store.removedAliases[old];
           changed = true;
         }
-        if (store.status[old] && !store.status[f.id]) {
-          store.status[f.id] = store.status[old];
+        // The old status wins over a default "pending" (set before a server merge brings
+        // the old id in on a fresh device).
+        if (store.status[old]) {
+          if (!store.status[f.id] || store.status[f.id] === "pending") {
+            store.status[f.id] = store.status[old];
+            if (store.statusAt?.[old]) store.statusAt[f.id] = store.statusAt[old];
+          }
           delete store.status[old];
           changed = true;
         }
-        if (store.statusAt?.[old] && !store.statusAt?.[f.id]) {
-          store.statusAt[f.id] = store.statusAt[old];
+        if (store.statusAt?.[old]) {
+          if (!store.statusAt[f.id]) store.statusAt[f.id] = store.statusAt[old];
           delete store.statusAt[old];
           changed = true;
         }
       }
     }
-    if (changed) saveStore();
-  })();
+    return changed;
+  }
+  if (migrateFormerIds()) saveStore();
 
   // User-added aliases only — require a signed-in account.
   const userAliasesFor = (id) => (authUser ? (store.aliases[id] || []) : []);
@@ -994,7 +1019,13 @@
       }
       return "polity";
     }
+    if (flag.group === "special") {
+      if (isProtoAmerican(flag)) return "flag";
+      // A themed listing is named for what its record is in its natural home.
+      return flag.record ? selfKind(flag.record) : "polity";
+    }
     if (flag.group === "non-territorial") {
+      if (flag.categoryId === "canadian-francophone-communities") return "community";
       if (flag.categoryId === "micronations") return "micronation";
       if (flag.categoryId === "stateless-peoples") return "people";
       return "polity";
@@ -1026,6 +1057,8 @@
   // dependencies (French Guiana → South America), which can differ from the
   // sovereign's continent (France → Europe) — exposed as parentOfParent.
   function lineage(flag) {
+    // Themed listings ladder like the record in its natural home.
+    if (flag.group === "special" && flag.record) return lineage(flag.record);
     const self = { name: flag.name, kind: selfKind(flag) };
     const countryParent = (name) => name && !isContinentName(name)
       ? { name, kind: "country" } : null;

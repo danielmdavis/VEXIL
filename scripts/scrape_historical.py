@@ -13,7 +13,8 @@ Within each era, categories are:
 - Former dependent territories: protectorates, free cities, dominions, etc.
 - Former subnational units: e.g. German Empire member states (20th century only also has
   Soviet republics as their own category).
-- Soviet republics (twentieth century only).
+- Soviet republics live in Former subnational units (their natural home) and are also
+  listed in the "Soviet Republics" Special Topical Grouping.
 - Former unrecognized states: recognised by few or no states.
 - Proto-American Variants (prior to twentieth century only): Revolutionary War-era
   Stars and Stripes variants. Flags rather than polities, so they have no `home`.
@@ -467,7 +468,7 @@ def resolve_files(flags):
             f["files"] = [(f["file"], "")]
 
 
-def category(cat_id, name, flags, images, *, era, from_former_states=False):
+def category(cat_id, name, flags, images, *, era=None, from_former_states=False, group="historical"):
     def variant(file, label):
         image = images[file]
         return {"label": label, "image": image, **({"quizImage": q} if (q := quiz_image(image)) else {})}
@@ -486,9 +487,11 @@ def category(cat_id, name, flags, images, *, era, from_former_states=False):
             **({"home": f["home"]} if f["home"] else {}),
             **({"sovereign": f["sovereign"]} if f["sovereign"] else {}),
             **({"country": f["country"]} if f["country"] else {}),
-            **({"formerIds": [f"former-states/{slug(f['name'])}"]} if from_former_states else {}),
+            **({"formerIds": ids} if (ids := [
+                *([f"former-states/{slug(f['name'])}"] if from_former_states and not f.get("former_ids") else []),
+                *f.get("former_ids", [])]) else {}),
         })
-    return {"id": cat_id, "name": name, "group": "historical", "era": era, "flags": out}
+    return {"id": cat_id, "name": name, "group": group, **({"era": era} if era else {}), "flags": out}
 
 
 def main():
@@ -511,15 +514,18 @@ def main():
             print(f"  skipping (no image yet): {', '.join(skipped)}", file=sys.stderr)
         return kept
 
+    soviet = complete(FORMER_SOVIET_REPUBLICS)
+    for f in soviet:  # moved here from their own category: keep their progress
+        f["former_ids"] = [f"former-soviet-republics/{slug(f['name'])}"]
+
     write_data_file("historical.js", "scripts/scrape_historical.py", [
         # Twentieth century (existed after 1900)
         category("former-states", "Former states", complete(FORMER_STATES), images, era=ERA_20),
         category("former-dependent-territories", "Former dependent territories",
                  complete(FORMER_DEPENDENT_TERRITORIES), images, era=ERA_20, from_former_states=True),
+        # Soviet republics' natural home; they're also listed in the Soviet Republics STG.
         category("former-subnational-units", "Former subnational units",
-                 complete(FORMER_SUBNATIONAL_UNITS), images, era=ERA_20, from_former_states=True),
-        category("former-soviet-republics", "Soviet republics",
-                 complete(FORMER_SOVIET_REPUBLICS), images, era=ERA_20),
+                 complete(FORMER_SUBNATIONAL_UNITS) + soviet, images, era=ERA_20, from_former_states=True),
         category("former-unrecognized", "Former unrecognized states",
                  complete(FORMER_UNRECOGNIZED), images, era=ERA_20),
         # Prior to twentieth century (ended before 1900)
@@ -529,8 +535,12 @@ def main():
                  complete(PRE20_FORMER_DEPENDENT), images, era=ERA_PRE),
         category("pre20-former-unrecognized", "Former unrecognized states",
                  complete(PRE20_FORMER_UNRECOGNIZED), images, era=ERA_PRE),
+        # Special Topical Groupings. Proto-American Variants have no natural home, so this is
+        # their only listing; Soviet Republics are second listings of the records above.
         category("pre20-proto-american-variants", "Proto-American Variants",
-                 complete(PRE20_PROTO_AMERICAN), images, era=ERA_PRE),
+                 complete(PRE20_PROTO_AMERICAN), images, group="special"),
+        {"id": "former-soviet-republics", "name": "Soviet Republics", "group": "special",
+         "flags": [{"ref": f"former-subnational-units/{slug(f['name'])}"} for f in soviet]},
     ])
 
 

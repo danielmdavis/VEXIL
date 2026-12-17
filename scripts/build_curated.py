@@ -5,7 +5,7 @@ scrape_candidates.py scrapes and stages; this script holds the decisions the use
 after review (drops, merges, renames, shared records) and writes the categories the app loads:
 
 - pre20-former-unrecognized (extends the category of the same id in historical.js)
-- boer-republics: Historical > Twentieth century. Every entry is a *shared record* (`ref`)
+- boer-republics (and the other Special Topical Groupings): every entry is a *shared record* (`ref`)
   pointing at the flag's own category, so it has one id and one score.
 - micronations, stateless-peoples: the Non-Territorial Miscellanea group. Peoples whose flag is
   already in the app are shared records too, with the people's name added as an alias.
@@ -293,21 +293,59 @@ SISTER_REFS = [
 
 
 def sister_republics():
-    out = [flag(name, [(img("historical", f), "")], aliases=aliases, continent="Europe",
-                existed=existed, home="sovereign-states")
-           for name, f, existed, aliases in SISTER]
-    return sorted(out, key=lambda f: f["name"]) + SISTER_REFS
+    """Records for Historical > Prior to 20th century > Former states (their natural home),
+    plus the refs for the Sister Republics of the French Revolution STG."""
+    records = [flag(name, [(img("historical", f), "")], aliases=aliases, continent="Europe",
+                    existed=existed, home="sovereign-states",
+                    formerIds=[f"pre20-sister-republics/{slug(name)}"])
+               for name, f, existed, aliases in SISTER]
+    refs = [{"ref": f"pre20-former-states/{slug(r['name'])}"} for r in records] + SISTER_REFS
+    return sorted(records, key=lambda f: f["name"]), refs
+
+
+# ---------------------------------------------------------------- other STG lists
+# Special Topical Groupings: flat themed lists of records that live in their natural homes.
+
+BANTUSTANS = ["former-unrecognized/transkei", "former-unrecognized/bophuthatswana",
+              "former-unrecognized/venda", "former-unrecognized/ciskei"]
+
+POST_WWI = [f"former-unrecognized/{s}" for s in (
+    "alash-autonomy", "far-eastern-republic", "green-ukraine", "kingdom-of-kurdistan",
+    "persian-socialist-soviet-republic", "siberian-republic",
+    "transcaucasian-democratic-federative-republic", "turkestan-autonomy",
+    "republic-of-alsace-lorraine", "crimean-people-s-republic", "don-republic", "free-territory",
+    "galician-soviet-socialist-republic", "hungarian-soviet-republic", "idel-ural-state",
+    "kuban-people-s-republic", "moldavian-democratic-republic", "soviet-republic-of-naissaar",
+    "north-caucasian-emirate", "republic-of-north-ingria",
+    "mountainous-republic-of-the-northern-caucasus", "republic-of-uhtua")] + [
+    "former-states/free-state-of-fiume", "former-dependent-territories/free-city-of-danzig"]
+
+FRANCOPHONE = ["acadians", "franco-ontarians", "fransaskois", "franco-manitoban",
+               "franco-columbian", "franco-albertans", "franco-yukonnais", "franco-newfoundlander",
+               "franco-tenois", "franco-nunavois"]
 
 
 def main():
     stateless_flags, armed = stateless()
+    sister_records, sister_refs = sister_republics()
     write_data_file("curated.js", "scripts/build_curated.py", [
         {"id": "pre20-former-unrecognized", "name": "Former unrecognized states", "group": "historical",
          "era": "prior-to-twentieth-century", "flags": pre20()},
-        {"id": "boer-republics", "name": "Boer Republics", "group": "historical",
-         "era": "twentieth-century", "flags": [{"ref": r} for r in BOER]},
-        {"id": "pre20-sister-republics", "name": "Revolutionary Sister Republics", "group": "historical",
-         "era": "prior-to-twentieth-century", "flags": sister_republics()},
+        # Merged into historical.js's category of the same id.
+        {"id": "pre20-former-states", "name": "Former states", "group": "historical",
+         "era": "prior-to-twentieth-century", "flags": sister_records},
+        # Special Topical Groupings (ids kept from before the re-org so run counts carry over).
+        {"id": "boer-republics", "name": "Boer Republics", "group": "special",
+         "flags": [{"ref": r} for r in BOER]},
+        {"id": "bantustans", "name": "Bantustans", "group": "special",
+         "flags": [{"ref": r} for r in BANTUSTANS]},
+        {"id": "stg-canadian-francophone-communities", "name": "Francophone communities of Canada",
+         "group": "special",
+         "flags": [{"ref": f"canadian-francophone-communities/{s}"} for s in FRANCOPHONE]},
+        {"id": "pre20-sister-republics", "name": "Sister Republics of the French Revolution",
+         "group": "special", "flags": sister_refs},
+        {"id": "post-wwi-ephemera", "name": "Post-WWI and Russian Revolutionary Ephemera",
+         "group": "special", "flags": [{"ref": r} for r in POST_WWI]},
         {"id": "micronations", "name": "Micronations", "group": "non-territorial",
          "flags": micronations()},
         {"id": "stateless-peoples", "name": "Stateless peoples", "group": "non-territorial",
