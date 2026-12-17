@@ -29,6 +29,8 @@
     }
     .review-nav a:hover { border-color: var(--accent); color: var(--accent); }
     .card .big { color: var(--bad); font-weight: 600; }
+    /* Review notes must be readable in full: wrap instead of truncating. */
+    .card .stats { white-space: normal; overflow: visible; text-overflow: unset; line-height: 1.35; }
     .card .missing {
       height: 100%; width: 100%; display: grid; place-items: center;
       color: var(--muted); font-size: 12px; background: var(--bg); border-radius: 4px;
@@ -50,23 +52,45 @@
   </main>
   <script>
     const SETS = [
+      ["bantustans", "Bantustans (self-governing homelands)"],
+      ["post-wwi", "Post-WWI and Russian Revolutionary Ephemera"],
+      ["extras", "Neutral Moresnet, West Florida"],
       ["micronations", "Micronations"],
       ["pre20-unrecognized", "Pre-1900 unrecognized states"],
       ["stateless-peoples", "Stateless peoples"],
       ["sister-republics", "Revolutionary sister republics"],
       ["armed-groups-parties", "Armed groups & parties (staged only)"],
     ];
+    // Sets already reviewed and wired in: whatever isn't live was cut or merged into another entry.
+    const DECIDED = new Set(["micronations", "pre20-unrecognized", "stateless-peoples", "sister-republics"]);
     const size = (b) => b == null ? "" : b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`;
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const meta = (e) => [e.date, e.location, e.region, e.continent, e.states, e.status].filter(Boolean).map(esc).join(" · ");
     (async () => {
       const nav = document.getElementById("nav"), root = document.getElementById("sets");
+      // Load the app's own flag data so candidates that already went live drop out of the grid.
+      window.FLAG_CATEGORIES = [];
+      const html = await fetch("/index.html", { cache: "no-store" }).then((r) => r.text());
+      for (const [, src] of html.matchAll(/src="(data\/[^"]+\.js)"/g)) {
+        await new Promise((ok) => { const t = document.createElement("script"); t.src = `/${src}?${Date.now()}`; t.onload = t.onerror = ok; document.head.appendChild(t); });
+      }
+      const norm = (x) => String(x || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const fileKey = (x) => norm(decodeURIComponent(String(x || "").split("/").pop()).replace(/\.[a-z]+$/i, ""));
+      const liveNames = new Set(), liveFiles = new Set();
+      for (const c of window.FLAG_CATEGORIES) for (const f of c.flags) {
+        if (f.ref) continue;
+        [f.name, ...(f.aliases || [])].forEach((n) => liveNames.add(norm(n)));
+        if (f.image) liveFiles.add(fileKey(f.image));
+      }
+      const live = (e) => liveNames.has(norm(e.name)) || (e.image && liveFiles.has(fileKey(e.image)));
       for (const [id, title] of SETS) {
         let entries;
         try { entries = await fetch(`/data/candidates/${id}.json`, { cache: "no-store" }).then((r) => r.json()); }
         catch { continue; }
-        const shown = entries.filter((e) => e.file && !e.duplicate);
-        const dup = entries.filter((e) => e.duplicate), none = entries.filter((e) => !e.file);
+        const isLive = (e) => e.duplicate || (e.file && live(e));
+        const cut = DECIDED.has(id) ? entries.filter((e) => e.file && !isLive(e) && !e.pending) : [];
+        const shown = entries.filter((e) => e.file && !isLive(e) && !cut.includes(e));
+        const dup = entries.filter(isLive), none = entries.filter((e) => !e.file);
         nav.insertAdjacentHTML("beforeend", `<a href="#${id}">${title} · ${shown.length}</a>`);
         root.insertAdjacentHTML("beforeend", `
           <details class="gallery-node depth-0" id="${id}" open>
@@ -79,9 +103,11 @@
                 <div class="name">${esc(e.name)}</div>
                 <div class="stats">${meta(e)}${e.manual ? " · added by hand" : ""}</div>
                 <div class="stats ${e.bytes > 1e6 ? "big" : ""}">${size(e.bytes)}</div>
+                ${e.proposal ? `<div class="stats" style="font-weight:600;color:${e.proposal.startsWith("keep") ? "#2e7d32" : "#b3261e"}">${esc(e.proposal)}</div>` : ""}
                 ${(e.concerns || []).map((c) => `<div class="stats big" title="${esc(c)}">⚠ ${esc(c)}</div>`).join("")}
               </div>`).join("")}</div>
-            <details class="leftovers"><summary>Already in the app (${dup.length})</summary><p>${dup.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
+            <details class="leftovers"><summary>Already in the app, live (${dup.length})</summary><p>${dup.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
+            ${DECIDED.has(id) ? `<details class="leftovers"><summary>Cut or merged (${cut.length})</summary><p>${cut.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>` : ""}
             <details class="leftovers"><summary>No flag found (${none.length})</summary><p>${none.map((e) => esc(e.name)).join(" · ") || "none"}</p></details>
           </details>`);
       }

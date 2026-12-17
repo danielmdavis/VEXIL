@@ -104,6 +104,8 @@ PRE20_EXTRA = [
      "region": "Africa"},
     {"name": "Republic of Goshen", "file": "Flag of the Republic of Goshen.svg", "date": "1882–1883",
      "region": "Africa"},
+    {"name": "Republic of West Florida", "file": "West Florida Flag.svg", "date": "1810",
+     "region": "North America"},
 ]
 AMERICAS_SOUTH = {"Venezuelan Republic", "United Provinces of New Granada", "Free Province of Guayaquil",
                   "Protectorate of Peru", "State of Buenos Aires", "Republic of Independent Guyana"}
@@ -303,6 +305,51 @@ def sister_republics():
     return sorted(records, key=lambda f: f["name"]), refs
 
 
+# ---------------------------------------------------------------- post-WWI additions
+# 20th-century records staged in data/candidates/post-wwi.json and extras.json, reviewed 2026-12.
+# (name, image, existed, continent, natural-home category, home, sovereign, aliases)
+POSTWWI_NEW = [
+    ("Belarusian Democratic Republic", "Flag_of_Belarus_(1918,_1991–1995).svg", [[1918, 1919]],
+     "Europe", "former-unrecognized", "unrecognized-states", None, ["Belarusian People's Republic"]),
+    ("Democratic Republic of Georgia", "Flag_of_Georgia_(1918–1921,_4-5).svg", [[1918, 1921]],
+     "Asia", "former-states", "sovereign-states", None, []),
+    ("Azerbaijan Democratic Republic", "Flag_of_the_Democratic_Republic_of_Azerbaijan_(1918).svg",
+     [[1918, 1920]], "Asia", "former-states", "sovereign-states", None, []),
+    ("Bukharan People's Soviet Republic", "Flag_of_the_Bukharan_People's_Soviet_Republic.svg",
+     [[1920, 1924]], "Asia", "former-states", "sovereign-states", None, []),
+    ("Khorezm People's Soviet Republic", "Flag_of_Khiva_1920-1923.svg", [[1920, 1924]],
+     "Asia", "former-states", "sovereign-states", None, []),
+    ("Republic of Central Lithuania", "Flag_of_Central_Lithuania_1920.svg", [[1920, 1922]],
+     "Europe", "former-unrecognized", "unrecognized-states", None, ["Central Lithuania"]),
+    ("Rhenish Republic", "Flag_of_the_Rhenish_Republic.svg", [[1923, 1924]],
+     "Europe", "former-unrecognized", "unrecognized-states", None, []),
+    ("Commune of the Working People of Estonia", "Flag_of_the_Estonian_Workers'_Commune_(1918-1919).svg",
+     [[1918, 1919]], "Europe", "former-unrecognized", "unrecognized-states", None,
+     ["Estonian Workers' Commune"]),
+    ("Free State of Bottleneck", "Flag_of_the_Free_State_of_Bottleneck.svg", [[1919, 1923]],
+     "Europe", "former-unrecognized", "unrecognized-states", None, []),
+    ("Memel Territory", "Flag_of_the_Klaipėda_Region.svg", [[1920, 1923]],
+     "Europe", "former-dependent-territories", "dependent-territories", "Allied Powers",
+     ["Klaipėda Region", "Memelland"]),
+    ("Territory of the Saar Basin", "Flag_of_Saar_1920-1935.svg", [[1920, 1935]],
+     "Europe", "former-dependent-territories", "dependent-territories", "League of Nations",
+     ["Saar Basin"]),
+    ("Neutral Moresnet", "Flag_of_Moresnet.svg", [[1816, 1920]],
+     "Europe", "former-dependent-territories", "dependent-territories", "Prussia and Belgium", []),
+]
+
+
+def postwwi_new():
+    """{category id: [records]} for the natural homes, plus refs for the Post-WWI STG."""
+    by_cat = {}
+    for name, f, existed, continent, cat, home, sovereign, aliases in POSTWWI_NEW:
+        by_cat.setdefault(cat, []).append(flag(name, [(img("historical", f), "")], aliases=aliases,
+                                                continent=continent, existed=existed, home=home,
+                                                sovereign=sovereign))
+    refs = [f"{cat}/{slug(name)}" for name, _, _, _, cat, *_ in POSTWWI_NEW]
+    return by_cat, refs
+
+
 # ---------------------------------------------------------------- other STG lists
 # Special Topical Groupings: flat themed lists of records that live in their natural homes.
 
@@ -328,12 +375,18 @@ FRANCOPHONE = ["acadians", "franco-ontarians", "fransaskois", "franco-manitoban"
 def main():
     stateless_flags, armed = stateless()
     sister_records, sister_refs = sister_republics()
+    new20, new20_refs = postwwi_new()
+    names20 = {"former-states": "Former states", "former-unrecognized": "Former unrecognized states",
+               "former-dependent-territories": "Former dependent territories"}
     write_data_file("curated.js", "scripts/build_curated.py", [
         {"id": "pre20-former-unrecognized", "name": "Former unrecognized states", "group": "historical",
          "era": "prior-to-twentieth-century", "flags": pre20()},
         # Merged into historical.js's category of the same id.
         {"id": "pre20-former-states", "name": "Former states", "group": "historical",
          "era": "prior-to-twentieth-century", "flags": sister_records},
+        # Merged into historical.js's 20th-century categories of the same ids.
+        *[{"id": cat, "name": names20[cat], "group": "historical", "era": "twentieth-century",
+           "flags": sorted(recs, key=lambda f: f["name"])} for cat, recs in new20.items()],
         # Special Topical Groupings (ids kept from before the re-org so run counts carry over).
         {"id": "boer-republics", "name": "Boer Republics", "group": "special",
          "flags": [{"ref": r} for r in BOER]},
@@ -345,7 +398,7 @@ def main():
         {"id": "pre20-sister-republics", "name": "Sister Republics of the French Revolution",
          "group": "special", "flags": sister_refs},
         {"id": "post-wwi-ephemera", "name": "Post-WWI and Russian Revolutionary Ephemera",
-         "group": "special", "flags": [{"ref": r} for r in POST_WWI]},
+         "group": "special", "flags": [{"ref": r} for r in POST_WWI + new20_refs]},
         {"id": "micronations", "name": "Micronations", "group": "non-territorial",
          "flags": micronations()},
         {"id": "stateless-peoples", "name": "Stateless peoples", "group": "non-territorial",

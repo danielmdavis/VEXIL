@@ -793,9 +793,16 @@
     "date": "1440–1826",
     "region": "Europe",
     "now": "Italy",
-    "file": null,
+    "file": "Flag_of_the_Republic_of_Cospaia.svg",
     "duplicate": false,
-    "concerns": []
+    "concerns": [
+      "drawn by Claude from Breschi/FOTW description (diagonal black/white, four white tails); no period source survives"
+    ],
+    "image": "images/historical/Flag_of_the_Republic_of_Cospaia.svg",
+    "manual": true,
+    "pending": true,
+    "bytes": 448,
+    "proposal": "keep → pre-1900 Former unrecognized states · Europe"
   },
   {
     "name": "Kingdom of Croatia",
