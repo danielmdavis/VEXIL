@@ -3,26 +3,49 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.join(__dirname, "..", "..");
-// On Vercel the deploy FS is read-only; keep mutable account data under /tmp.
-const DATA_ROOT = process.env.VERCEL
-  ? path.join("/tmp", "vexil-data")
-  : path.join(ROOT, "data");
-const USERS_FILE = path.join(DATA_ROOT, "users.json");
-const PROGRESS_DIR = path.join(DATA_ROOT, "user-progress");
-const LEGACY_PROGRESS = path.join(ROOT, "data", "progress.json");
-// Shipped with the deploy so ddavis progress/aliases survive Vercel cold starts.
-const SEED_PROGRESS = path.join(ROOT, "data", "seed", "ddavis-progress.json");
+// Local dev keeps accounts in files; on Vercel they live in Upstash Redis.
+const USERS_FILE = path.join(ROOT, "data", "users.json");
+const PROGRESS_DIR = path.join(ROOT, "data", "user-progress");
 
 const SEED_USER = "ddavis";
-const SEED_PASS = "REDACTED";
 const COOKIE_NAME = "vexil_session";
 const SESSION_DAYS = 30;
 
-function sessionSecret() {
-  return Buffer.from(
-    process.env.VEXIL_SESSION_SECRET || "vexil-local-dev-secret-change-me",
-    "utf8"
-  );
+const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const useRedis = !!(REDIS_URL && REDIS_TOKEN);
+
+async function redis(...command) {
+  const r = await fetch(REDIS_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${REDIS_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify(command),
+  });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok || body.error) throw new Error(`redis ${command[0]}: ${body.error || r.status}`);
+  return body.result;
+}
+
+function requireStore() {
+  // Without Redis, Vercel would write to a temp folder that is wiped on restart.
+  if (process.env.VERCEL && !useRedis) throw new Error("account store is not configured");
+}
+
+const userKey = (name) => `vexil:user:${String(name).toLowerCase()}`;
+const progressKey = (name) => `vexil:progress:${String(name).toLowerCase()}`;
+
+let cachedSecret = null;
+async function sessionSecret() {
+  if (cachedSecret) return cachedSecret;
+  let secret = process.env.VEXIL_SESSION_SECRET;
+  if (!secret && useRedis) {
+    // Generated once and kept in the store, so no secret lives in the code.
+    await redis("SET", "vexil:session-secret", crypto.randomBytes(32).toString("hex"), "NX");
+    secret = await redis("GET", "vexil:session-secret");
+  }
+  requireStore();
+  cachedSecret = Buffer.from(secret || "vexil-local-dev-secret", "utf8");
+  return cachedSecret;
 }
 
 function now() {
@@ -150,19 +173,52 @@ function b64urlDecode(s) {
   return Buffer.from(s.replace(/-/g, "+").replace(/_/g, "/") + pad, "base64");
 }
 
-function loadUsers() {
+function readJson(file) {
   try {
-    if (fs.existsSync(USERS_FILE)) {
-      const data = JSON.parse(fs.readFileSync(USERS_FILE, "utf8"));
-      if (data && typeof data === "object" && data.users) return data;
-    }
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf8"));
   } catch {}
-  return { users: {} };
+  return null;
 }
 
-function saveUsers(data) {
-  fs.mkdirSync(path.dirname(USERS_FILE), { recursive: true });
-  fs.writeFileSync(USERS_FILE, JSON.stringify(data, null, 2) + "\n", "utf8");
+function writeJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+}
+
+function loadUsersFile() {
+  const data = readJson(USERS_FILE);
+  return data && typeof data === "object" && data.users ? data : { users: {} };
+}
+
+// Looks a user up case-insensitively; returns the stored record or null.
+async function getUser(name) {
+  requireStore();
+  if (!name) return null;
+  if (useRedis) {
+    const raw = await redis("GET", userKey(name));
+    return raw ? JSON.parse(raw) : null;
+  }
+  const users = loadUsersFile().users;
+  const key = Object.keys(users).find((k) => k.toLowerCase() === String(name).toLowerCase());
+  return key ? { ...users[key], username: users[key].username || key } : null;
+}
+
+// Saves a user record. With onlyIfNew, returns false if the name is taken.
+async function putUser(user, { onlyIfNew = false } = {}) {
+  requireStore();
+  if (useRedis) {
+    const args = ["SET", userKey(user.username), JSON.stringify(user)];
+    if (onlyIfNew) args.push("NX");
+    return (await redis(...args)) === "OK";
+  }
+  const data = loadUsersFile();
+  const taken = Object.keys(data.users).find(
+    (k) => k.toLowerCase() === user.username.toLowerCase()
+  );
+  if (taken && onlyIfNew) return false;
+  data.users[taken || user.username] = user;
+  writeJson(USERS_FILE, data);
+  return true;
 }
 
 function progressPath(username) {
@@ -180,105 +236,46 @@ function parseProgress(data) {
   return out;
 }
 
-function readProgressFile(file) {
-  try {
-    if (!fs.existsSync(file)) return null;
-    return parseProgress(JSON.parse(fs.readFileSync(file, "utf8")));
-  } catch {
-    return null;
+async function loadProgress(username) {
+  requireStore();
+  if (useRedis) {
+    const raw = await redis("GET", progressKey(username));
+    return parseProgress(raw ? JSON.parse(raw) : null);
   }
+  return parseProgress(readJson(progressPath(username)));
 }
 
-function seedProgressFor(username) {
-  if (String(username).toLowerCase() !== SEED_USER.toLowerCase()) return null;
-  return readProgressFile(SEED_PROGRESS);
-}
-
-function loadProgress(username) {
-  const file = progressPath(username);
-  const existing = readProgressFile(file);
-  if (existing) return existing;
-  const seeded = seedProgressFor(username);
-  if (seeded) {
-    try {
-      fs.mkdirSync(PROGRESS_DIR, { recursive: true });
-      fs.writeFileSync(file, JSON.stringify(seeded, null, 2) + "\n", "utf8");
-    } catch {}
-    return seeded;
-  }
-  return emptyStore();
-}
-
-function saveProgress(username, data) {
-  const out = emptyStore();
-  for (const k of Object.keys(out)) {
-    if (data[k] && typeof data[k] === "object") out[k] = data[k];
-  }
-  if (data.omnia && typeof data.omnia === "object") out.omnia = data.omnia;
-  fs.mkdirSync(PROGRESS_DIR, { recursive: true });
-  fs.writeFileSync(progressPath(username), JSON.stringify(out, null, 2) + "\n", "utf8");
-}
-
-function ensureSeedUser() {
-  const data = loadUsers();
-  if (data.users[SEED_USER]) {
-    data.users[SEED_USER].admin = true;
-    saveUsers(data);
+async function saveProgress(username, data) {
+  requireStore();
+  const out = parseProgress(data);
+  if (useRedis) {
+    await redis("SET", progressKey(username), JSON.stringify(out));
     return;
   }
-  const { salt, digest } = hashPassword(SEED_PASS);
-  data.users[SEED_USER] = {
-    username: SEED_USER,
-    salt,
-    passwordHash: digest,
-    email: "",
-    createdAt: now(),
-    admin: true,
-  };
-  saveUsers(data);
-  const p = progressPath(SEED_USER);
-  if (fs.existsSync(p)) return;
-  const seeded = seedProgressFor(SEED_USER);
-  if (seeded) {
-    try {
-      fs.mkdirSync(PROGRESS_DIR, { recursive: true });
-      fs.writeFileSync(p, JSON.stringify(seeded, null, 2) + "\n", "utf8");
-    } catch {}
-    return;
-  }
-  if (fs.existsSync(LEGACY_PROGRESS)) {
-    try {
-      const legacy = JSON.parse(fs.readFileSync(LEGACY_PROGRESS, "utf8"));
-      if (legacy && typeof legacy === "object") {
-        fs.mkdirSync(PROGRESS_DIR, { recursive: true });
-        fs.writeFileSync(p, JSON.stringify(legacy, null, 2) + "\n", "utf8");
-      }
-    } catch {}
-  }
+  writeJson(progressPath(username), out);
 }
 
-function signSession(username) {
+async function signSession(username) {
   const payload = Buffer.from(
     JSON.stringify({ u: username, e: now() + SESSION_DAYS * 86400 }),
     "utf8"
   );
-  const sig = crypto.createHmac("sha256", sessionSecret()).update(payload).digest();
+  const sig = crypto.createHmac("sha256", await sessionSecret()).update(payload).digest();
   return `${b64url(payload)}.${b64url(sig)}`;
 }
 
-function verifySession(token) {
+async function verifySession(token) {
   if (!token || !token.includes(".")) return null;
   try {
     const [payloadB64, sigB64] = token.split(".");
     const payload = b64urlDecode(payloadB64);
     const sig = b64urlDecode(sigB64);
-    const expect = crypto.createHmac("sha256", sessionSecret()).update(payload).digest();
+    const expect = crypto.createHmac("sha256", await sessionSecret()).update(payload).digest();
     if (!crypto.timingSafeEqual(sig, expect)) return null;
     const data = JSON.parse(payload.toString("utf8"));
     if (!data || data.e < now()) return null;
-    const users = loadUsers().users;
-    if (!users[data.u]) return null;
-    return data.u;
+    const user = await getUser(data.u);
+    return user ? user.username : null;
   } catch {
     return null;
   }
@@ -306,8 +303,7 @@ function sessionCookie(token) {
   return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
 }
 
-function currentUser(req) {
-  ensureSeedUser();
+async function currentUser(req) {
   const cookies = parseCookies(req.headers.cookie || req.headers.Cookie);
   return verifySession(cookies[COOKIE_NAME]);
 }
@@ -353,11 +349,10 @@ module.exports = {
   accountStats,
   hashPassword,
   verifyPassword,
-  loadUsers,
-  saveUsers,
+  getUser,
+  putUser,
   loadProgress,
   saveProgress,
-  ensureSeedUser,
   signSession,
   currentUser,
   sessionCookie,

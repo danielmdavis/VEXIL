@@ -41,7 +41,8 @@ SESSION_DAYS = 30
 COOKIE_NAME = "vexil_session"
 
 SEED_USER = "ddavis"
-SEED_PASS = "REDACTED"
+# Set VEXIL_SEED_PASS to create the ddavis account; without it the account is not seeded.
+SEED_PASS = __import__("os").environ.get("VEXIL_SEED_PASS", "")
 
 
 def _now() -> int:
@@ -279,6 +280,8 @@ def _ensure_seed_user() -> None:
     if SEED_USER in users:
         users[SEED_USER]["admin"] = True
         _save_users(data)
+        return
+    if not SEED_PASS:
         return
     salt, digest = _hash_password(SEED_PASS)
     users[SEED_USER] = {

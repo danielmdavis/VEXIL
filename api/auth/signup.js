@@ -1,8 +1,6 @@
 const {
   SEED_USER,
-  ensureSeedUser,
-  loadUsers,
-  saveUsers,
+  putUser,
   saveProgress,
   emptyStore,
   accountStats,
@@ -20,7 +18,6 @@ module.exports = async (req, res) => {
     sendJson(res, 405, { error: "method not allowed" });
     return;
   }
-  ensureSeedUser();
   let data;
   try {
     data = await readBody(req);
@@ -43,13 +40,8 @@ module.exports = async (req, res) => {
     sendJson(res, 400, { error: "password must be at least 6 characters" });
     return;
   }
-  const usersData = loadUsers();
-  if (Object.keys(usersData.users).some((u) => u.toLowerCase() === username.toLowerCase())) {
-    sendJson(res, 409, { error: "username taken" });
-    return;
-  }
   const { salt, digest } = hashPassword(password);
-  usersData.users[username] = {
+  const user = {
     username,
     salt,
     passwordHash: digest,
@@ -57,17 +49,20 @@ module.exports = async (req, res) => {
     createdAt: now(),
     admin: username.toLowerCase() === SEED_USER.toLowerCase(),
   };
-  saveUsers(usersData);
-  saveProgress(username, emptyStore());
+  if (!(await putUser(user, { onlyIfNew: true }))) {
+    sendJson(res, 409, { error: "username taken" });
+    return;
+  }
+  await saveProgress(username, emptyStore());
   sendJson(
     res,
     201,
     {
       username,
-      createdAt: usersData.users[username].createdAt,
-      admin: !!usersData.users[username].admin,
+      createdAt: user.createdAt,
+      admin: !!user.admin,
       ...accountStats(emptyStore()),
     },
-    sessionCookie(signSession(username))
+    sessionCookie(await signSession(username))
   );
 };

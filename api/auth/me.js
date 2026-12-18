@@ -1,25 +1,17 @@
-const {
-  ensureSeedUser,
-  currentUser,
-  loadUsers,
-  loadProgress,
-  accountStats,
-  sendJson,
-} = require("../_lib/store");
+const { currentUser, getUser, loadProgress, accountStats, sendJson } = require("../_lib/store");
 
-module.exports = (req, res) => {
+module.exports = async (req, res) => {
   if (req.method !== "GET") {
     sendJson(res, 405, { error: "method not allowed" });
     return;
   }
-  ensureSeedUser();
-  const username = currentUser(req);
+  const username = await currentUser(req);
   if (!username) {
     sendJson(res, 401, { error: "not signed in" });
     return;
   }
-  const user = loadUsers().users[username];
-  const store = loadProgress(username);
+  const user = await getUser(username);
+  const store = await loadProgress(username);
   sendJson(res, 200, {
     username,
     email: user.email || "",
