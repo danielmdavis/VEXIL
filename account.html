@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account · VEXIL</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <script>
+    (function () {
+      var t = "";
+      try { t = sessionStorage.getItem("vexil-theme") || ""; } catch (e) {}
+      if (t === "brutal" || t === "glitch") t = "bolshevik";
+      if (t === "chrome") t = "dream";
+      if (t && /^[a-z-]+$/.test(t)) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <header>
+    <div class="brand">
+      <h1><button type="button" id="logo-btn" class="logo-btn" aria-haspopup="true"
+              aria-expanded="false" aria-controls="theme-menu" title="Style">VEXIL</button></h1>
+      <span id="theme-label" class="theme-label" hidden></span>
+      <div id="theme-menu" class="theme-menu" role="menu" aria-label="Style">
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="" aria-label="Default style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="acid" aria-label="Acid style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="dream" aria-label="Dream style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="bolshevik" aria-label="Bolshevik style"><span>VEXIL</span></button>
+        <button type="button" role="menuitemradio" class="logo-opt" data-theme-option="midnight" aria-label="Midnight style"><span>VEXIL</span></button>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html" class="tab">Quiz</a>
+      <a href="index.html#gallery" class="tab">Gallery</a>
+      <a href="account.html" class="tab active" id="auth-nav">Account</a>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card account-card" aria-labelledby="account-title">
+      <h1 id="account-title">Account</h1>
+      <div class="account-stack">
+        <div class="account-row">
+          <span class="account-label">Username</span>
+          <span id="account-username" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Date joined</span>
+          <span id="account-joined" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Correct flags (unique)</span>
+          <span id="account-correct-unique" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Correct flags (total)</span>
+          <span id="account-correct-total" class="account-value">…</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Favorite category</span>
+          <span id="account-favorite" class="account-value">…</span>
+        </div>
+        <div class="account-actions">
+          <button type="button" id="account-reset" class="account-reset">Reset my stats</button>
+          <button type="button" id="account-logout" class="account-logout">Log out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer auth-footer">
+    <p>
+      © 2026 Daniel Davis. All rights reserved.
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="about.html" class="footer-about">About</a>
+    </p>
+  </footer>
+
+  <div id="account-confirm" class="account-confirm hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="account-confirm-card">
+      <h2 id="confirm-title">Reset my stats?</h2>
+      <p>This erases all learning progress and flag statistics without altering any aliases. This cannot be undone.</p>
+      <div class="account-confirm-actions">
+        <button type="button" id="confirm-cancel">Cancel</button>
+        <button type="button" id="confirm-ok" class="account-confirm-danger">Reset my stats</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth-client.js"></script>
+  <script src="live.js"></script>
+  <script>
+    (function () {
+      VexilAuth.applyThemeFromSession();
+      VexilAuth.bindThemeMenu();
+      var STORE_KEY = "flag-practice-v1";
+      var usernameEl = document.getElementById("account-username");
+      var joinedEl = document.getElementById("account-joined");
+      var uniqueEl = document.getElementById("account-correct-unique");
+      var totalEl = document.getElementById("account-correct-total");
+      var favoriteEl = document.getElementById("account-favorite");
+      var resetBtn = document.getElementById("account-reset");
+      var logoutBtn = document.getElementById("account-logout");
+      var confirmEl = document.getElementById("account-confirm");
+      var confirmCancel = document.getElementById("confirm-cancel");
+      var confirmOk = document.getElementById("confirm-ok");
+      function showConfirm(open) {
+        confirmEl.classList.toggle("hidden", !open);
+        confirmEl.setAttribute("aria-hidden", open ? "false" : "true");
+      }
+
+      function emptyStore() {
+        return {
+          aliases: {}, history: {}, removedAliases: {},
+          status: {}, categoryStatus: {}, statusAt: {}, categoryStatusAt: {},
+          categoryRuns: {},
+        };
+      }
+
+      function clearLocalStats() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+          var next = emptyStore();
+          next.aliases = raw.aliases || {};
+          next.removedAliases = raw.removedAliases || raw.removedAlts || {};
+          localStorage.setItem(STORE_KEY, JSON.stringify(next));
+        } catch {}
+      }
+
+      function renderFavorite(me) {
+        var fav = me && me.favoriteCategory;
+        if (!fav && me && Array.isArray(me.favoriteCategories) && me.favoriteCategories[0]) {
+          fav = me.favoriteCategories[0];
+        }
+        favoriteEl.textContent = fav && fav.name ? fav.name : "—";
+      }
+
+      var none = function () {};
+      var host = {
+        send: function (event) { return VexilLive.ask(event, host); },
+        onReply: VexilLive.onReply,
+        setTheme: function (name) {
+          try { sessionStorage.setItem("vexil-theme", name); } catch (e) {}
+          VexilAuth.applyThemeFromSession();
+        },
+        placed: function () { return false; },
+        toast: none, render: none, clear: none, dropCard: none,
+      };
+
+      function fill(me) {
+        usernameEl.textContent = me.username;
+        joinedEl.textContent = VexilAuth.formatJoined(me.createdAt);
+        var unique = me.flagsCorrectUnique != null ? me.flagsCorrectUnique : me.flagsCorrect;
+        uniqueEl.textContent = String(unique != null ? unique : 0);
+        totalEl.textContent = String(me.flagsCorrectTotal != null ? me.flagsCorrectTotal : 0);
+        renderFavorite(me);
+      }
+
+      VexilAuth.fetchMe().then(function (me) {
+        if (!me) {
+          location.replace("auth.html");
+          return;
+        }
+        fill(me);
+        VexilLive.ask({ t: "hi" }, host);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        showConfirm(true);
+      });
+      confirmCancel.addEventListener("click", function () {
+        showConfirm(false);
+      });
+      confirmEl.addEventListener("click", function (e) {
+        if (e.target === confirmEl) showConfirm(false);
+      });
+      confirmOk.addEventListener("click", async function () {
+        confirmOk.disabled = true;
+        try {
+          var reset = await VexilAuth.resetStats();
+          clearLocalStats();
+          uniqueEl.textContent = "0";
+          totalEl.textContent = "0";
+          renderFavorite(reset || {});
+          showConfirm(false);
+        } catch (ex) {
+          alert(ex.message || "Reset failed");
+        } finally {
+          confirmOk.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener("click", async function () {
+        logoutBtn.disabled = true;
+        await VexilAuth.logout();
+        // Drop account-scoped aliases from this browser so they don't leak to guests.
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+          raw.aliases = {};
+          raw.removedAliases = {};
+          localStorage.setItem(STORE_KEY, JSON.stringify(raw));
+        } catch (e) {}
+        location.href = "auth.html";
+      });
+    })();
+  </script>
+</body>
+</html>

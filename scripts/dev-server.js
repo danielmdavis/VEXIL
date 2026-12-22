@@ -20,7 +20,7 @@ const TYPES = {
 };
 
 // Never serve these, mirroring what a deploy wouldn't expose.
-const BLOCKED = /(^|\/)(\.[^/]*|api|node_modules)(\/|$)/;
+const BLOCKED = /(^|\/)(\.[^/]*|api|node_modules|private|scripts|data\/local-state|data\/users\.json|data\/user-progress)(\/|$)/;
 
 function inside(p) {
   const rel = path.relative(ROOT, p);
@@ -79,6 +79,12 @@ http.createServer(async (req, res) => {
 
   const file = !BLOCKED.test(urlPath.slice(1)) && fileFor(urlPath);
   if (!file) {
+    // Same as the rewrite in vercel.json.
+    const page = /^\/([a-z0-9-]+)$/.exec(urlPath);
+    if (page) {
+      req.url = `/api/page?p=${page[1]}`;
+      return handleApi(req, res, "/api/page");
+    }
     const notFound = path.join(ROOT, "404.html");
     res.writeHead(404, { "Content-Type": TYPES[".html"] });
     res.end(fs.existsSync(notFound) ? fs.readFileSync(notFound) : "Not found");

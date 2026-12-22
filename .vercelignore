@@ -1,3 +1,6 @@
 # Local review / staging only: not part of the site.
 review/
 data/candidates/
+private/
+scripts/
+data/local-state/
