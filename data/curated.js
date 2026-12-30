@@ -1259,9 +1259,6 @@
       "ref": "pride/agender"
     },
     {
-      "ref": "pride/american-pride"
-    },
-    {
       "ref": "pride/aroace"
     },
     {
@@ -1281,12 +1278,6 @@
     },
     {
       "ref": "pride/black-trans"
-    },
-    {
-      "ref": "pride/brazilian-pride"
-    },
-    {
-      "ref": "pride/canadian-pride"
     },
     {
       "ref": "pride/demiboy"
@@ -1367,9 +1358,6 @@
       "ref": "pride/philadelphia-pride"
     },
     {
-      "ref": "pride/pink-union-jack"
-    },
-    {
       "ref": "pride/polyamory"
     },
     {
@@ -1401,9 +1389,6 @@
     },
     {
       "ref": "pride/sapphic"
-    },
-    {
-      "ref": "pride/sapporo-pride"
     },
     {
       "ref": "pride/sego-belonging"
@@ -2100,11 +2085,6 @@
       "section": "Gender"
     },
     {
-      "name": "American Pride",
-      "image": "images/pride/United_States_Gay_Pride_flag.svg",
-      "section": "National & local"
-    },
-    {
       "name": "Aroace",
       "aliases": [
         "Aromantic Asexual"
@@ -2144,16 +2124,6 @@
       "name": "Black Trans",
       "image": "images/pride/Black_trans_flag.svg",
       "section": "Gender"
-    },
-    {
-      "name": "Brazilian Pride",
-      "image": "images/pride/Brazil_Gay_flag.svg",
-      "section": "National & local"
-    },
-    {
-      "name": "Canadian Pride",
-      "image": "images/pride/Canada_Pride_flag.svg",
-      "section": "National & local"
     },
     {
       "name": "Demiboy",
@@ -2314,14 +2284,6 @@
       ]
     },
     {
-      "name": "Pink Union Jack",
-      "aliases": [
-        "Pink Jack"
-      ],
-      "image": "images/pride/Gay_Pride_flag_of_the_United_Kingdom_(1-2).svg",
-      "section": "National & local"
-    },
-    {
       "name": "Polyamory",
       "aliases": [
         "Polyamorous"
@@ -2401,11 +2363,6 @@
       "name": "Sapphic",
       "image": "images/pride/Sapphic_Flag_alternate_with_violet.svg",
       "section": "Orientation"
-    },
-    {
-      "name": "Sapporo Pride",
-      "image": "images/pride/Rainbow_Flag_with_white_triangle.svg",
-      "section": "National & local"
     },
     {
       "name": "Sego Belonging",

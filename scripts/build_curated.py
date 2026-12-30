@@ -399,12 +399,8 @@ PRIDE_NAME = {
     "Rubber": ("Rubber", ["Latex"]),
     "Straight Ally": ("Straight Ally", ["Ally"]),
     "South Africa": ("South African Pride", []),
-    "United States": ("American Pride", []),
-    "Canada": ("Canadian Pride", []),
-    "Brazil": ("Brazilian Pride", []),
     "Philadelphia": ("Philadelphia Pride", []),
     "Queer People of Color": ("Queer People of Color", ["QPOC"]),
-    "Pink Union Jack": ("Pink Union Jack", ["Pink Jack"]),
 }
 CORAL_SEA = "gay-and-lesbian-kingdom-of-the-coral-sea-islands"
 

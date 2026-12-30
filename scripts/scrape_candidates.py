@@ -271,7 +271,7 @@ def manual(rows):
 
 # Pride flags (Wikipedia "List of pride flags" + "Pride flag"). Threshold: documented real-world use,
 # User's bar (2026-12-30): one real-world sighting, OR on the Human Rights Campaign's list, OR adopted
-# by an institution/organisation.
+# by an institution/organisation. "<country> + gay" mash-ups are cut unless a real body adopted them.
 # (name, file, year, section, verdict, evidence)
 PRIDE = [
     ("Gilbert Baker", "Gay flag 8.svg", "1978", "Umbrella", "keep", "flown at San Francisco Gay Freedom Day 1978"),
@@ -309,14 +309,14 @@ PRIDE = [
     ("Straight Ally", "Straight Ally flag.svg", "", "Community", "keep", "HRC list"),
     ("South Africa", "Gay Flag of South Africa.svg", "2010", "National & local", "keep", "registered at the Bureau of Heraldry 2012"),
     ("Pride of Africa", "Pride-of-Africa-Flag.png", "2019", "National & local", "keep", "Johannesburg 2019; HRC list"),
-    ("Poland", "Gay Pride Flag of Poland.svg", "2018", "National & local", "fails", "a different design was flown (white eagle on a full rainbow); find that file instead"),
-    ("United States", "United States Gay Pride flag.svg", "", "National & local", "keep", "Seattle 2010, 2014, Dallas 2008"),
-    ("Pink Union Jack", "Gay Pride flag of the United Kingdom (1-2).svg", "2006", "National & local", "keep", "London, Leeds, Brighton 2006-2014"),
+    ("Poland", "Gay Pride Flag of Poland.svg", "2018", "National & local", "cut", "no sighting of this design"),
+    ("United States", "United States Gay Pride flag.svg", "", "National & local", "cut", "Seattle 2010, 2014, Dallas 2008"),
+    ("Pink Union Jack", "Gay Pride flag of the United Kingdom (1-2).svg", "2006", "National & local", "cut", "London, Leeds, Brighton 2006-2014"),
     ("Sego Belonging", "Flag of Salt Lake City - Belonging flag.svg", "2025", "National & local", "keep", "official Salt Lake City flag"),
     ("Sego Visibility", "Flag of Salt Lake City - Visibility flag.svg", "2025", "National & local", "keep", "official Salt Lake City flag"),
     ("Femboy", "Femboy flag.svg", "", "Gender", "keep", "carried at Budapest and Leicester 2026"),
     ("Rainbow Gadsden", "Rainbow Gadsden flag.svg", "", "National & local", "keep", "Columbus, Ohio 2013"),
-    ("Sapporo Pride", "Rainbow Flag with white triangle.svg", "", "National & local", "keep", "Osaka 2006; Sapporo 2008, 2018, 2019"),
+    ("Sapporo Pride", "Rainbow Flag with white triangle.svg", "", "National & local", "cut", "Osaka 2006; Sapporo 2008, 2018, 2019"),
     # Drawn here from the published design (stripes 3:1:1:1:3); Commons only has a JPG of it.
     ("Multisexual", "Multisexual flag.svg", "2015", "Orientation", "keep", "Tel Aviv 2018"),
     ("Omnisexual", "Omnisexuality flag.svg", "2015", "Orientation", "keep", "hung in Leadenhall Market, London 2021"),
@@ -331,15 +331,16 @@ PRIDE = [
     ("Queer People of Color", "LGBT Gay Trans Pride BLM Fist Flag.png", "2019", "Umbrella", "keep", "San Francisco 2019; HRC list"),
     ("Victory over AIDS", "Victory over AIDS Flag.svg", "", "Umbrella", "keep", "Portland 2009"),
     ("Pony", "Pony Pride Flag.svg", "2007", "Community", "keep", "Florida contest 2007"),
-    ("Canada", "Canada Pride flag.svg", "", "National & local", "keep", "Montreal and Toronto, by 2004"),
-    ("Brazil", "Brazil Gay flag.svg", "", "National & local", "keep", "Brasilia 2013, NYC 2025"),
+    ("Canada", "Canada Pride flag.svg", "", "National & local", "cut", "Montreal and Toronto, by 2004"),
+    ("Brazil", "Brazil Gay flag.svg", "", "National & local", "cut", "Brasilia 2013, NYC 2025"),
     ("Israel", "Rainbow Israel.svg", "", "National & local", "keep", "San Francisco Pride 2009 and 2010 (merged into Jewish)"),
     ("Jewish", "Jewish Gay Pride Flag.svg", "", "National & local", "keep", "Jerusalem 2009, NYC Pride 2010"),
 ]
 
 
 def pride():
-    return [{"name": n, "file": f, "date": y, "region": sec, "proposal": f"{v}: {why}"}
+    return [{"name": n, "file": f, "date": y, "region": sec, "proposal": f"{v}: {why}",
+             **({"decided": "cut"} if v == "cut" else {})}
             for n, f, y, sec, v, why in PRIDE]
 
 
