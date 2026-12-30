@@ -698,6 +698,7 @@ html.desktop-gate #desktop-gate {
   gap: 0;
 }
 #mobile-gate p {
+  text-align: left;
   max-width: 18rem;
   margin-bottom: 3.1em;
   text-wrap: pretty;
@@ -1638,3 +1639,71 @@ body.about-page::before,
   filter: drop-shadow(0 0 6px #8b5cff99);
 }
 .logo-opt[data-theme-option="midnight"]::after { background: linear-gradient(90deg, #29e3ff, #8b5cff, #ff4fd8); }
+
+/* ---- Phones and tablets ---- */
+.guess-row { display: contents; }
+html:not(.touch) .touch-only { display: none; }
+
+html.touch .guess-row { display: flex; gap: 8px; }
+html.touch .guess-row #guess { flex: 1; min-width: 0; }
+html.touch #show-btn { flex: none; min-width: 72px; }
+html.touch #quiz-card .keys { display: none; }
+html.touch #feedback:empty { display: none; }
+#suggestions { height: 188px; overflow-y: auto; overscroll-behavior: contain; }
+.suggestion {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 4px;
+  text-align: left;
+}
+#touch-actions { display: flex; flex-direction: column; gap: 8px; }
+#touch-actions button { min-height: 48px; overflow-wrap: anywhere; }
+html.touch #reveal-answer, html.touch #reveal-guess { white-space: normal; }
+
+/* Bigger targets for thumbs. */
+html.touch :is(.btn-row button, .tab, select, #gallery-fold-btn, #gallery-search) { min-height: 44px; }
+html.touch :is(.option, .tree-row, .tree-row label) { min-height: 40px; }
+html.touch .tree-row label { flex: 1; }
+html.touch :is(.option, .tree-row) input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
+html.touch .caret { width: 32px; min-height: 40px; font-size: 18px; }
+html.touch .gallery-node > summary { padding: 10px 0; }
+html.touch .gallery-node > summary .run-category { opacity: 1; padding: 6px 0; }
+html.touch .alias button { padding: 4px 8px; font-size: 16px; }
+
+/* With the keyboard up, the flag, answer box and suggestions share what is left. */
+html.keyboard-open:has(#view-quiz:not(.hidden) #quiz-card:not(.hidden)) {
+  & header, & #quiz-nav { display: none; }
+  & main { height: var(--visible-height); flex: none; padding: 8px 12px; }
+  & #view-quiz { height: 100%; display: flex; flex-direction: column; }
+  & .quiz-controls { margin-bottom: 6px; justify-content: center; font-size: 14px; }
+  & #quiz-card { flex: 1; min-height: 0; width: 100%; gap: 8px; }
+  & .flag-frame { flex: 1 1 0; height: auto; min-height: 90px; padding: 8px; gap: 4px; }
+  & #guess { font-size: 18px; padding: 9px 12px; }
+  & #suggestions { height: 140px; flex: none; }
+}
+
+@media (max-width: 600px) {
+  header { padding: 10px 14px; gap: 10px; }
+  header h1 { font-size: 21px; }
+  nav { gap: 6px; }
+  nav > .tab, nav a.tab { padding: 6px 10px; font-size: 15px; white-space: nowrap; }
+  .theme-label { display: none; }
+  .theme-menu {
+    left: 0;
+    top: calc(100% + 12px);
+    flex-direction: column;
+    align-items: stretch;
+    clip-path: none;
+    transform: translateY(-8px);
+  }
+  .theme-menu.open { clip-path: none; transform: none; }
+  main { padding: 16px 14px; }
+  .quiz-controls, .gallery-controls { margin-bottom: 14px; }
+  .flag-frame { height: 280px; }
+  #reveal .label { flex-basis: 98px; width: 98px; font-size: 12px; white-space: nowrap; }
+  #gallery-search, #gallery-status { min-width: 0; width: 100%; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gallery-node:not(.depth-0) { margin-left: 10px; }
+  .gallery-node > .grid { margin-left: 0; }
+}

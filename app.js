@@ -814,6 +814,7 @@
 
   // Normalized flag names + aliases for O(1) “typed another flag” checks on each keypress.
   let FLAG_NAME_KEYS = new Set();
+  let suggestionPools = {};
   function rebuildFlagNameKeys() {
     const keys = new Set();
     for (const f of ALL_FLAGS) {
@@ -823,6 +824,7 @@
       }
     }
     FLAG_NAME_KEYS = keys;
+    suggestionPools = {};
   }
   rebuildFlagNameKeys();
 
@@ -839,6 +841,50 @@
   function matchesSomeFlagName(guess) {
     const g = normalize(guess);
     return !!(g && FLAG_NAME_KEYS.has(g));
+  }
+
+  // ---------- Suggestions (touch screens only) ----------
+
+  const TOUCH = !!window.vexilTouch;
+  const SUGGEST_MIN_LENGTH = 4;
+  const SUGGEST_MAX = 6;
+
+  // Every name and alias in the app, not just this quiz's, so the list gives nothing away.
+  // Parent questions can also be answered with a continent or a host country.
+  function suggestionPool() {
+    const { flag, step, steps } = state.cur;
+    const parents = steps[step].role !== "self";
+    const key = `${parents}/${!!flag.solo}`;
+    if (suggestionPools[key]) return suggestionPools[key];
+    const names = new Map();
+    const add = (name) => {
+      const k = normalize(name);
+      if (k && !names.has(k)) names.set(k, { name, key: k });
+    };
+    for (const f of ALL_FLAGS) {
+      if (f.noQuiz || (f.solo && !flag.solo)) continue;
+      acceptedNames(f).forEach(add);
+      if (!parents) continue;
+      const L = lineage(f);
+      [L.parent, L.grandparent, L.parentOfParent].forEach((p) => p && add(p.name));
+    }
+    return (suggestionPools[key] = [...names.values()]
+      .sort((a, b) => a.key.localeCompare(b.key)));
+  }
+
+  const wordStarts = (key) => [...key.matchAll(/[^\p{L}\p{N}]+/gu)].map((m) => m.index + m[0].length);
+
+  // Names that start with the typed text come first, then names with a later word that does.
+  function suggestionsFor(typed) {
+    const g = normalize(typed);
+    if (g.length < SUGGEST_MIN_LENGTH) return { names: [], more: 0 };
+    const starts = [], inner = [];
+    for (const { name, key } of suggestionPool()) {
+      if (key.startsWith(g)) starts.push(name);
+      else if (wordStarts(key).some((i) => key.startsWith(g, i))) inner.push(name);
+    }
+    const all = [...starts, ...inner];
+    return { names: all.slice(0, SUGGEST_MAX), more: Math.max(0, all.length - SUGGEST_MAX) };
   }
 
   // True if guess is a proper prefix of the current step's answer (e.g. "tuva" → Tuvalu).
@@ -1248,6 +1294,8 @@
     exportBtn: $("export-btn"), importInput: $("import-input"), toast: $("toast"),
     leaveQuiz: $("leave-quiz"), leaveCommitBtn: $("leave-commit-btn"),
     leaveAbandonBtn: $("leave-abandon-btn"), leaveCancelBtn: $("leave-cancel-btn"),
+    showBtn: $("show-btn"), suggestions: $("suggestions"), touchActions: $("touch-actions"),
+    nextBtn: $("next-btn"), countBtn: $("count-btn"), aliasBtn: $("alias-btn"),
   };
   const quizControls = document.querySelector("#view-quiz .quiz-controls");
 
@@ -1781,6 +1829,7 @@
     el.revealGuess.style.fontSize = "";
     updateProgress();
     state.mode?.flag(state.index);
+    renderTouchControls();
     el.guess.focus();
     const next = state.queue[state.index + 1];
     if (next) next.variants.forEach((v) => (new Image().src = v.quizImage));
@@ -1832,11 +1881,15 @@
     ? `${flag.variants[i].label || "Variant"} · ${i + 1}/${flag.variants.length}`
     : "";
 
-  holdToZoom(el.flag, () => el.guess.focus());
+  // On touch screens, refocusing after the answer would bring the keyboard back up.
+  const refocusGuess = () => {
+    if (!(TOUCH && (state.cur?.revealed || state.cur?.solved))) el.guess.focus();
+  };
+  holdToZoom(el.flag, refocusGuess);
   el.flag.addEventListener("click", () => {
     if (!state.cur) return;
     showVariant(state.cur.variant + 1);
-    el.guess.focus();
+    refocusGuess();
   });
 
   function updateProgress() {
@@ -1941,6 +1994,7 @@
       el.guess.className = "";
       setGuessPrompt();
       setFeedback("", "");
+      renderTouchControls();
       return;
     }
     if (!cur.missed) {
@@ -1950,7 +2004,8 @@
     cur.solved = true;
     el.guess.readOnly = true;
     el.guess.className = "right";
-    setFeedback(
+    renderTouchControls();
+    setFeedback(TOUCH ? `Correct: ${cur.flag.name}. Still counts as a miss.` :
       `Correct: ${cur.flag.name}. Still counts as a miss. ⌘Enter counts it as correct, Enter goes to the next flag.`,
       "bad");
   }
@@ -2013,6 +2068,11 @@
     el.revealAliases.textContent = aliases.length ? `Aliases: ${aliases.join(", ")}` : "";
     el.reveal.classList.remove("hidden");
     fitRevealLines();
+    renderTouchControls();
+    if (TOUCH) {
+      setFeedback("", "");
+      return;
+    }
     setFeedback(
       isLoose(cur.flag)
         ? "Enter: next flag"
@@ -2059,7 +2119,85 @@
     advance(true);
   }
 
+  // On touch screens, buttons stand in for the keyboard shortcuts.
+  function renderSuggestions() {
+    if (!TOUCH) return;
+    const cur = state.cur;
+    const open = cur && !cur.revealed && !cur.solved;
+    const { names, more } = open ? suggestionsFor(el.guess.value) : { names: [], more: 0 };
+    el.suggestions.replaceChildren(...names.map((name) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "suggestion";
+      btn.textContent = name;
+      btn.addEventListener("click", () => submitSuggestion(name));
+      return btn;
+    }));
+    if (more) {
+      const note = document.createElement("div");
+      note.className = "empty-note";
+      note.textContent = `${more} more. Keep typing to narrow it down.`;
+      el.suggestions.appendChild(note);
+    }
+    el.suggestions.scrollTop = 0;
+  }
+
+  function renderTouchControls() {
+    if (!TOUCH) return;
+    const cur = state.cur;
+    const over = cur.revealed || cur.solved;
+    const scored = over && !isLoose(cur.flag);
+    el.showBtn.classList.toggle("hidden", over);
+    el.suggestions.classList.toggle("hidden", over);
+    el.touchActions.classList.toggle("hidden", !over);
+    el.countBtn.classList.toggle("hidden", !scored);
+    el.aliasBtn.classList.toggle("hidden", !(scored && authUser && cur.lastGuess));
+    el.aliasBtn.textContent = `Accept “${cur.lastGuess}” from now on`;
+    renderSuggestions();
+    // Put the keyboard away so the answer has room.
+    if (over) el.guess.blur();
+  }
+
+  function submitSuggestion(name) {
+    const cur = state.cur;
+    if (!cur || cur.revealed || cur.solved) return;
+    el.guess.value = name;
+    if (!isLoose(cur.flag) && stepMatches(currentStep(), name)) {
+      acceptStep();
+      if (state.cur) el.guess.focus();
+    } else revealAnswer();
+  }
+
+  if (TOUCH) {
+    // Tapping a button must not take focus from the answer box, or the keyboard flickers.
+    for (const box of [el.suggestions, el.showBtn]) {
+      box.addEventListener("mousedown", (e) => e.preventDefault());
+    }
+    el.showBtn.addEventListener("click", () => state.cur && revealAnswer());
+    el.nextBtn.addEventListener("click", () => state.cur && advance(false));
+    el.countBtn.addEventListener("click", () => state.cur && overrideAsCorrect(false));
+    el.aliasBtn.addEventListener("click", () => state.cur && overrideAsCorrect(true));
+
+    // The on-screen keyboard covers the page rather than resizing it, so size the quiz
+    // to what is still visible.
+    const view = window.visualViewport;
+    const fitToKeyboard = () => {
+      const root = document.documentElement;
+      root.style.setProperty("--visible-height", `${view.height}px`);
+      const keyboard = view.scale < 1.05 && window.innerHeight - view.height > 120;
+      root.classList.toggle("keyboard-open", keyboard);
+      if (!state.cur || currentView !== "quiz") return;
+      if (keyboard) window.scrollTo(0, 0);
+      fitFlagImg();
+    };
+    if (view) {
+      view.addEventListener("resize", fitToKeyboard);
+      fitToKeyboard();
+    }
+  }
+
   el.guess.addEventListener("input", () => {
+    renderSuggestions();
     const cur = state.cur;
     if (!cur || cur.revealed || cur.solved || isLoose(cur.flag)) return;
     const typed = el.guess.value;
