@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="1600" height="960">
+	<rect width="1600" height="960" fill="#9f10bf"/>
+	<rect width="1600" height="800" fill="#1040e7"/>
+	<rect width="1600" height="640" fill="#20af40"/>
+	<rect width="1600" height="480" fill="#fffc10"/>
+	<rect width="1600" height="320" fill="#ff9f10"/>
+	<rect width="1600" height="160" fill="#ff1008"/>
+	<path d="M 610,480 0,0 V 960 z" fill="#fff"/>
+</svg>

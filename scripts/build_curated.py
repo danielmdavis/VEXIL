@@ -400,13 +400,17 @@ PRIDE_NAME = {
     "Straight Ally": ("Straight Ally", ["Ally"]),
     "South Africa": ("South African Pride", []),
     "United States": ("American Pride", []),
+    "Canada": ("Canadian Pride", []),
+    "Brazil": ("Brazilian Pride", []),
+    "Philadelphia": ("Philadelphia Pride", []),
+    "Queer People of Color": ("Queer People of Color", ["QPOC"]),
     "Pink Union Jack": ("Pink Union Jack", ["Pink Jack"]),
 }
 CORAL_SEA = "gay-and-lesbian-kingdom-of-the-coral-sea-islands"
 
 
 def pride():
-    out, poly = [], {}
+    out, poly, jewish = [], {}, {}
     for e in load("pride"):
         if not e["proposal"].startswith("keep"):
             continue
@@ -419,11 +423,17 @@ def pride():
         if e["name"].startswith("Polyamory"):
             poly[e["date"]] = image
             continue
+        if e["name"] in ("Jewish", "Israel"):  # both flown by Jewish marchers: one entry, two designs
+            jewish[e["name"]] = image
+            continue
         name, aliases = PRIDE_NAME.get(e["name"], (e["name"], []))
         out.append(flag(name, [(image, "")], aliases=aliases, section=e["region"],
-                        formerIds=[f"micronations/{CORAL_SEA}"] if name == "Rainbow" else None))
+                        formerIds={"Rainbow": [f"micronations/{CORAL_SEA}"],
+                                   "Philadelphia Pride": ["pride/philadelphia"]}.get(name)))
     out.append(flag("Polyamory", [(poly["2022"], "2022"), (poly["1995"], "1995")],
                     aliases=["Polyamorous"], section="Community"))
+    out.append(flag("Jewish Pride", [(jewish["Jewish"], "Rainbow"), (jewish["Israel"], "White")],
+                    aliases=["Israeli Pride"], section="National & local"))
     return sorted(out, key=lambda f: f["name"])
 
 
@@ -454,6 +464,8 @@ def main():
          "group": "special", "flags": sister_refs},
         {"id": "post-wwi-ephemera", "name": "Post-WWI and Russian Revolutionary Ephemera",
          "group": "special", "flags": [{"ref": r} for r in POST_WWI + new20_refs]},
+        {"id": "stg-pride", "name": "Pride", "group": "special",
+         "flags": [{"ref": f"pride/{slug(f['name'])}"} for f in pride()]},
         {"id": "micronations", "name": "Micronations", "group": "non-territorial",
          "flags": [{"ref": "pride/rainbow", "status": "former", "continent": "Oceania"}
                    if slug(f["name"]) == CORAL_SEA else f for f in micronations()]},

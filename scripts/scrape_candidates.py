@@ -270,7 +270,8 @@ def manual(rows):
 
 
 # Pride flags (Wikipedia "List of pride flags" + "Pride flag"). Threshold: documented real-world use,
-# i.e. flown or carried at events, raised by an institution, or adopted by an organisation.
+# User's bar (2026-12-30): one real-world sighting, OR on the Human Rights Campaign's list, OR adopted
+# by an institution/organisation.
 # (name, file, year, section, verdict, evidence)
 PRIDE = [
     ("Gilbert Baker", "Gay flag 8.svg", "1978", "Umbrella", "keep", "flown at San Francisco Gay Freedom Day 1978"),
@@ -307,28 +308,33 @@ PRIDE = [
     ("Polyamory (2022)", "Tricolor Polyamory Pride Flag.svg", "2022", "Community", "keep", "chosen by about 30,800 votes; HRC list"),
     ("Straight Ally", "Straight Ally flag.svg", "", "Community", "keep", "HRC list"),
     ("South Africa", "Gay Flag of South Africa.svg", "2010", "National & local", "keep", "registered at the Bureau of Heraldry 2012"),
-    ("Pride of Africa", "Pride-of-Africa-Flag.png", "2019", "National & local", "your call", "Johannesburg 2019, Botswana 2019, but the design spells out PRIDE AFRICA"),
-    ("Poland", "Gay Pride Flag of Poland.svg", "2018", "National & local", "your call", "a different design (white eagle on a full rainbow) was flown in Czestochowa 2018; no sighting of this one"),
+    ("Pride of Africa", "Pride-of-Africa-Flag.png", "2019", "National & local", "keep", "Johannesburg 2019; HRC list"),
+    ("Poland", "Gay Pride Flag of Poland.svg", "2018", "National & local", "fails", "a different design was flown (white eagle on a full rainbow); find that file instead"),
     ("United States", "United States Gay Pride flag.svg", "", "National & local", "keep", "Seattle 2010, 2014, Dallas 2008"),
     ("Pink Union Jack", "Gay Pride flag of the United Kingdom (1-2).svg", "2006", "National & local", "keep", "London, Leeds, Brighton 2006-2014"),
     ("Sego Belonging", "Flag of Salt Lake City - Belonging flag.svg", "2025", "National & local", "keep", "official Salt Lake City flag"),
     ("Sego Visibility", "Flag of Salt Lake City - Visibility flag.svg", "2025", "National & local", "keep", "official Salt Lake City flag"),
-    ("Omnisexual", "Omnisexuality flag.svg", "2015", "Orientation", "your call", "one sighting: Manchester 2022"),
-    ("Sapphic", "Sapphic Flag alternate with violet.svg", "2017", "Orientation", "your call", "no sighting found"),
-    ("Demiromantic", "Demiromantic Pride Flag.svg", "2015", "Orientation", "your call", "one sighting: NYC 2019"),
-    ("Grayromantic", "Gray-aromantic Pride Flag.png", "2015", "Orientation", "your call", "one sighting: NYC 2019"),
-    ("Bigender", "Bigender Flag.svg", "2014", "Gender", "your call", "HRC list, no sighting found"),
-    ("Demigender", "Deminonbinary flag.svg", "", "Gender", "your call", "HRC list, no sighting found"),
-    ("Demiboy", "Demiboy Flag.svg", "2015", "Gender", "your call", "no sighting found"),
-    ("Demigirl", "Demigirl Flag.svg", "2015", "Gender", "your call", "no sighting found"),
-    ("Neutrois", "Neutrois Flag.svg", "", "Gender", "your call", "one sighting: Taipei 2017"),
-    ("Queer People of Color", "LGBT Gay Trans Pride BLM Fist Flag.png", "2019", "Umbrella", "your call", "San Francisco 2019, 2020 protests; HRC list"),
-    ("Victory over AIDS", "Victory over AIDS Flag.svg", "", "Umbrella", "your call", "one sighting: Portland 2009"),
-    ("Pony", "Pony Pride Flag.svg", "2007", "Community", "your call", "no sighting found"),
-    ("Canada", "Canada Pride flag.svg", "", "National & local", "your call", "Montreal and Toronto, by 2004"),
-    ("Brazil", "Brazil Gay flag.svg", "", "National & local", "your call", "Brasilia 2013, NYC 2025"),
-    ("Israel", "Rainbow Israel.svg", "", "National & local", "your call", "Jerusalem 2009"),
-    ("Jewish", "Jewish Gay Pride Flag.svg", "", "National & local", "your call", "Phoenix 2006, Munich 2018"),
+    ("Femboy", "Femboy flag.svg", "", "Gender", "keep", "carried at Budapest and Leicester 2026"),
+    ("Rainbow Gadsden", "Rainbow Gadsden flag.svg", "", "National & local", "keep", "Columbus, Ohio 2013"),
+    ("Sapporo Pride", "Rainbow Flag with white triangle.svg", "", "National & local", "keep", "Osaka 2006; Sapporo 2008, 2018, 2019"),
+    # Drawn here from the published design (stripes 3:1:1:1:3); Commons only has a JPG of it.
+    ("Multisexual", "Multisexual flag.svg", "2015", "Orientation", "keep", "Tel Aviv 2018"),
+    ("Omnisexual", "Omnisexuality flag.svg", "2015", "Orientation", "keep", "hung in Leadenhall Market, London 2021"),
+    ("Sapphic", "Sapphic Flag alternate with violet.svg", "2017", "Orientation", "keep", "carried at Leicester Pride 2026"),
+    ("Demiromantic", "Demiromantic Pride Flag.svg", "2015", "Orientation", "keep", "NYC 2019"),
+    ("Grayromantic", "Gray-aromantic Pride Flag.png", "2015", "Orientation", "keep", "NYC 2019"),
+    ("Bigender", "Bigender Flag.svg", "2014", "Gender", "keep", "HRC list"),
+    ("Demigender", "Deminonbinary flag.svg", "", "Gender", "keep", "HRC list"),
+    ("Demiboy", "Demiboy Flag.svg", "2015", "Gender", "keep", "hung in Leadenhall Market, London"),
+    ("Demigirl", "Demigirl Flag.svg", "2015", "Gender", "keep", "carried at CSD Berlin 2025"),
+    ("Neutrois", "Neutrois Flag.svg", "", "Gender", "keep", "Taipei 2017"),
+    ("Queer People of Color", "LGBT Gay Trans Pride BLM Fist Flag.png", "2019", "Umbrella", "keep", "San Francisco 2019; HRC list"),
+    ("Victory over AIDS", "Victory over AIDS Flag.svg", "", "Umbrella", "keep", "Portland 2009"),
+    ("Pony", "Pony Pride Flag.svg", "2007", "Community", "keep", "Florida contest 2007"),
+    ("Canada", "Canada Pride flag.svg", "", "National & local", "keep", "Montreal and Toronto, by 2004"),
+    ("Brazil", "Brazil Gay flag.svg", "", "National & local", "keep", "Brasilia 2013, NYC 2025"),
+    ("Israel", "Rainbow Israel.svg", "", "National & local", "keep", "San Francisco Pride 2009 and 2010 (merged into Jewish)"),
+    ("Jewish", "Jewish Gay Pride Flag.svg", "", "National & local", "keep", "Jerusalem 2009, NYC Pride 2010"),
 ]
 
 

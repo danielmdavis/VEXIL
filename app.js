@@ -225,7 +225,7 @@
   // Special Topical Groupings: themed lists, always flat. Most entries are second listings
   // of records whose natural home is elsewhere (Proto-American Variants live only here).
   const SPECIAL_ORDER = ["pre20-proto-american-variants", "former-soviet-republics", "boer-republics",
-    "bantustans", "stg-canadian-francophone-communities", "pre20-sister-republics", "post-wwi-ephemera"];
+    "bantustans", "stg-canadian-francophone-communities", "pre20-sister-republics", "post-wwi-ephemera", "stg-pride"];
   const specialTree = (flags) => {
     const ids = uniqueInOrder(flags.map((f) => f.categoryId))
       .sort((a, b) => (SPECIAL_ORDER.indexOf(a) + 1 || 99) - (SPECIAL_ORDER.indexOf(b) + 1 || 99));

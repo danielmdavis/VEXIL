@@ -1251,6 +1251,184 @@
   ]
 },
 {
+  "id": "stg-pride",
+  "name": "Pride",
+  "group": "special",
+  "flags": [
+    {
+      "ref": "pride/agender"
+    },
+    {
+      "ref": "pride/american-pride"
+    },
+    {
+      "ref": "pride/aroace"
+    },
+    {
+      "ref": "pride/aromantic"
+    },
+    {
+      "ref": "pride/asexual"
+    },
+    {
+      "ref": "pride/bear"
+    },
+    {
+      "ref": "pride/bigender"
+    },
+    {
+      "ref": "pride/bisexual"
+    },
+    {
+      "ref": "pride/black-trans"
+    },
+    {
+      "ref": "pride/brazilian-pride"
+    },
+    {
+      "ref": "pride/canadian-pride"
+    },
+    {
+      "ref": "pride/demiboy"
+    },
+    {
+      "ref": "pride/demigender"
+    },
+    {
+      "ref": "pride/demigirl"
+    },
+    {
+      "ref": "pride/demiromantic"
+    },
+    {
+      "ref": "pride/demisexual"
+    },
+    {
+      "ref": "pride/double-venus"
+    },
+    {
+      "ref": "pride/drag"
+    },
+    {
+      "ref": "pride/femboy"
+    },
+    {
+      "ref": "pride/gay-men"
+    },
+    {
+      "ref": "pride/genderfluid"
+    },
+    {
+      "ref": "pride/genderqueer"
+    },
+    {
+      "ref": "pride/grayromantic"
+    },
+    {
+      "ref": "pride/graysexual"
+    },
+    {
+      "ref": "pride/intersex"
+    },
+    {
+      "ref": "pride/intersex-inclusive-progress"
+    },
+    {
+      "ref": "pride/jewish-pride"
+    },
+    {
+      "ref": "pride/labrys-lesbian"
+    },
+    {
+      "ref": "pride/leather"
+    },
+    {
+      "ref": "pride/lesbian"
+    },
+    {
+      "ref": "pride/multisexual"
+    },
+    {
+      "ref": "pride/neutrois"
+    },
+    {
+      "ref": "pride/nonbinary"
+    },
+    {
+      "ref": "pride/omnisexual"
+    },
+    {
+      "ref": "pride/original-rainbow"
+    },
+    {
+      "ref": "pride/pansexual"
+    },
+    {
+      "ref": "pride/philadelphia-pride"
+    },
+    {
+      "ref": "pride/pink-union-jack"
+    },
+    {
+      "ref": "pride/polyamory"
+    },
+    {
+      "ref": "pride/polysexual"
+    },
+    {
+      "ref": "pride/pony"
+    },
+    {
+      "ref": "pride/pride-of-africa"
+    },
+    {
+      "ref": "pride/progress"
+    },
+    {
+      "ref": "pride/queer"
+    },
+    {
+      "ref": "pride/queer-people-of-color"
+    },
+    {
+      "ref": "pride/rainbow"
+    },
+    {
+      "ref": "pride/rainbow-gadsden"
+    },
+    {
+      "ref": "pride/rubber"
+    },
+    {
+      "ref": "pride/sapphic"
+    },
+    {
+      "ref": "pride/sapporo-pride"
+    },
+    {
+      "ref": "pride/sego-belonging"
+    },
+    {
+      "ref": "pride/sego-visibility"
+    },
+    {
+      "ref": "pride/south-african-pride"
+    },
+    {
+      "ref": "pride/straight-ally"
+    },
+    {
+      "ref": "pride/transgender"
+    },
+    {
+      "ref": "pride/two-spirit"
+    },
+    {
+      "ref": "pride/victory-over-aids"
+    }
+  ]
+},
+{
   "id": "micronations",
   "name": "Micronations",
   "group": "non-territorial",
@@ -1953,6 +2131,11 @@
       "section": "Community"
     },
     {
+      "name": "Bigender",
+      "image": "images/pride/Bigender_Flag.svg",
+      "section": "Gender"
+    },
+    {
       "name": "Bisexual",
       "image": "images/pride/Bisexual_Pride_Flag.svg",
       "section": "Orientation"
@@ -1961,6 +2144,36 @@
       "name": "Black Trans",
       "image": "images/pride/Black_trans_flag.svg",
       "section": "Gender"
+    },
+    {
+      "name": "Brazilian Pride",
+      "image": "images/pride/Brazil_Gay_flag.svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Canadian Pride",
+      "image": "images/pride/Canada_Pride_flag.svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Demiboy",
+      "image": "images/pride/Demiboy_Flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Demigender",
+      "image": "images/pride/Deminonbinary_flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Demigirl",
+      "image": "images/pride/Demigirl_Flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Demiromantic",
+      "image": "images/pride/Demiromantic_Pride_Flag.svg",
+      "section": "Orientation"
     },
     {
       "name": "Demisexual",
@@ -1976,6 +2189,11 @@
       "name": "Drag",
       "image": "images/pride/Drag_Pride_Flag.svg",
       "section": "Community"
+    },
+    {
+      "name": "Femboy",
+      "image": "images/pride/Femboy_flag.svg",
+      "section": "Gender"
     },
     {
       "name": "Gay Men",
@@ -1996,6 +2214,11 @@
       "section": "Gender"
     },
     {
+      "name": "Grayromantic",
+      "image": "images/pride/Gray-aromantic_Pride_Flag.png",
+      "section": "Orientation"
+    },
+    {
       "name": "Graysexual",
       "aliases": [
         "Gray Asexual"
@@ -2012,6 +2235,24 @@
       "name": "Intersex-Inclusive Progress",
       "image": "images/pride/Intersex-inclusive_pride_flag.svg",
       "section": "Umbrella"
+    },
+    {
+      "name": "Jewish Pride",
+      "aliases": [
+        "Israeli Pride"
+      ],
+      "image": "images/pride/Jewish_Gay_Pride_Flag.svg",
+      "variants": [
+        {
+          "label": "Rainbow",
+          "image": "images/pride/Jewish_Gay_Pride_Flag.svg"
+        },
+        {
+          "label": "White",
+          "image": "images/pride/Rainbow_Israel.svg"
+        }
+      ],
+      "section": "National & local"
     },
     {
       "name": "Labrys Lesbian",
@@ -2032,9 +2273,24 @@
       "section": "Orientation"
     },
     {
+      "name": "Multisexual",
+      "image": "images/pride/Multisexual_flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Neutrois",
+      "image": "images/pride/Neutrois_Flag.svg",
+      "section": "Gender"
+    },
+    {
       "name": "Nonbinary",
       "image": "images/pride/Nonbinary_flag.svg",
       "section": "Gender"
+    },
+    {
+      "name": "Omnisexual",
+      "image": "images/pride/Omnisexuality_flag.svg",
+      "section": "Orientation"
     },
     {
       "name": "Original Rainbow",
@@ -2050,9 +2306,12 @@
       "section": "Orientation"
     },
     {
-      "name": "Philadelphia",
+      "name": "Philadelphia Pride",
       "image": "images/pride/Philadelphia_Pride_Flag.svg",
-      "section": "Umbrella"
+      "section": "Umbrella",
+      "formerIds": [
+        "pride/philadelphia"
+      ]
     },
     {
       "name": "Pink Union Jack",
@@ -2086,6 +2345,16 @@
       "section": "Orientation"
     },
     {
+      "name": "Pony",
+      "image": "images/pride/Pony_Pride_Flag.svg",
+      "section": "Community"
+    },
+    {
+      "name": "Pride of Africa",
+      "image": "images/pride/Pride-of-Africa-Flag.png",
+      "section": "National & local"
+    },
+    {
       "name": "Progress",
       "image": "images/pride/LGBTQ+_rainbow_flag_Quasar_Progress_variant.svg",
       "section": "Umbrella"
@@ -2093,6 +2362,14 @@
     {
       "name": "Queer",
       "image": "images/pride/Queer_Flag.svg",
+      "section": "Umbrella"
+    },
+    {
+      "name": "Queer People of Color",
+      "aliases": [
+        "QPOC"
+      ],
+      "image": "images/pride/LGBT_Gay_Trans_Pride_BLM_Fist_Flag.png",
       "section": "Umbrella"
     },
     {
@@ -2108,12 +2385,37 @@
       ]
     },
     {
+      "name": "Rainbow Gadsden",
+      "image": "images/pride/Rainbow_Gadsden_flag.svg",
+      "section": "National & local"
+    },
+    {
       "name": "Rubber",
       "aliases": [
         "Latex"
       ],
       "image": "images/pride/Rubber_Fetish_Pride_Flag.svg",
       "section": "Community"
+    },
+    {
+      "name": "Sapphic",
+      "image": "images/pride/Sapphic_Flag_alternate_with_violet.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Sapporo Pride",
+      "image": "images/pride/Rainbow_Flag_with_white_triangle.svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Sego Belonging",
+      "image": "images/pride/Flag_of_Salt_Lake_City_-_Belonging_flag.svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Sego Visibility",
+      "image": "images/pride/Flag_of_Salt_Lake_City_-_Visibility_flag.svg",
+      "section": "National & local"
     },
     {
       "name": "South African Pride",
@@ -2140,6 +2442,11 @@
       "name": "Two-Spirit",
       "image": "images/pride/Two-Spirit_Flag.svg",
       "section": "Gender"
+    },
+    {
+      "name": "Victory over AIDS",
+      "image": "images/pride/Victory_over_AIDS_Flag.svg",
+      "section": "Umbrella"
     }
   ]
 }
