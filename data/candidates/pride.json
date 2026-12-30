@@ -1,0 +1,594 @@
+[
+  {
+    "name": "Gilbert Baker",
+    "file": "Gay flag 8.svg",
+    "date": "1978",
+    "region": "Umbrella",
+    "proposal": "keep: flown at San Francisco Gay Freedom Day 1978",
+    "duplicate": true,
+    "image": "images/pride/Gay_flag_8.svg",
+    "bytes": 438,
+    "concerns": []
+  },
+  {
+    "name": "Rainbow",
+    "file": "Gay Pride Flag.svg",
+    "date": "1979",
+    "region": "Umbrella",
+    "proposal": "keep: worldwide use",
+    "duplicate": true,
+    "concerns": []
+  },
+  {
+    "name": "Philadelphia",
+    "file": "Philadelphia Pride Flag.svg",
+    "date": "2017",
+    "region": "Umbrella",
+    "proposal": "keep: adopted by the City of Philadelphia",
+    "duplicate": true,
+    "image": "images/pride/Philadelphia_Pride_Flag.svg",
+    "bytes": 464,
+    "concerns": []
+  },
+  {
+    "name": "Progress",
+    "file": "LGBTQ+ rainbow flag Quasar \"Progress\" variant.svg",
+    "date": "2018",
+    "region": "Umbrella",
+    "proposal": "keep: worldwide use",
+    "duplicate": false,
+    "image": "images/pride/LGBTQ+_rainbow_flag_Quasar_Progress_variant.svg",
+    "bytes": 618,
+    "concerns": []
+  },
+  {
+    "name": "Intersex-Inclusive Progress",
+    "file": "Intersex-inclusive pride flag.svg",
+    "date": "2021",
+    "region": "Umbrella",
+    "proposal": "keep: NYC Pride March 2023",
+    "duplicate": true,
+    "image": "images/pride/Intersex-inclusive_pride_flag.svg",
+    "bytes": 777,
+    "concerns": []
+  },
+  {
+    "name": "Queer",
+    "file": "Queer Flag.svg",
+    "date": "2015",
+    "region": "Umbrella",
+    "proposal": "keep: Amsterdam Pride 2022; HRC list",
+    "duplicate": true,
+    "image": "images/pride/Queer_Flag.svg",
+    "bytes": 891,
+    "concerns": []
+  },
+  {
+    "name": "Lesbian",
+    "file": "Lesbian Pride Flag 2019.svg",
+    "date": "2018",
+    "region": "Orientation",
+    "proposal": "keep: most used lesbian flag",
+    "duplicate": true,
+    "image": "images/pride/Lesbian_Pride_Flag_2019.svg",
+    "bytes": 332,
+    "concerns": []
+  },
+  {
+    "name": "Labrys Lesbian",
+    "file": "Labrys Lesbian Flag.svg",
+    "date": "1999",
+    "region": "Orientation",
+    "proposal": "keep: Berlin Dyke March 2019, Rouen 2019",
+    "duplicate": true,
+    "image": "images/pride/Labrys_Lesbian_Flag.svg",
+    "bytes": 966,
+    "concerns": []
+  },
+  {
+    "name": "Double Venus",
+    "file": "Lesbian Pride double-Venus canton rainbow flag.svg",
+    "date": "",
+    "region": "Orientation",
+    "proposal": "keep: London 2011; Oldenburg and Berlin Dyke Marches",
+    "duplicate": true,
+    "image": "images/pride/Lesbian_Pride_double-Venus_canton_rainbow_flag.svg",
+    "bytes": 836,
+    "concerns": []
+  },
+  {
+    "name": "Gay Men",
+    "file": "Gay Men Pride Flag.svg",
+    "date": "2019",
+    "region": "Orientation",
+    "proposal": "keep: CSD Berlin 2025; HRC list",
+    "duplicate": true,
+    "image": "images/pride/Gay_Men_Pride_Flag.svg",
+    "bytes": 389,
+    "concerns": []
+  },
+  {
+    "name": "Bisexual",
+    "file": "Bisexual Pride Flag.svg",
+    "date": "1998",
+    "region": "Orientation",
+    "proposal": "keep: worldwide use",
+    "duplicate": true,
+    "image": "images/pride/Bisexual_Pride_Flag.svg",
+    "bytes": 258,
+    "concerns": []
+  },
+  {
+    "name": "Pansexual",
+    "file": "Pansexuality Pride Flag.svg",
+    "date": "2010",
+    "region": "Orientation",
+    "proposal": "keep: CSD Berlin 2019; HRC list",
+    "duplicate": true,
+    "image": "images/pride/Pansexuality_Pride_Flag.svg",
+    "bytes": 201,
+    "concerns": []
+  },
+  {
+    "name": "Polysexual",
+    "file": "Polysexuality Pride Flag.svg",
+    "date": "2012",
+    "region": "Orientation",
+    "proposal": "keep: Chicago 2017, Manchester 2019, Berlin 2019",
+    "duplicate": true,
+    "image": "images/pride/Polysexuality_Pride_Flag.svg",
+    "bytes": 249,
+    "concerns": []
+  },
+  {
+    "name": "Asexual",
+    "file": "Asexual Pride Flag.svg",
+    "date": "2010",
+    "region": "Orientation",
+    "proposal": "keep: Stockholm 2011 and many since",
+    "duplicate": true,
+    "image": "images/pride/Asexual_Pride_Flag.svg",
+    "bytes": 280,
+    "concerns": []
+  },
+  {
+    "name": "Demisexual",
+    "file": "Demisexual Pride Flag.svg",
+    "date": "",
+    "region": "Orientation",
+    "proposal": "keep: San Francisco 2017, Cologne 2019",
+    "duplicate": true,
+    "image": "images/pride/Demisexual_Pride_Flag.svg",
+    "bytes": 271,
+    "concerns": []
+  },
+  {
+    "name": "Graysexual",
+    "file": "Grey asexuality flag.svg",
+    "date": "2013",
+    "region": "Orientation",
+    "proposal": "keep: San Francisco 2017, NYC 2019",
+    "duplicate": true,
+    "image": "images/pride/Grey_asexuality_flag.svg",
+    "bytes": 213,
+    "concerns": []
+  },
+  {
+    "name": "Aromantic",
+    "file": "Aromantic Pride Flag.svg",
+    "date": "2014",
+    "region": "Orientation",
+    "proposal": "keep: San Francisco 2017, NYC 2019",
+    "duplicate": true,
+    "image": "images/pride/Aromantic_Pride_Flag.svg",
+    "bytes": 323,
+    "concerns": []
+  },
+  {
+    "name": "Aroace",
+    "file": "Aroace flag.svg",
+    "date": "2018",
+    "region": "Orientation",
+    "proposal": "keep: Kansas City 2024",
+    "duplicate": true,
+    "image": "images/pride/Aroace_flag.svg",
+    "bytes": 558,
+    "concerns": []
+  },
+  {
+    "name": "Transgender",
+    "file": "Transgender Pride flag.svg",
+    "date": "1999",
+    "region": "Gender",
+    "proposal": "keep: worldwide use",
+    "duplicate": true,
+    "image": "images/pride/Transgender_Pride_flag.svg",
+    "bytes": 273,
+    "concerns": []
+  },
+  {
+    "name": "Black Trans",
+    "file": "Black trans flag.svg",
+    "date": "2015",
+    "region": "Gender",
+    "proposal": "keep: Black Trans Liberation Tuesday 2015",
+    "duplicate": true,
+    "image": "images/pride/Black_trans_flag.svg",
+    "bytes": 249,
+    "concerns": []
+  },
+  {
+    "name": "Nonbinary",
+    "file": "Nonbinary flag.svg",
+    "date": "2014",
+    "region": "Gender",
+    "proposal": "keep: Paris 2016, Cologne 2019",
+    "duplicate": true,
+    "image": "images/pride/Nonbinary_flag.svg",
+    "bytes": 279,
+    "concerns": []
+  },
+  {
+    "name": "Genderfluid",
+    "file": "Genderfluidity Pride-Flag.svg",
+    "date": "2012",
+    "region": "Gender",
+    "proposal": "keep: Pride Cymru 2018",
+    "duplicate": true,
+    "image": "images/pride/Genderfluidity_Pride-Flag.svg",
+    "bytes": 379,
+    "concerns": []
+  },
+  {
+    "name": "Genderqueer",
+    "file": "Genderqueer Pride Flag.svg",
+    "date": "2011",
+    "region": "Gender",
+    "proposal": "keep: Moscow 2012, Madurai 2012 and many since",
+    "duplicate": true,
+    "image": "images/pride/Genderqueer_Pride_Flag.svg",
+    "bytes": 247,
+    "concerns": []
+  },
+  {
+    "name": "Agender",
+    "file": "Agender pride flag.svg",
+    "date": "2014",
+    "region": "Gender",
+    "proposal": "keep: Tel Aviv 2018, Sydney 2019",
+    "duplicate": true,
+    "image": "images/pride/Agender_pride_flag.svg",
+    "bytes": 320,
+    "concerns": []
+  },
+  {
+    "name": "Two-Spirit",
+    "file": "Two-Spirit Flag.svg",
+    "date": "2016",
+    "region": "Gender",
+    "proposal": "keep: HRC list; Two-Spirit flags raised by Canadian cities",
+    "duplicate": true,
+    "image": "images/pride/Two-Spirit_Flag.svg",
+    "bytes": 14208,
+    "concerns": []
+  },
+  {
+    "name": "Intersex",
+    "file": "Intersex flag.svg",
+    "date": "2013",
+    "region": "Gender",
+    "proposal": "keep: New Zealand parliament 2018",
+    "duplicate": true,
+    "image": "images/pride/Intersex_flag.svg",
+    "bytes": 314,
+    "concerns": []
+  },
+  {
+    "name": "Leather",
+    "file": "Leather, Latex, and BDSM pride - Light.svg",
+    "date": "1989",
+    "region": "Community",
+    "proposal": "keep: Leather Archives & Museum; flown over Eagle Plaza",
+    "duplicate": true,
+    "image": "images/pride/Leather,_Latex,_and_BDSM_pride_-_Light.svg",
+    "bytes": 503,
+    "concerns": [
+      "file name doesn't say flag (could be a map, seal or arms): look at it"
+    ]
+  },
+  {
+    "name": "Bear",
+    "file": "Bear Brotherhood flag.svg",
+    "date": "1995",
+    "region": "Community",
+    "proposal": "keep: Helsinki Pride 2022",
+    "duplicate": true,
+    "image": "images/pride/Bear_Brotherhood_flag.svg",
+    "bytes": 1097,
+    "concerns": []
+  },
+  {
+    "name": "Rubber",
+    "file": "Rubber Fetish Pride Flag.svg",
+    "date": "1995",
+    "region": "Community",
+    "proposal": "keep: flown at pride events",
+    "duplicate": true,
+    "image": "images/pride/Rubber_Fetish_Pride_Flag.svg",
+    "bytes": 1246,
+    "concerns": []
+  },
+  {
+    "name": "Drag",
+    "file": "Drag Pride Flag.svg",
+    "date": "2016",
+    "region": "Community",
+    "proposal": "keep: Austin International Drag Festival",
+    "duplicate": true,
+    "image": "images/pride/Drag_Pride_Flag.svg",
+    "bytes": 15030,
+    "concerns": []
+  },
+  {
+    "name": "Polyamory (1995)",
+    "file": "Polyamory Pride Flag.svg",
+    "date": "1995",
+    "region": "Community",
+    "proposal": "keep: in use since the 1990s; Katowice",
+    "duplicate": true,
+    "image": "images/pride/Polyamory_Pride_Flag.svg",
+    "bytes": 837,
+    "concerns": []
+  },
+  {
+    "name": "Polyamory (2022)",
+    "file": "Tricolor Polyamory Pride Flag.svg",
+    "date": "2022",
+    "region": "Community",
+    "proposal": "keep: chosen by about 30,800 votes; HRC list",
+    "duplicate": true,
+    "image": "images/pride/Tricolor_Polyamory_Pride_Flag.svg",
+    "bytes": 852,
+    "concerns": []
+  },
+  {
+    "name": "Straight Ally",
+    "file": "Straight Ally flag.svg",
+    "date": "",
+    "region": "Community",
+    "proposal": "keep: HRC list",
+    "duplicate": true,
+    "image": "images/pride/Straight_Ally_flag.svg",
+    "bytes": 705,
+    "concerns": []
+  },
+  {
+    "name": "South Africa",
+    "file": "Gay Flag of South Africa.svg",
+    "date": "2010",
+    "region": "National & local",
+    "proposal": "keep: registered at the Bureau of Heraldry 2012",
+    "duplicate": true,
+    "image": "images/pride/Gay_Flag_of_South_Africa.svg",
+    "bytes": 565,
+    "concerns": []
+  },
+  {
+    "name": "Pride of Africa",
+    "file": "Pride-of-Africa-Flag.png",
+    "date": "2019",
+    "region": "National & local",
+    "proposal": "your call: Johannesburg 2019, Botswana 2019, but the design spells out PRIDE AFRICA",
+    "duplicate": true,
+    "image": "images/pride/Pride-of-Africa-Flag.png",
+    "bytes": 25981,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Poland",
+    "file": "Gay Pride Flag of Poland.svg",
+    "date": "2018",
+    "region": "National & local",
+    "proposal": "your call: a different design (white eagle on a full rainbow) was flown in Czestochowa 2018; no sighting of this one",
+    "duplicate": true,
+    "image": "images/pride/Gay_Pride_Flag_of_Poland.svg",
+    "bytes": 25503,
+    "concerns": []
+  },
+  {
+    "name": "United States",
+    "file": "United States Gay Pride flag.svg",
+    "date": "",
+    "region": "National & local",
+    "proposal": "keep: Seattle 2010, 2014, Dallas 2008",
+    "duplicate": true,
+    "image": "images/pride/United_States_Gay_Pride_flag.svg",
+    "bytes": 887,
+    "concerns": []
+  },
+  {
+    "name": "Pink Union Jack",
+    "file": "Gay Pride flag of the United Kingdom (1-2).svg",
+    "date": "2006",
+    "region": "National & local",
+    "proposal": "keep: London, Leeds, Brighton 2006-2014",
+    "duplicate": true,
+    "image": "images/pride/Gay_Pride_flag_of_the_United_Kingdom_(1-2).svg",
+    "bytes": 640,
+    "concerns": []
+  },
+  {
+    "name": "Sego Belonging",
+    "file": "Flag of Salt Lake City - Belonging flag.svg",
+    "date": "2025",
+    "region": "National & local",
+    "proposal": "keep: official Salt Lake City flag",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Sego Visibility",
+    "file": "Flag of Salt Lake City - Visibility flag.svg",
+    "date": "2025",
+    "region": "National & local",
+    "proposal": "keep: official Salt Lake City flag",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Omnisexual",
+    "file": "Omnisexuality flag.svg",
+    "date": "2015",
+    "region": "Orientation",
+    "proposal": "your call: one sighting: Manchester 2022",
+    "duplicate": false,
+    "image": "images/pride/Omnisexuality_flag.svg",
+    "bytes": 296,
+    "concerns": []
+  },
+  {
+    "name": "Sapphic",
+    "file": "Sapphic Flag alternate with violet.svg",
+    "date": "2017",
+    "region": "Orientation",
+    "proposal": "your call: no sighting found",
+    "duplicate": false,
+    "concerns": [
+      "file name says 'alternate'"
+    ]
+  },
+  {
+    "name": "Demiromantic",
+    "file": "Demiromantic Pride Flag.svg",
+    "date": "2015",
+    "region": "Orientation",
+    "proposal": "your call: one sighting: NYC 2019",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Grayromantic",
+    "file": "Gray-aromantic Pride Flag.png",
+    "date": "2015",
+    "region": "Orientation",
+    "proposal": "your call: one sighting: NYC 2019",
+    "duplicate": false,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Bigender",
+    "file": "Bigender Flag.svg",
+    "date": "2014",
+    "region": "Gender",
+    "proposal": "your call: HRC list, no sighting found",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Demigender",
+    "file": "Deminonbinary flag.svg",
+    "date": "",
+    "region": "Gender",
+    "proposal": "your call: HRC list, no sighting found",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Demiboy",
+    "file": "Demiboy Flag.svg",
+    "date": "2015",
+    "region": "Gender",
+    "proposal": "your call: no sighting found",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Demigirl",
+    "file": "Demigirl Flag.svg",
+    "date": "2015",
+    "region": "Gender",
+    "proposal": "your call: no sighting found",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Neutrois",
+    "file": "Neutrois Flag.svg",
+    "date": "",
+    "region": "Gender",
+    "proposal": "your call: one sighting: Taipei 2017",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Queer People of Color",
+    "file": "LGBT Gay Trans Pride BLM Fist Flag.png",
+    "date": "2019",
+    "region": "Umbrella",
+    "proposal": "your call: San Francisco 2019, 2020 protests; HRC list",
+    "duplicate": false,
+    "concerns": [
+      "not an SVG"
+    ]
+  },
+  {
+    "name": "Victory over AIDS",
+    "file": "Victory over AIDS Flag.svg",
+    "date": "",
+    "region": "Umbrella",
+    "proposal": "your call: one sighting: Portland 2009",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Pony",
+    "file": "Pony Pride Flag.svg",
+    "date": "2007",
+    "region": "Community",
+    "proposal": "your call: no sighting found",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Canada",
+    "file": "Canada Pride flag.svg",
+    "date": "",
+    "region": "National & local",
+    "proposal": "your call: Montreal and Toronto, by 2004",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Brazil",
+    "file": "Brazil Gay flag.svg",
+    "date": "",
+    "region": "National & local",
+    "proposal": "your call: Brasilia 2013, NYC 2025",
+    "duplicate": false,
+    "concerns": []
+  },
+  {
+    "name": "Israel",
+    "file": "Rainbow Israel.svg",
+    "date": "",
+    "region": "National & local",
+    "proposal": "your call: Jerusalem 2009",
+    "duplicate": false,
+    "concerns": [
+      "file name doesn't say flag (could be a map, seal or arms): look at it"
+    ]
+  },
+  {
+    "name": "Jewish",
+    "file": "Jewish Gay Pride Flag.svg",
+    "date": "",
+    "region": "National & local",
+    "proposal": "your call: Phoenix 2006, Munich 2018",
+    "duplicate": false,
+    "concerns": []
+  }
+]

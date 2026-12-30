@@ -29,7 +29,8 @@ from flaglib import (DATA_DIR, ROOT, download_images, file_name_from_href, parse
 OUT_DIR = DATA_DIR / "candidates"
 FOLDERS = {"micronations": "micronations", "pre20-unrecognized": "historical",
            "stateless-peoples": "stateless-peoples", "sister-republics": "historical",
-           "bantustans": "historical", "post-wwi": "historical", "extras": "historical"}
+           "bantustans": "historical", "post-wwi": "historical", "extras": "historical",
+           "pride": "pride"}
 
 # Infobox flags the generic picker misses (file names without "flag").
 SISTER_FILES = {
@@ -268,6 +269,74 @@ def manual(rows):
     return fn
 
 
+# Pride flags (Wikipedia "List of pride flags" + "Pride flag"). Threshold: documented real-world use,
+# i.e. flown or carried at events, raised by an institution, or adopted by an organisation.
+# (name, file, year, section, verdict, evidence)
+PRIDE = [
+    ("Gilbert Baker", "Gay flag 8.svg", "1978", "Umbrella", "keep", "flown at San Francisco Gay Freedom Day 1978"),
+    ("Rainbow", "Gay Pride Flag.svg", "1979", "Umbrella", "keep", "worldwide use"),
+    ("Philadelphia", "Philadelphia Pride Flag.svg", "2017", "Umbrella", "keep", "adopted by the City of Philadelphia"),
+    ("Progress", 'LGBTQ+ rainbow flag Quasar "Progress" variant.svg', "2018", "Umbrella", "keep", "worldwide use"),
+    ("Intersex-Inclusive Progress", "Intersex-inclusive pride flag.svg", "2021", "Umbrella", "keep", "NYC Pride March 2023"),
+    ("Queer", "Queer Flag.svg", "2015", "Umbrella", "keep", "Amsterdam Pride 2022; HRC list"),
+    ("Lesbian", "Lesbian Pride Flag 2019.svg", "2018", "Orientation", "keep", "most used lesbian flag"),
+    ("Labrys Lesbian", "Labrys Lesbian Flag.svg", "1999", "Orientation", "keep", "Berlin Dyke March 2019, Rouen 2019"),
+    ("Double Venus", "Lesbian Pride double-Venus canton rainbow flag.svg", "", "Orientation", "keep", "London 2011; Oldenburg and Berlin Dyke Marches"),
+    ("Gay Men", "Gay Men Pride Flag.svg", "2019", "Orientation", "keep", "CSD Berlin 2025; HRC list"),
+    ("Bisexual", "Bisexual Pride Flag.svg", "1998", "Orientation", "keep", "worldwide use"),
+    ("Pansexual", "Pansexuality Pride Flag.svg", "2010", "Orientation", "keep", "CSD Berlin 2019; HRC list"),
+    ("Polysexual", "Polysexuality Pride Flag.svg", "2012", "Orientation", "keep", "Chicago 2017, Manchester 2019, Berlin 2019"),
+    ("Asexual", "Asexual Pride Flag.svg", "2010", "Orientation", "keep", "Stockholm 2011 and many since"),
+    ("Demisexual", "Demisexual Pride Flag.svg", "", "Orientation", "keep", "San Francisco 2017, Cologne 2019"),
+    ("Graysexual", "Grey asexuality flag.svg", "2013", "Orientation", "keep", "San Francisco 2017, NYC 2019"),
+    ("Aromantic", "Aromantic Pride Flag.svg", "2014", "Orientation", "keep", "San Francisco 2017, NYC 2019"),
+    ("Aroace", "Aroace flag.svg", "2018", "Orientation", "keep", "Kansas City 2024"),
+    ("Transgender", "Transgender Pride flag.svg", "1999", "Gender", "keep", "worldwide use"),
+    ("Black Trans", "Black trans flag.svg", "2015", "Gender", "keep", "Black Trans Liberation Tuesday 2015"),
+    ("Nonbinary", "Nonbinary flag.svg", "2014", "Gender", "keep", "Paris 2016, Cologne 2019"),
+    ("Genderfluid", "Genderfluidity Pride-Flag.svg", "2012", "Gender", "keep", "Pride Cymru 2018"),
+    ("Genderqueer", "Genderqueer Pride Flag.svg", "2011", "Gender", "keep", "Moscow 2012, Madurai 2012 and many since"),
+    ("Agender", "Agender pride flag.svg", "2014", "Gender", "keep", "Tel Aviv 2018, Sydney 2019"),
+    ("Two-Spirit", "Two-Spirit Flag.svg", "2016", "Gender", "keep", "HRC list; Two-Spirit flags raised by Canadian cities"),
+    ("Intersex", "Intersex flag.svg", "2013", "Gender", "keep", "New Zealand parliament 2018"),
+    ("Leather", "Leather, Latex, and BDSM pride - Light.svg", "1989", "Community", "keep", "Leather Archives & Museum; flown over Eagle Plaza"),
+    ("Bear", "Bear Brotherhood flag.svg", "1995", "Community", "keep", "Helsinki Pride 2022"),
+    ("Rubber", "Rubber Fetish Pride Flag.svg", "1995", "Community", "keep", "flown at pride events"),
+    ("Drag", "Drag Pride Flag.svg", "2016", "Community", "keep", "Austin International Drag Festival"),
+    ("Polyamory (1995)", "Polyamory Pride Flag.svg", "1995", "Community", "keep", "in use since the 1990s; Katowice"),
+    ("Polyamory (2022)", "Tricolor Polyamory Pride Flag.svg", "2022", "Community", "keep", "chosen by about 30,800 votes; HRC list"),
+    ("Straight Ally", "Straight Ally flag.svg", "", "Community", "keep", "HRC list"),
+    ("South Africa", "Gay Flag of South Africa.svg", "2010", "National & local", "keep", "registered at the Bureau of Heraldry 2012"),
+    ("Pride of Africa", "Pride-of-Africa-Flag.png", "2019", "National & local", "your call", "Johannesburg 2019, Botswana 2019, but the design spells out PRIDE AFRICA"),
+    ("Poland", "Gay Pride Flag of Poland.svg", "2018", "National & local", "your call", "a different design (white eagle on a full rainbow) was flown in Czestochowa 2018; no sighting of this one"),
+    ("United States", "United States Gay Pride flag.svg", "", "National & local", "keep", "Seattle 2010, 2014, Dallas 2008"),
+    ("Pink Union Jack", "Gay Pride flag of the United Kingdom (1-2).svg", "2006", "National & local", "keep", "London, Leeds, Brighton 2006-2014"),
+    ("Sego Belonging", "Flag of Salt Lake City - Belonging flag.svg", "2025", "National & local", "keep", "official Salt Lake City flag"),
+    ("Sego Visibility", "Flag of Salt Lake City - Visibility flag.svg", "2025", "National & local", "keep", "official Salt Lake City flag"),
+    ("Omnisexual", "Omnisexuality flag.svg", "2015", "Orientation", "your call", "one sighting: Manchester 2022"),
+    ("Sapphic", "Sapphic Flag alternate with violet.svg", "2017", "Orientation", "your call", "no sighting found"),
+    ("Demiromantic", "Demiromantic Pride Flag.svg", "2015", "Orientation", "your call", "one sighting: NYC 2019"),
+    ("Grayromantic", "Gray-aromantic Pride Flag.png", "2015", "Orientation", "your call", "one sighting: NYC 2019"),
+    ("Bigender", "Bigender Flag.svg", "2014", "Gender", "your call", "HRC list, no sighting found"),
+    ("Demigender", "Deminonbinary flag.svg", "", "Gender", "your call", "HRC list, no sighting found"),
+    ("Demiboy", "Demiboy Flag.svg", "2015", "Gender", "your call", "no sighting found"),
+    ("Demigirl", "Demigirl Flag.svg", "2015", "Gender", "your call", "no sighting found"),
+    ("Neutrois", "Neutrois Flag.svg", "", "Gender", "your call", "one sighting: Taipei 2017"),
+    ("Queer People of Color", "LGBT Gay Trans Pride BLM Fist Flag.png", "2019", "Umbrella", "your call", "San Francisco 2019, 2020 protests; HRC list"),
+    ("Victory over AIDS", "Victory over AIDS Flag.svg", "", "Umbrella", "your call", "one sighting: Portland 2009"),
+    ("Pony", "Pony Pride Flag.svg", "2007", "Community", "your call", "no sighting found"),
+    ("Canada", "Canada Pride flag.svg", "", "National & local", "your call", "Montreal and Toronto, by 2004"),
+    ("Brazil", "Brazil Gay flag.svg", "", "National & local", "your call", "Brasilia 2013, NYC 2025"),
+    ("Israel", "Rainbow Israel.svg", "", "National & local", "your call", "Jerusalem 2009"),
+    ("Jewish", "Jewish Gay Pride Flag.svg", "", "National & local", "your call", "Phoenix 2006, Munich 2018"),
+]
+
+
+def pride():
+    return [{"name": n, "file": f, "date": y, "region": sec, "proposal": f"{v}: {why}"}
+            for n, f, y, sec, v, why in PRIDE]
+
+
 def existing_images():
     used = set()
     for js in DATA_DIR.glob("*.js"):
@@ -333,7 +402,7 @@ def main():
     sets = (("micronations", micronations), ("pre20-unrecognized", pre20_unrecognized),
             ("stateless-peoples", stateless), ("sister-republics", sister_republics),
             ("bantustans", manual(BANTUSTANS)), ("post-wwi", manual(POST_WWI)),
-            ("extras", manual(EXTRAS)))
+            ("extras", manual(EXTRAS)), ("pride", pride))
     only = sys.argv[2:]  # e.g. `download sister-republics` re-scrapes just that set
     for set_id, fn in sets:
         if only and set_id not in only:
@@ -349,6 +418,11 @@ def main():
                 if e.get("file") in images:
                     e["image"] = images[e["file"]]
                     e["bytes"] = (ROOT / images[e["file"]]).stat().st_size
+        else:  # keep showing images that were downloaded earlier
+            for e in [e for e in entries if e.get("file")]:
+                path = f"images/{FOLDERS[set_id]}/" + e["file"].replace(" ", "_").replace('"', "")
+                if (ROOT / path).exists():
+                    e["image"], e["bytes"] = path, (ROOT / path).stat().st_size
         file_users = {}
         for e in entries:
             if e.get("file"):

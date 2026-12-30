@@ -71,6 +71,9 @@
         categoryId: cat.id, categoryName: cat.name, group: cat.group,
         era: cat.era || null, miscGroup: cat.miscGroup || cat.name,
         home: undefined, listedIn: cat.id, record: rec,
+        // Where this list files it, when that differs from the record itself.
+        ...(f.status ? { status: f.status } : {}),
+        ...(f.continent ? { continent: f.continent } : {}),
       };
     }).filter(Boolean);
     return { ...cat, flags: [...cat.flags, ...listings] };
@@ -234,6 +237,7 @@
 
   // Non-Territorial Miscellanea: micronations (current / former) and stateless peoples
   // (by continent). Never mixed into other groups.
+  const PRIDE_SECTIONS = ["Umbrella", "Orientation", "Gender", "Community", "National & local"];
   const nonTerritorialTree = (flags) => {
     const cats = uniqueInOrder(flags.map((f) => f.categoryId)).map((id) => {
       const fs = flags.filter((f) => f.categoryId === id);
@@ -244,6 +248,11 @@
           .filter(([, sub]) => sub.length)
           .map(([label, sub]) => node(`${key}/${label}`, label, byContinent(`${key}/${label}`, sub)));
         return node(key, fs[0].categoryName, parts);
+      }
+      if (id === "pride") {
+        return node(key, fs[0].categoryName, PRIDE_SECTIONS.map((s) =>
+          [s, fs.filter((f) => f.section === s)]).filter(([, sub]) => sub.length)
+          .map(([s, sub]) => node(`${key}/${s}`, s, null, sub)));
       }
       const continents = byContinent(key, fs);
       // A single-continent category (Francophone communities of Canada) lists its flags directly.
@@ -926,6 +935,7 @@
       if (flag.categoryId === "canadian-francophone-communities") return "community";
       if (flag.categoryId === "micronations") return "micronation";
       if (flag.categoryId === "stateless-peoples") return "people";
+      if (flag.categoryId === "pride") return "flag";
       return "polity";
     }
     if (flag.group === "historical") {

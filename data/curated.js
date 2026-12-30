@@ -1326,11 +1326,9 @@
       "status": "current"
     },
     {
-      "name": "Gay and Lesbian Kingdom of the Coral Sea Islands",
-      "image": "images/micronations/Gay_Pride_Flag.svg",
-      "country": "Australia",
-      "continent": "Oceania",
-      "status": "former"
+      "ref": "pride/rainbow",
+      "status": "former",
+      "continent": "Oceania"
     },
     {
       "name": "Keraton Agung Sejagat",
@@ -1910,6 +1908,238 @@
       "aliases": [
         "Faroese"
       ]
+    }
+  ]
+},
+{
+  "id": "pride",
+  "name": "Pride",
+  "group": "non-territorial",
+  "flags": [
+    {
+      "name": "Agender",
+      "image": "images/pride/Agender_pride_flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "American Pride",
+      "image": "images/pride/United_States_Gay_Pride_flag.svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Aroace",
+      "aliases": [
+        "Aromantic Asexual"
+      ],
+      "image": "images/pride/Aroace_flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Aromantic",
+      "image": "images/pride/Aromantic_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Asexual",
+      "image": "images/pride/Asexual_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Bear",
+      "aliases": [
+        "Bear Brotherhood"
+      ],
+      "image": "images/pride/Bear_Brotherhood_flag.svg",
+      "section": "Community"
+    },
+    {
+      "name": "Bisexual",
+      "image": "images/pride/Bisexual_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Black Trans",
+      "image": "images/pride/Black_trans_flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Demisexual",
+      "image": "images/pride/Demisexual_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Double Venus",
+      "image": "images/pride/Lesbian_Pride_double-Venus_canton_rainbow_flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Drag",
+      "image": "images/pride/Drag_Pride_Flag.svg",
+      "section": "Community"
+    },
+    {
+      "name": "Gay Men",
+      "aliases": [
+        "MLM"
+      ],
+      "image": "images/pride/Gay_Men_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Genderfluid",
+      "image": "images/pride/Genderfluidity_Pride-Flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Genderqueer",
+      "image": "images/pride/Genderqueer_Pride_Flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Graysexual",
+      "aliases": [
+        "Gray Asexual"
+      ],
+      "image": "images/pride/Grey_asexuality_flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Intersex",
+      "image": "images/pride/Intersex_flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Intersex-Inclusive Progress",
+      "image": "images/pride/Intersex-inclusive_pride_flag.svg",
+      "section": "Umbrella"
+    },
+    {
+      "name": "Labrys Lesbian",
+      "aliases": [
+        "Labrys"
+      ],
+      "image": "images/pride/Labrys_Lesbian_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Leather",
+      "image": "images/pride/Leather,_Latex,_and_BDSM_pride_-_Light.svg",
+      "section": "Community"
+    },
+    {
+      "name": "Lesbian",
+      "image": "images/pride/Lesbian_Pride_Flag_2019.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Nonbinary",
+      "image": "images/pride/Nonbinary_flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Original Rainbow",
+      "aliases": [
+        "Gilbert Baker"
+      ],
+      "image": "images/pride/Gay_flag_8.svg",
+      "section": "Umbrella"
+    },
+    {
+      "name": "Pansexual",
+      "image": "images/pride/Pansexuality_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Philadelphia",
+      "image": "images/pride/Philadelphia_Pride_Flag.svg",
+      "section": "Umbrella"
+    },
+    {
+      "name": "Pink Union Jack",
+      "aliases": [
+        "Pink Jack"
+      ],
+      "image": "images/pride/Gay_Pride_flag_of_the_United_Kingdom_(1-2).svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Polyamory",
+      "aliases": [
+        "Polyamorous"
+      ],
+      "image": "images/pride/Tricolor_Polyamory_Pride_Flag.svg",
+      "variants": [
+        {
+          "label": "2022",
+          "image": "images/pride/Tricolor_Polyamory_Pride_Flag.svg"
+        },
+        {
+          "label": "1995",
+          "image": "images/pride/Polyamory_Pride_Flag.svg"
+        }
+      ],
+      "section": "Community"
+    },
+    {
+      "name": "Polysexual",
+      "image": "images/pride/Polysexuality_Pride_Flag.svg",
+      "section": "Orientation"
+    },
+    {
+      "name": "Progress",
+      "image": "images/pride/LGBTQ+_rainbow_flag_Quasar_Progress_variant.svg",
+      "section": "Umbrella"
+    },
+    {
+      "name": "Queer",
+      "image": "images/pride/Queer_Flag.svg",
+      "section": "Umbrella"
+    },
+    {
+      "name": "Rainbow",
+      "aliases": [
+        "Gay and Lesbian Kingdom of the Coral Sea Islands",
+        "Gay Pride"
+      ],
+      "image": "images/micronations/Gay_Pride_Flag.svg",
+      "section": "Umbrella",
+      "formerIds": [
+        "micronations/gay-and-lesbian-kingdom-of-the-coral-sea-islands"
+      ]
+    },
+    {
+      "name": "Rubber",
+      "aliases": [
+        "Latex"
+      ],
+      "image": "images/pride/Rubber_Fetish_Pride_Flag.svg",
+      "section": "Community"
+    },
+    {
+      "name": "South African Pride",
+      "image": "images/pride/Gay_Flag_of_South_Africa.svg",
+      "section": "National & local"
+    },
+    {
+      "name": "Straight Ally",
+      "aliases": [
+        "Ally"
+      ],
+      "image": "images/pride/Straight_Ally_flag.svg",
+      "section": "Community"
+    },
+    {
+      "name": "Transgender",
+      "aliases": [
+        "Trans"
+      ],
+      "image": "images/pride/Transgender_Pride_flag.svg",
+      "section": "Gender"
+    },
+    {
+      "name": "Two-Spirit",
+      "image": "images/pride/Two-Spirit_Flag.svg",
+      "section": "Gender"
     }
   ]
 }

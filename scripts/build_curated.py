@@ -384,6 +384,49 @@ FRANCOPHONE = ["acadians", "franco-ontarians", "fransaskois", "franco-manitoban"
                "franco-tenois", "franco-nunavois"]
 
 
+# ---------------------------------------------------------------- pride flags
+# Staged in data/candidates/pride.json. Only entries marked "keep" go live.
+# staged name -> (name in the app, aliases)
+PRIDE_NAME = {
+    "Gilbert Baker": ("Original Rainbow", ["Gilbert Baker"]),
+    "Rainbow": ("Rainbow", ["Gay and Lesbian Kingdom of the Coral Sea Islands", "Gay Pride"]),
+    "Labrys Lesbian": ("Labrys Lesbian", ["Labrys"]),
+    "Gay Men": ("Gay Men", ["MLM"]),
+    "Graysexual": ("Graysexual", ["Gray Asexual"]),
+    "Aroace": ("Aroace", ["Aromantic Asexual"]),
+    "Transgender": ("Transgender", ["Trans"]),
+    "Bear": ("Bear", ["Bear Brotherhood"]),
+    "Rubber": ("Rubber", ["Latex"]),
+    "Straight Ally": ("Straight Ally", ["Ally"]),
+    "South Africa": ("South African Pride", []),
+    "United States": ("American Pride", []),
+    "Pink Union Jack": ("Pink Union Jack", ["Pink Jack"]),
+}
+CORAL_SEA = "gay-and-lesbian-kingdom-of-the-coral-sea-islands"
+
+
+def pride():
+    out, poly = [], {}
+    for e in load("pride"):
+        if not e["proposal"].startswith("keep"):
+            continue
+        image = e.get("image")
+        if e["name"] == "Rainbow":
+            image = "images/micronations/Gay_Pride_Flag.svg"
+        if not image:
+            print(f"  pride: {e['name']} has no image yet, left out")
+            continue
+        if e["name"].startswith("Polyamory"):
+            poly[e["date"]] = image
+            continue
+        name, aliases = PRIDE_NAME.get(e["name"], (e["name"], []))
+        out.append(flag(name, [(image, "")], aliases=aliases, section=e["region"],
+                        formerIds=[f"micronations/{CORAL_SEA}"] if name == "Rainbow" else None))
+    out.append(flag("Polyamory", [(poly["2022"], "2022"), (poly["1995"], "1995")],
+                    aliases=["Polyamorous"], section="Community"))
+    return sorted(out, key=lambda f: f["name"])
+
+
 def main():
     stateless_flags, armed = stateless()
     sister_records, sister_refs = sister_republics()
@@ -412,9 +455,11 @@ def main():
         {"id": "post-wwi-ephemera", "name": "Post-WWI and Russian Revolutionary Ephemera",
          "group": "special", "flags": [{"ref": r} for r in POST_WWI + new20_refs]},
         {"id": "micronations", "name": "Micronations", "group": "non-territorial",
-         "flags": micronations()},
+         "flags": [{"ref": "pride/rainbow", "status": "former", "continent": "Oceania"}
+                   if slug(f["name"]) == CORAL_SEA else f for f in micronations()]},
         {"id": "stateless-peoples", "name": "Stateless peoples", "group": "non-territorial",
          "flags": stateless_flags},
+        {"id": "pride", "name": "Pride", "group": "non-territorial", "flags": pride()},
     ])
     (CAND / "armed-groups-parties.json").write_text(json.dumps(armed, indent=2, ensure_ascii=False) + "\n")
     print(f"armed groups / parties (staged only): {len(armed)}")

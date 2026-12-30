@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1234" height="708">
+<rect fill="#750787" width="1234" height="708"/>
+<rect fill="#004DFF" width="1234" height="590"/>
+<rect fill="#008026" width="1234" height="472"/>
+<rect fill="#FFED00" width="1234" height="354"/>
+<rect fill="#FF8C00" width="1234" height="236"/>
+<rect fill="#E40303" width="1234" height="118"/>
+<rect fill="#282d73" width="494" height="354"/>
+<g id="q"><g id="d"><g id="e"><g id="f"><g id="t">
+<path fill="#FFF" d="M23.3,28.6h37.8l-31,22 12-36 12,36z" id="s"/>
+<use xlink:href="#s" x="82"/></g>
+<use xlink:href="#t" x="164"/>
+<use xlink:href="#s" x="328"/></g>
+<use xlink:href="#s" x="410"/></g>
+<use xlink:href="#f" x="41" y="35"/></g>
+<use xlink:href="#d" y="70"/></g>
+<use xlink:href="#q" y="140"/>
+<use xlink:href="#e" y="280"/>
+</svg>

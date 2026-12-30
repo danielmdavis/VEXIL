@@ -201,7 +201,7 @@ def download_images(file_names, subdir):
     """
     dest = IMAGE_DIR / subdir
     dest.mkdir(parents=True, exist_ok=True)
-    local = {n: dest / n.replace(" ", "_") for n in file_names}
+    local = {n: dest / n.replace(" ", "_").replace('"', "") for n in file_names}
     missing = [n for n, p in local.items() if not p.exists()]
     if missing:
         urls = original_urls(missing)
